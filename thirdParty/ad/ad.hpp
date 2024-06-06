@@ -92,6 +92,10 @@ template <typename T,typename T2=T>
   struct ad_type_constructable_from { const static bool value = false; };
 }
 
+// added manually (1/2)
+auto sigmoid(auto x) { return 1./(1.+std::exp(-x)); }
+
+
 #define AD_ENABLE_TYPE_CONSTRUCTION_FROM(T)    \
   namespace ad {                          \
   template <typename T2>                        \
@@ -574,6 +578,17 @@ namespace ad {
                 return arg2._value() / _value;
             }
         };
+        // ============= ADDED MANUALLY (2/2) =============
+        // sigmoid function is in outer scope
+
+        template<class AD_TAPE_REAL>struct ad_sigmoid {
+            template<class T>static inline const AD_TAPE_REAL eval(const T &arg) {
+                return sigmoid(arg._value());
+            } template<class T>static inline const AD_TAPE_REAL calc_partial(const AD_TAPE_REAL &_value, const T &x) {
+                (void)_value;
+                return (sigmoid(x._value()) * (1-sigmoid(x._value()))) ;
+            }
+        };
     }
 }
 namespace ad {
@@ -920,6 +935,17 @@ namespace ad {
             return ad::internal::unary_intermediate<AD_TAPE_REAL, ad::internal::binary_intermediate_pa<AD_TAPE_REAL, A1_T2, A1_OP>,ad::operations::ad_cos<AD_TAPE_REAL> >(x1);
         } template<class AD_TAPE_REAL, class A1_T, class A1_OP > ad::internal::unary_intermediate<AD_TAPE_REAL, ad::internal::unary_intermediate<AD_TAPE_REAL, A1_T, A1_OP>, ad::operations::ad_cos<AD_TAPE_REAL> > cos( const ad::internal::unary_intermediate<AD_TAPE_REAL, A1_T, A1_OP> &x1) {
             return ad::internal::unary_intermediate<AD_TAPE_REAL, ad::internal::unary_intermediate<AD_TAPE_REAL, A1_T, A1_OP>,ad::operations::ad_cos<AD_TAPE_REAL> >(x1);
+        }
+        template<class AD_TAPE_REAL, class DATA_HANDLER_1 > ad::internal::unary_intermediate<AD_TAPE_REAL, ad::internal::active_type<AD_TAPE_REAL, DATA_HANDLER_1>, ad::operations::ad_sigmoid<AD_TAPE_REAL> > sigmoid( const ad::internal::active_type<AD_TAPE_REAL, DATA_HANDLER_1> &x1) {
+            return ad::internal::unary_intermediate<AD_TAPE_REAL, ad::internal::active_type<AD_TAPE_REAL, DATA_HANDLER_1>,ad::operations::ad_sigmoid<AD_TAPE_REAL> >(x1);
+        } template<class AD_TAPE_REAL, class A1_T1, class A1_T2, class A1_OP > ad::internal::unary_intermediate<AD_TAPE_REAL, ad::internal::binary_intermediate_aa<AD_TAPE_REAL, A1_T1, A1_T2, A1_OP>, ad::operations::ad_sigmoid<AD_TAPE_REAL> > sigmoid( const ad::internal::binary_intermediate_aa<AD_TAPE_REAL, A1_T1, A1_T2, A1_OP> &x1) {
+            return ad::internal::unary_intermediate<AD_TAPE_REAL, ad::internal::binary_intermediate_aa<AD_TAPE_REAL, A1_T1, A1_T2, A1_OP>,ad::operations::ad_sigmoid<AD_TAPE_REAL> >(x1);
+        } template<class AD_TAPE_REAL, class A1_T1, class A1_OP > ad::internal::unary_intermediate<AD_TAPE_REAL, ad::internal::binary_intermediate_ap<AD_TAPE_REAL, A1_T1, A1_OP>, ad::operations::ad_sigmoid<AD_TAPE_REAL> > sigmoid( const ad::internal::binary_intermediate_ap<AD_TAPE_REAL, A1_T1, A1_OP> &x1) {
+            return ad::internal::unary_intermediate<AD_TAPE_REAL, ad::internal::binary_intermediate_ap<AD_TAPE_REAL, A1_T1, A1_OP>,ad::operations::ad_sigmoid<AD_TAPE_REAL> >(x1);
+        } template<class AD_TAPE_REAL, class A1_T2, class A1_OP > ad::internal::unary_intermediate<AD_TAPE_REAL, ad::internal::binary_intermediate_pa<AD_TAPE_REAL, A1_T2, A1_OP>, ad::operations::ad_sigmoid<AD_TAPE_REAL> > sigmoid( const ad::internal::binary_intermediate_pa<AD_TAPE_REAL, A1_T2, A1_OP> &x1) {
+            return ad::internal::unary_intermediate<AD_TAPE_REAL, ad::internal::binary_intermediate_pa<AD_TAPE_REAL, A1_T2, A1_OP>,ad::operations::ad_sigmoid<AD_TAPE_REAL> >(x1);
+        } template<class AD_TAPE_REAL, class A1_T, class A1_OP > ad::internal::unary_intermediate<AD_TAPE_REAL, ad::internal::unary_intermediate<AD_TAPE_REAL, A1_T, A1_OP>, ad::operations::ad_sigmoid<AD_TAPE_REAL> > sigmoid( const ad::internal::unary_intermediate<AD_TAPE_REAL, A1_T, A1_OP> &x1) {
+            return ad::internal::unary_intermediate<AD_TAPE_REAL, ad::internal::unary_intermediate<AD_TAPE_REAL, A1_T, A1_OP>,ad::operations::ad_sigmoid<AD_TAPE_REAL> >(x1);
         }
         template<class AD_TAPE_REAL, class DATA_HANDLER_1 > ad::internal::unary_intermediate<AD_TAPE_REAL, ad::internal::active_type<AD_TAPE_REAL, DATA_HANDLER_1>, ad::operations::ad_tan<AD_TAPE_REAL> > tan( const ad::internal::active_type<AD_TAPE_REAL, DATA_HANDLER_1> &x1) {
             return ad::internal::unary_intermediate<AD_TAPE_REAL, ad::internal::active_type<AD_TAPE_REAL, DATA_HANDLER_1>,ad::operations::ad_tan<AD_TAPE_REAL> >(x1);

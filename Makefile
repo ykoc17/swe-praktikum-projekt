@@ -1,5 +1,6 @@
 all:
 	cd apps && make
+	cd examples && make
 
 test:
 	cd apps && make test
