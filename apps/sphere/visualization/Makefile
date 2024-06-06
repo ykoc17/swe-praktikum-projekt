@@ -2,13 +2,13 @@ include ../../Makefile.inc
 
 # DO NOT DELETE
 
-main.o: /home/uwe/Documents/git/stce/cppNum/v2.3/apps/sphere/sphere.hpp
-main.o: /home/uwe/Documents/git/stce/cppNum/v2.3/cppNum/convexObjective/objective.hpp
-main.o: /home/uwe/Documents/git/stce/cppNum/v2.3/cppNum/linearAlgebra.hpp
-main.o: /home/uwe/Documents/git/stce/cppNum/v2.3/cppNum/convexObjective/gradientDescent.hpp
-main.o: /home/uwe/Documents/git/stce/cppNum/v2.3/cppNum/convexObjective/minimizer.hpp
-main.o: /home/uwe/Documents/git/stce/cppNum/v2.3/cppNum/approximation.hpp
-main.o: /home/uwe/Documents/git/stce/cppNum/v2.3/cppNum/iteration.hpp
-main.o: /home/uwe/Documents/git/stce/cppNum/v2.3/cppNum/linearAlgebra.hpp
-main.o: /home/uwe/Documents/git/stce/cppNum/v2.3/cppNum/convexObjective/objective.hpp
-main.o: /home/uwe/Documents/git/stce/cppNum/v2.3/cppNum/derivative.hpp
+main.o: /media/sf_SWE/projekt/apps/sphere/sphere.hpp
+main.o: /media/sf_SWE/projekt/cppNum/convexObjective/objective.hpp
+main.o: /media/sf_SWE/projekt/cppNum/linearAlgebra.hpp
+main.o: /media/sf_SWE/projekt/cppNum/convexObjective/gradientDescent.hpp
+main.o: /media/sf_SWE/projekt/cppNum/convexObjective/minimizer.hpp
+main.o: /media/sf_SWE/projekt/cppNum/approximation.hpp
+main.o: /media/sf_SWE/projekt/cppNum/iteration.hpp
+main.o: /media/sf_SWE/projekt/cppNum/linearAlgebra.hpp
+main.o: /media/sf_SWE/projekt/cppNum/convexObjective/objective.hpp
+main.o: /media/sf_SWE/projekt/cppNum/derivative.hpp

@@ -1,7 +1,7 @@
-BASE_DIR=$(HOME)/Documents/git/stce/cppNum/v2.3
+BASE_DIR=/media/sf_SWE/projekt
 CPPC=g++ -Wall -Wextra -pedantic -O3 
 INC=-I$(BASE_DIR) -I./
-THIRDPARTY_INC=-I$(BASE_DIR)/../thirdParty/ad -I$(BASE_DIR)/../thirdParty/eigen-3.4.0 
+THIRDPARTY_INC=-I$(BASE_DIR)/thirdParty/ad -I$(BASE_DIR)/thirdParty/eigen-3.4.0 
 
 main.exe : main.o
 	$(CPPC) $< -o$@
