@@ -1,12 +1,10 @@
 include ../Makefile.inc
 
 main.o: sphere.hpp
-main.o: ../../cppNum/convexObjective/objective.hpp
-main.o: ../../cppNum/linearAlgebra.hpp
-main.o: ../../cppNum/convexObjective/gradientDescent.hpp
-main.o: ../../cppNum/convexObjective/minimizer.hpp
-main.o: ../../cppNum/approximation.hpp
-main.o: ../../cppNum/iteration.hpp
-main.o: ../../cppNum/linearAlgebra.hpp
-main.o: ../../cppNum/convexObjective/objective.hpp
-main.o: ../../cppNum/derivative.hpp
+main.o: ../../src/gradientDescent.hpp
+main.o: ../../src/minimizer.hpp
+main.o: ../../src/derivativeObjective.hpp
+main.o: ../../src/derivativeFreeObjective.hpp
+main.o: ../../src/neldermead.hpp
+main.o: ../../src/gradientSampling.hpp
+main.o: ../../src/adam.hpp

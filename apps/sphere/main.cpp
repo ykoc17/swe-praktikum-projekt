@@ -1,4 +1,4 @@
-// info@stce.rwth-aachen.de
+/*
 #include "sphere.hpp"
 #include "cppNum/convexObjective/gradientDescent.hpp"
 #include "cppNum/convexObjective/adam.hpp"
@@ -10,7 +10,7 @@ int main(int argc, char* argv[]) {
   using T=double;
   using namespace std;
   assert(argc==2);
-  int np=std::stoi(argv[1]), nx=np; 
+  int np=std::stoi(argv[1]), nx=np;
   la::vector_t<T> p=la::vector_t<T>::Random(np); 
   la::vector_t<T> x=la::vector_t<T>::Random(nx); 
   char method;
@@ -34,3 +34,10 @@ int main(int argc, char* argv[]) {
     << "spd(ddfdxx)=" << !(derivative_t::ddfdxx<co::objective_t>(x,p).llt().info()) << endl;
   return 0;
 }  
+ */
+
+#include <iostream>
+int main() {
+  std::cout << "Hello, World!" << std::endl;
+  return 0;
+}
