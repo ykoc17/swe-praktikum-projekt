@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cmath>
+#include <iostream>
 #include <vector>
 #include <numeric>
 #include <algorithm>
@@ -20,6 +21,19 @@ class neldermead_minimizer_t : public minimizer_t<T> {
 public:
     neldermead_minimizer_t(double alpha = 1.0, double beta = 0.5, double gamma = 2.0, const T& accuracy = 1e-6, bool trace = false);
     la::vector_t<T> run(la::vector_t<T>, const la::vector_t<T>&);
+    void plot(const std::string& filename, int i) const override  {
+        std::ofstream ofs(filename);
+        for (const auto& state : _states) {
+            ofs << state(i) << ' ' << der_free_objective_t::function(state,_parameters) << std::endl;
+        }
+        ofs.close();
+    }
+    void plot(const std::string& filename, int i, int j) const override {
+        std::ofstream ofs(filename);
+        for (const auto& state : _states) {
+            ofs << state(i) << ' ' << state(j) << ' ' << der_free_objective_t::function(state,_parameters) << std::endl;        }
+        ofs.close();
+    }   
 
 };
 
@@ -28,6 +42,7 @@ neldermead_minimizer_t<T>::neldermead_minimizer_t(double alpha, double beta, dou
 
 template<typename T>
 la::vector_t<T> neldermead_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p) {
+    if (_trace) { _states.push_back(x); _parameters=p; }
     const int n = x.size();
     std::vector<la::vector_t<T>> simplex(n + 1, x);
     la::vector_t<T> values(n + 1);
@@ -96,6 +111,8 @@ la::vector_t<T> neldermead_minimizer_t<T>::run(la::vector_t<T> x, const la::vect
                 }
             }
         }
+
+        if (_trace) { _states.push_back(simplex[sorted_indices[0]]); }
 
         // Check termination condition
         T max_diff = 0.0;

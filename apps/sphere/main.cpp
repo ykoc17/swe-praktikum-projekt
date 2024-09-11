@@ -31,12 +31,15 @@ int main(int argc, char* argv[]) {
     }
   else{return 0;} */
 
-  neldermead_minimizer_t<T> minimizer(1.0, 0.5, 2.0, 1e-7, false);
+//Nelder Mead
+  neldermead_minimizer_t<T> minimizer(1.0, 0.5, 2.0, 1e-7, true);
   x=minimizer.run(x,p);
   
   //x=minimizer.run(x,p);
   cout << "x=" << x.transpose() << "\nf(x)=" << der_free_objective_t::function(x,p) << endl;
 
   cout << "Right answer was: " << -sin(p(0)) << " " << -sin(p(1)) << endl;
+
+  minimizer.plot("steps.plt",0,1);
   return 0;
 }  
