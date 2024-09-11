@@ -1,5 +1,5 @@
-all:
-	cd examples_smooth && make 
+all: examples
+	cd examples && make 
 
 # test:
 # 	cd apps && make test
