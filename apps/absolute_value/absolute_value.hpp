@@ -1,5 +1,5 @@
 #pragma once
-#include "../../src/derivativeObjective.hpp"
+#include "src/derivativeObjective.hpp"
 #include <cassert>
 #include <cmath>
 

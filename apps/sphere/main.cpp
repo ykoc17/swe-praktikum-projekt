@@ -1,19 +1,22 @@
-/*
 #include "sphere.hpp"
-#include "cppNum/convexObjective/gradientDescent.hpp"
-#include "cppNum/convexObjective/adam.hpp"
-#include "cppNum/linearAlgebra.hpp"
-#include "cppNum/derivative.hpp"
+#include "src/neldermead.hpp"
+#include "src/linearAlgebra.hpp"
 #include <iostream>
 
 int main(int argc, char* argv[]) {
+  std::cout << "Hello, World!" << std::endl;
   using T=double;
   using namespace std;
   assert(argc==2);
   int np=std::stoi(argv[1]), nx=np;
-  la::vector_t<T> p=la::vector_t<T>::Random(np); 
-  la::vector_t<T> x=la::vector_t<T>::Random(nx); 
-  char method;
+
+  la::vector_t<T> p(np);
+  p(0)=1.0; p(1)=2.0;
+
+  la::vector_t<T> x(nx); 
+  x(0)=5.0; x(1)=-9.0;
+
+  /* char method;
   cout << "choose method: y for grandientDescent, n for Adam" << endl;
   cin >> method;
   if(method=='y') {
@@ -26,18 +29,14 @@ int main(int argc, char* argv[]) {
     //minimizer.set_size(np);
     x=minimizer.run(x,p);
     }
-  else{return 0;}
+  else{return 0;} */
+
+  neldermead_minimizer_t<T> minimizer(1.0, 0.5, 2.0, 1e-7, false);
+  x=minimizer.run(x,p);
   
   //x=minimizer.run(x,p);
-  cout << "x=" << x.transpose() << "\nf(x)=" << co::objective_t::f(x,p) << endl
-    << "||dfdx||=" << derivative_t::dfdx<co::objective_t>(x,p).norm() << endl
-    << "spd(ddfdxx)=" << !(derivative_t::ddfdxx<co::objective_t>(x,p).llt().info()) << endl;
+  cout << "x=" << x.transpose() << "\nf(x)=" << der_free_objective_t::function(x,p) << endl;
+
+  cout << "Right answer was: " << -sin(p(0)) << " " << -sin(p(1)) << endl;
   return 0;
 }  
- */
-
-#include <iostream>
-int main() {
-  std::cout << "Hello, World!" << std::endl;
-  return 0;
-}

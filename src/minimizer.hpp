@@ -21,7 +21,7 @@ class minimizer_t {
 template<typename T>
 minimizer_t<T>::minimizer_t(const T& accuracy, bool trace) : _accuracy(accuracy), _trace(trace) {}
 
-// 1D plot
+/* // 1D plot
 template<typename T>
 void minimizer_t<T>::plot(const std::string& filename, int i) const {
   std::ofstream ofs(filename);
@@ -37,4 +37,4 @@ void minimizer_t<T>::plot(const std::string& filename, int i, int j) const {
   for (const auto& state : _states)
     ofs << state(i) << ' ' << state(j) << ' ' << objective_t::f(state,_parameters) << std::endl;
   ofs.close();
-}
+} */
