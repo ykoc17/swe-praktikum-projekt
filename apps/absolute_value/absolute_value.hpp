@@ -4,7 +4,7 @@
 #include <cmath>
 
 template<typename T> 
-void der_objective_t::f(const la::vector_t<SType<T>> &x, SOutType &y, const la::vector_t<T> &p) { 
+void der_objective_t<T>::f(const la::vector_t<SType<T>> &x, SOutType &y, const la::vector_t<T> &p) { 
   IF( x[0] < 0)
   {
     y = -1*x[0]; 
