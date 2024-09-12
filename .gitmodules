@@ -1,0 +1,3 @@
+[submodule "thirdParty/Smoothing_Essential"]
+	path = thirdParty/Smoothing_Essential
+	url = git@github.com:sebastianfchr/Smoothing_Essential.git
