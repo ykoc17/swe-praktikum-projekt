@@ -3,6 +3,7 @@
 #include "linearAlgebra.hpp"
 #include <vector>
 #include <fstream>
+#include <iostream>
 
 template<typename T>
 class minimizer_t {
