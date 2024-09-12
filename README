@@ -1,0 +1,10 @@
+This is a library for optimizing not differentiable or hard-to-differentiate functions using different optimization methods, such as:
+    * Gradient Descent with Smoothing
+    * ADAM with Smoothing
+    * Gradient Sampling
+    * Nelder-Mead Gradient Free Optimization
+    
+In order to use this library please do the following:
+    1. Change BASE_DIR in apps/Makefile.inc to your base directory
+    2. Use g++-11
+    3. Pull the Smoothing_Essential repository
