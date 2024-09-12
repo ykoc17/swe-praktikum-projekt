@@ -6,21 +6,24 @@
 
 
 template<typename T>
-class der_objective_t {
-  static void f(const la::vector_t<SType<T>> &x, SOutType &y, const la::vector_t<T> &p);
-  static std::tuple<T, T, la::vector_t<T>> function_and_derivative(const la::vector_t<T>& x_in, const la::vector_t<T>& p_in, double smfactor);
+struct der_objective_t {
+  static void f(la::vector_t<SType<T>> &x, SOutType &y, const la::vector_t<T> &p);
+  static std::tuple<T, T, la::vector_t<T>> function_and_derivative(la::vector_t<T>& x_in, const la::vector_t<T>& p_in, double smfactor);
 };
 
 template<typename T>
-std::tuple<T, T, la::vector_t<T>> der_objective_t<T>::function_and_derivative(const la::vector_t<T>& x_in, const la::vector_t<T>& p_in, double smfactor=std::numeric_limits<double>::max()) {
+std::tuple<T, T, la::vector_t<T>> der_objective_t<T>::function_and_derivative(la::vector_t<T>& x_in, const la::vector_t<T>& p_in, double smfactor) {
   auto tape_ptr = tape::make_smart_tape_ptr();
-  const la::vector_t<SType<T>> x;
-  x.reserve(x_in.size());
+
+  la::vector_t<SType<T>> x(x_in.size());
+
   for (int i = 0; i < x_in.size(); i++) {
-    x[i] = x_in[i];
+    value(x[i]) = x_in[i];
   }
+  
   set_smfactor(smfactor);
   SOutType y;
+  
   SMOOTHING() {
 
 		f(x, y, p_in);
@@ -37,7 +40,7 @@ std::tuple<T, T, la::vector_t<T>> der_objective_t<T>::function_and_derivative(co
 	// Smooth derivative
   la::vector_t<T> dydx(x.size());
   for (int i = 0; i < x.size(); i++) {
-    dydx[i] = x[i].derivative();
+    dydx[i] = derivative(x[0]);
   }
 
   return std::make_tuple(disc_val, smooth_val, dydx);
