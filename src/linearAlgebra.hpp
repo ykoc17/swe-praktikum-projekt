@@ -1,4 +1,3 @@
-// info@stce.rwth-aachen.de
 #pragma once
 
 #include "Eigen/Dense"

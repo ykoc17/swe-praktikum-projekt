@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 all: examples
 	cd examples && make 
 
@@ -10,10 +11,14 @@ all: examples
 # doc:
 # 	tree lib apps > tree.out
 # 	doxygen
+=======
+all:
+	cd apps && make
+#cd examples && make
+>>>>>>> base_structure
 
 clean:
 	cd apps && make clean
-	cd examples_smooth && make clean
-	rm -fr html tree.out
+#cd examples && make clean
 
-.PHONY: all test depend doc clean
+.PHONY: all clean
