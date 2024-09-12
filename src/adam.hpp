@@ -1,16 +1,16 @@
 #pragma once
 
-#include "minimizer.hpp"
+#include "derivativeMinimizer.hpp"
 #include "linearAlgebra.hpp"
 #include "derivativeObjective.hpp"
 
 template<typename T>
-class adam_minimizer_t : public minimizer_t<T> {
-    using minimizer_t<T>::_states;
-    using minimizer_t<T>::_parameters; 
-    using minimizer_t<T>::_accuracy;
-    using minimizer_t<T>::_trace;
-    double _smfactor;
+class adam_minimizer_t : public der_minimizer_t<T> {
+    using der_minimizer_t<T>::_states;
+    using der_minimizer_t<T>::_parameters; 
+    using der_minimizer_t<T>::_accuracy;
+    using der_minimizer_t<T>::_trace;
+    using der_minimizer_t<T>::_smfactor;
     double _eta;
     double _beta1;
     double _beta2;
@@ -29,13 +29,13 @@ public:
 
 
 template<typename T>
-adam_minimizer_t<T>::adam_minimizer_t(const T& accuracy, bool trace, double smfactor) : minimizer_t<T>(accuracy, trace), _smfactor(smfactor) {}
+adam_minimizer_t<T>::adam_minimizer_t(const T& accuracy, bool trace, double smfactor) : der_minimizer_t<T>(accuracy, trace, smfactor) {}
 
 template<typename T>
 la::vector_t<T> adam_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p) {
     if (_trace) { _states.push_back(x); _parameters=p; }
     int n = x.size();
-    auto [y_disc, y, dydx] = function_and_derivative(x, p, _smfactor);
+    auto [y_disc, y, dydx] = der_objective_t<T>::function_and_derivative(x, p, _smfactor);
     la::vector_t<T> vt(n), vt_prev(n);
     la::vector_t<T> st(n), st_prev(n);
     la::vector_t<T> dx(n);
@@ -52,7 +52,7 @@ la::vector_t<T> adam_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T
         dx = _eta * temp2;
         x -= dx;
         if (_trace) _states.push_back(x);
-        auto [y_disc, y, dydx] = function_and_derivative(x, p, _smfactor);
+        auto [y_disc, y, dydx] = der_objective_t<T>::function_and_derivative(x, p, _smfactor);
     } while (dydx.norm()>_accuracy);
     return x;
 }
