@@ -68,7 +68,7 @@ la::vector_t<T> adam_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T
         std::cout << "y_new= " << y_new << std::endl;
         std::cout << "dydx= " << dydx(0) << std::endl;
         std::cout << "norm= " << dydx.norm() << std::endl;
-        std::this_thread::sleep_for(std::chrono::milliseconds(2000));
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
         std::cout << "" << std::endl;
     } while (dydx.norm()>_accuracy);
     return x;

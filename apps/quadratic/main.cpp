@@ -18,7 +18,6 @@ int main(int argc, char* argv[]) {
   p(0)=1.0;
 
 std::cout << "Nelder Mead" << std::endl;
-
   neldermead_minimizer_t<T> minimizer1(1.0, 0.5, 2.0, 1e-7, true);
   x=minimizer1.run(x,p);
   std::cout << "x=" << x.transpose() << "\nf(x)=" << der_free_objective_t::function(x,p) << std::endl;
