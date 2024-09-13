@@ -3,6 +3,8 @@
 #include "derivativeMinimizer.hpp"
 #include "linearAlgebra.hpp"
 #include "derivativeObjective.hpp"
+#include <thread>
+#include <chrono>
 
 template<typename T>
 class adam_minimizer_t : public der_minimizer_t<T> {
@@ -19,8 +21,8 @@ class adam_minimizer_t : public der_minimizer_t<T> {
 public:
     adam_minimizer_t(const T& accuracy, bool trace=false, double smfactor=std::numeric_limits<double>::max());
     la::vector_t<T> run(la::vector_t<T>, const la::vector_t<T>&);
-    void set_params(double _eta, double _beta1, double _beta2, double _epsilon) {
-        _eta = _eta; _beta1 = _beta1; _beta2 = _beta2; _epsilon = _epsilon;
+    void set_params(double eta, double beta1, double beta2, double epsilon) {
+        _eta = eta; _beta1 = beta1; _beta2 = beta2; _epsilon = epsilon;
     }
     //void set_size(int _n) {
     //    n = _n;
@@ -36,6 +38,11 @@ la::vector_t<T> adam_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T
     if (_trace) { _states.push_back(x); _parameters=p; }
     int n = x.size();
     auto [y_disc, y, dydx] = der_objective_t<T>::function_and_derivative(x, p, _smfactor);
+    std::cout << "x_0= " << x(0) << std::endl;
+    std::cout << "y_0= " << y << std::endl;
+    std::cout << "dydx0= " << dydx(0) << std::endl;
+    std::cout << "" << std::endl;
+
     la::vector_t<T> vt(n), vt_prev(n);
     la::vector_t<T> st(n), st_prev(n);
     la::vector_t<T> dx(n);
@@ -49,10 +56,20 @@ la::vector_t<T> adam_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T
         for(int i=0;i<n;i++) {temp1[i]=dydx[i]*dydx[i];} 
         st = _beta2 * st_prev - (1 - _beta2) * temp1;
         for(int i=0;i<n;i++) {temp2[i]=dydx[i]*vt[i]/-sqrt(abs(st[i])+_epsilon);} 
+        std::cout << "temp2= " << temp2(0) << std::endl;
+        std::cout << "eta= " << _eta << std::endl;
         dx = _eta * temp2;
+        std::cout << "dx= " << dx(0) << std::endl;
         x -= dx;
         if (_trace) _states.push_back(x);
-        auto [y_disc, y, dydx] = der_objective_t<T>::function_and_derivative(x, p, _smfactor);
+        auto [y_disc_new, y_new, dydx_new] = der_objective_t<T>::function_and_derivative(x, p, _smfactor);
+        dydx = dydx_new;
+        std::cout << "x= " << x(0) << std::endl;
+        std::cout << "y_new= " << y_new << std::endl;
+        std::cout << "dydx= " << dydx(0) << std::endl;
+        std::cout << "norm= " << dydx.norm() << std::endl;
+        std::this_thread::sleep_for(std::chrono::milliseconds(2000));
+        std::cout << "" << std::endl;
     } while (dydx.norm()>_accuracy);
     return x;
 }

@@ -34,7 +34,7 @@ int main(int argc, char* argv[]) {
 
 //Gradient Descent
   cout << "Gradient Descent" << endl;
-  gradientdescent_minimizer_t<T> minimizer1(1e-7);
+  gradientdescent_minimizer_t<T> minimizer1(1e-7, true, std::numeric_limits<double>::max());
   x=minimizer1.run(x,p);
 
   auto [y_disc1, y1, dydx1] = der_objective_t<T>::function_and_derivative(x, p, std::numeric_limits<double>::max());

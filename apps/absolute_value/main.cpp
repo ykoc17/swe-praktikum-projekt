@@ -15,7 +15,7 @@ int main(int argc, char* argv[]) {
 
   la::vector_t<T> p(0);
 
-  gradientdescent_minimizer_t<T> minimizer(1e-7, true, 10.0);
+  gradientdescent_minimizer_t<T> minimizer(0.8, true, 10.0);
   x=minimizer.run(x,p);
   minimizer.plot("steps.plt",0);
 
