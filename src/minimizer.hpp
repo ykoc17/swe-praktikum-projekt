@@ -15,8 +15,8 @@ class minimizer_t {
 
   public:
     minimizer_t(const T& accuracy, bool trace);
-    virtual void plot(const std::string& filename, int i) const=0; // 1D plot
-    virtual void plot(const std::string& filename, int i, int j) const=0; // 2D plot
+    virtual void plot(const std::string& filename, int i)=0; // 1D plot
+    virtual void plot(const std::string& filename, int i, int j)=0; // 2D plot
 };
 
 template<typename T>

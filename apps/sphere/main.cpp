@@ -37,7 +37,7 @@ int main(int argc, char* argv[]) {
   gradientdescent_minimizer_t<T> minimizer1(1e-7);
   x=minimizer1.run(x,p);
 
-  auto [y_disc1, y1, dydx1] = der_objective_t<T>::function_and_derivative(x, p);
+  auto [y_disc1, y1, dydx1] = der_objective_t<T>::function_and_derivative(x, p, std::numeric_limits<double>::max());
   cout << "x=" << x.transpose() << "\nf(x)=" << y1 << endl;
   cout << "Right answer was: " << -sin(p(0)) << " " << -sin(p(1)) << endl;
 
