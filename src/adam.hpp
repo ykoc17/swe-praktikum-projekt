@@ -38,9 +38,11 @@ la::vector_t<T> adam_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T
     if (_trace) { _states.push_back(x); _parameters=p; }
     int n = x.size();
     auto [y_disc, y, dydx] = der_objective_t<T>::function_and_derivative(x, p, _smfactor);
-    std::cout << "x_0= " << x(0) << std::endl;
+    std::cout << "x_00= " << x(0) << std::endl;
+    std::cout << "x_01" << x(1) << std::endl;
     std::cout << "y_0= " << y << std::endl;
     std::cout << "dydx0= " << dydx(0) << std::endl;
+    std::cout << "dydx1= " << dydx(1) << std::endl;
     std::cout << "" << std::endl;
 
     la::vector_t<T> vt(n), vt_prev(n);
@@ -56,19 +58,18 @@ la::vector_t<T> adam_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T
         for(int i=0;i<n;i++) {temp1[i]=dydx[i]*dydx[i];} 
         st = _beta2 * st_prev - (1 - _beta2) * temp1;
         for(int i=0;i<n;i++) {temp2[i]=dydx[i]*vt[i]/-sqrt(abs(st[i])+_epsilon);} 
-        std::cout << "temp2= " << temp2(0) << std::endl;
-        std::cout << "eta= " << _eta << std::endl;
         dx = _eta * temp2;
         std::cout << "dx= " << dx(0) << std::endl;
         x -= dx;
         if (_trace) _states.push_back(x);
         auto [y_disc_new, y_new, dydx_new] = der_objective_t<T>::function_and_derivative(x, p, _smfactor);
         dydx = dydx_new;
-        std::cout << "x= " << x(0) << std::endl;
+        std::cout << "x0= " << x(0) << std::endl;
+        std::cout << "x1= " << x(1) << std::endl;
         std::cout << "y_new= " << y_new << std::endl;
         std::cout << "dydx= " << dydx(0) << std::endl;
+        std::cout << "dydx= " << dydx(1) << std::endl;
         std::cout << "norm= " << dydx.norm() << std::endl;
-        std::this_thread::sleep_for(std::chrono::milliseconds(500));
         std::cout << "" << std::endl;
     } while (dydx.norm()>_accuracy);
     return x;

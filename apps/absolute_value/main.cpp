@@ -20,12 +20,12 @@ std::cout << "Nelder Mead" << std::endl;
   neldermead_minimizer_t<T> minimizer1(1.0, 0.5, 2.0, 1e-7, true);
   x=minimizer1.run(x,p);
   std::cout << "x=" << x.transpose() << "\nf(x)=" << der_free_objective_t::function(x,p) << std::endl;
-  minimizer1.plot("steps_gd.plt",0);
+  minimizer1.plot("steps_nm.plt",0);
 
   x(0)=7.0;
 
 std::cout << "Gradient Descent" << std::endl;
-  gradientdescent_minimizer_t<T> minimizer(1e-3, true, std::numeric_limits<double>::max());
+  gradientdescent_minimizer_t<T> minimizer(1e-3, true, 5.0);
   x=minimizer.run(x,p);
   minimizer.plot("steps_gd.plt",0);
 
