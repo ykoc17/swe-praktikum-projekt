@@ -1,6 +1,7 @@
 #include "quadratic.hpp"
 #include "src/gradientDescent.hpp"
 #include "src/adam.hpp"
+#include "src/nelderMead.hpp"
 #include "src/linearAlgebra.hpp"
 #include <iostream>
 
@@ -15,6 +16,15 @@ int main(int argc, char* argv[]) {
   int np=nx;
   la::vector_t<T> p(np);
   p(0)=1.0;
+
+std::cout << "Nelder Mead" << std::endl;
+
+  neldermead_minimizer_t<T> minimizer1(1.0, 0.5, 2.0, 1e-7, true);
+  x=minimizer1.run(x,p);
+  std::cout << "x=" << x.transpose() << "\nf(x)=" << der_free_objective_t::function(x,p) << std::endl;
+  minimizer1.plot("steps_gd.plt",0);
+
+  x(0)=7.0;
 
 std::cout << "Gradient Descent" << std::endl;
   gradientdescent_minimizer_t<T> minimizer(1e-3, true, std::numeric_limits<double>::max());
