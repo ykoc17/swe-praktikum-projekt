@@ -3,6 +3,7 @@
 #include "src/linearAlgebra.hpp"
 #include "src/gradientDescent.hpp"
 #include "src/adam.hpp"
+#include "src/gradientSampling.hpp"
 #include <iostream>
 
 int main(int argc, char* argv[]) {
@@ -32,7 +33,7 @@ int main(int argc, char* argv[]) {
  
   x(0)=5.0; x(1)=-9.0;*/
 
-//Gradient Descent
+/*//Gradient Descent
   cout << "Gradient Descent" << endl;
   gradientdescent_minimizer_t<T> minimizer1(1e-7, true, std::numeric_limits<double>::max());
   x=minimizer1.run(x,p);
@@ -42,7 +43,7 @@ int main(int argc, char* argv[]) {
   cout << "Right answer was: " << -sin(p(0)) << " " << -sin(p(1)) << endl;
 
   minimizer1.plot("steps_gd.plt",0,1);
-
+*/
 
 
 /*   x(0)=5.0; x(1)=-9.0;
@@ -61,6 +62,11 @@ int main(int argc, char* argv[]) {
   
   minimizer2.plot("steps_adam.plt",0,1); */
 
+//GS
+  cout << "Gradient Sampling" << endl;
+  gradientsampling_minimizer_t<T> minimizer3(1e-5, false, std::numeric_limits<double>::max());
+  minimizer3.set_params(0.9, 0.99, 2.5, 0.6, 0.7);
+  x = minimizer3.run(x,p);
 
   return 0;
 }  
