@@ -51,21 +51,20 @@ la::vector_t<T> gradientdescent_minimizer_t<T>::run(la::vector_t<T> x, const la:
       std::cout << "y_trial= " << y << std::endl;
     }
     std::cout << "alpha_end= " << alpha << std::endl;
-    std::cout << "y= " << y << std::endl;
     std::cout << "dydx0= " << dydx(0) << std::endl;
     std::cout << "dydx1= " << dydx(1) << std::endl;
-    std::cout << "x calculated " << std::endl;
+    std::cout << "x calculated: " << std::endl;
     x-=alpha*dydx;
     std::cout << "x0= " << x(0) << std::endl;
     std::cout << "x1= " << x(1) << std::endl;
     if (_trace) _states.push_back(x);
     auto [y_disc_new, y_new, dydx_new] = der_objective_t<T>::function_and_derivative(x, p, _smfactor);
     dydx=dydx_new;
-    std::cout << "y= " << y << std::endl;
+    std::cout << "y= " << y_new << std::endl;
     std::cout << "dydx0= " << dydx(0) << std::endl;
     std::cout << "dydx1= " << dydx(1) << std::endl;
     std::cout << "norm= " << dydx.norm() << std::endl;
-    std::this_thread::sleep_for(std::chrono::milliseconds(2000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     std::cout << "" << std::endl;
   } while (dydx.norm()>_accuracy);
   return x;

@@ -35,7 +35,7 @@ std::cout << "Gradient Descent" << std::endl;
   x(0)=7.0;
 
 std::cout << "\nAdam" << std::endl;
-  adam_minimizer_t<T> minimizer2(1e-3, true, 10.0);
+  adam_minimizer_t<T> minimizer2(1e-3, true, 5.0);
   minimizer2.set_params(0.1, 0.9, 0.999, 1e-8);
   //minimizer.set_size(np);
   x=minimizer2.run(x,p);

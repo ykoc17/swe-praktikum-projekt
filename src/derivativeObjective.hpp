@@ -40,7 +40,7 @@ std::tuple<T, T, la::vector_t<T>> der_objective_t<T>::function_and_derivative(la
 	// Smooth derivative
   la::vector_t<T> dydx(x.size());
   for (int i = 0; i < x.size(); i++) {
-    dydx[i] = derivative(x[0]);
+    dydx[i] = derivative(x[i]);
   }
 
   return std::make_tuple(disc_val, smooth_val, dydx);
