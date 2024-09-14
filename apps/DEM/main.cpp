@@ -8,10 +8,8 @@
 int main(int argc, char* argv[]) {
   using T=double;
   using namespace std;
-  assert(argc==2);
-  int nx=std::stoi(argv[1]);
 
-  la::vector_t<T> x(nx); 
+  la::vector_t<T> x(2); 
   x(0)=1.0;
   x(1)=1.0;
 
@@ -42,7 +40,6 @@ std::cout << "\nGradient Descent" << std::endl;
 std::cout << "\nAdam" << std::endl;
   adam_minimizer_t<T> minimizer2(1e-2, true, 0.5);
   minimizer2.set_params(0.1, 0.9, 0.999, 1e-8);
-  //minimizer.set_size(np);
   x=minimizer2.run(x,p);
   minimizer2.plot("steps_adam.plt",0);
 
@@ -57,6 +54,7 @@ std::cout << "\nAdam" << std::endl;
   std::cout << "x=" << x_gd.transpose() << "\nf(x)=" << der_free_objective_t::function(x_gd,p) << std::endl;
   std::cout << "Adam" << std::endl;
   std::cout << "x=" << x_adam.transpose() << "\nf(x)=" << der_free_objective_t::function(x_adam,p) << std::endl;
+  std::cout << "Right answer: x=[0,-3], f(x)=-3" << std::endl;
   
   return 0;
 }  

@@ -16,10 +16,10 @@ int main(int argc, char* argv[]) {
   la::vector_t<T> p(6);
   p(0)=2.0;
   p(1)=1.0;
-  p(2)=3.0;
-  p(3)=1.0;
+  p(2)=0.0;
+  p(3)=0.0;
   p(4)=0.0;
-  p(5)=0.0;
+  p(5)=5.0;
 
 /* std::cout << "Nelder Mead" << std::endl;
   neldermead_minimizer_t<T> minimizer1(1.0, 0.5, 2.0, 1e-7, true);
@@ -41,7 +41,7 @@ std::cout << "Gradient Descent" << std::endl;
   x(0)=2.0;
   x(1)=3.0;
 
-/* std::cout << "\nAdam" << std::endl;
+std::cout << "\nAdam" << std::endl;
   adam_minimizer_t<T> minimizer2(1e-3, true, 10.0);
   minimizer2.set_params(0.1, 0.9, 0.999, 1e-8);
   x=minimizer2.run(x,p);
@@ -49,7 +49,7 @@ std::cout << "Gradient Descent" << std::endl;
 
   auto [y_disc2, y2, dydx2] = der_objective_t<T>::function_and_derivative(x, p, std::numeric_limits<double>::max());
   cout << "x=" << x.transpose() << "\nf(x)=" << y2 << endl;
-
+/*
 //GS
   cout << "Gradient Sampling" << endl;
   gradientsampling_minimizer_t<T> minimizer3(1e-5, false, std::numeric_limits<double>::max());

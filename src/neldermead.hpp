@@ -44,7 +44,9 @@ la::vector_t<T> neldermead_minimizer_t<T>::run(la::vector_t<T> x, const la::vect
         values[i] = der_free_objective_t::function(simplex[i], p);
     }
 
+    int i = 0;
     while (true) {
+        i++;
         // Sort the simplex vertices based on their function values
         std::vector<int> sorted_indices(n + 1);  // Use std::vector for sorted indices
 
@@ -113,5 +115,6 @@ la::vector_t<T> neldermead_minimizer_t<T>::run(la::vector_t<T> x, const la::vect
 
     // Update the input vector with the best solution
     x = simplex[0];
+    std::cout << "Number of steps= " << i << std::endl;
     return x;
 }
