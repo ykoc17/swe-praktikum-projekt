@@ -39,72 +39,16 @@ template<typename T>
 la::vector_t<T> compute_convex_combination(const la::vector_t<la::vector_t<T>>& gradients) {
     int m = gradients.size();
     int dim = gradients[0].size();
-
-    // Create a random generator for convex combination coefficients
-    std::random_device _rd;
-    std::mt19937 gen(_rd());
-    std::uniform_real_distribution<> dist(0.0, 1.0);
-
-    // Random convex coefficients (weights) that sum to 1
-    la::vector_t<T> weights(m);
-    double sum_weights = 0.0;
-
-    for (int i=0; i<m; ++i) {
-        weights[i] = dist(gen);
-        sum_weights += weights[i];
-    }
-    for (int i=0; i<m; ++i){
-        weights[i] /= sum_weights;  // Normalize to ensure they sum to 1
-    }
-
-    // Compute the convex combination of the gradients
-    la::vector_t<T> convex_combination(dim);
-    for (int i=0; i<dim; ++i) {
-        convex_combination[i] = 0;
-    }
-    for (int i=0; i<dim; ++i) {
-        convex_combination += weights[i] * gradients[i];
-    }
-    return convex_combination;
-}
-/*
-template<typename T>
-bool comparePoints(const la::vector_t<T> &a, const la::vector_t<T> &b) {
-    return (a.x() < b.x()) || (a.x() == b.x() && a.y() < b.y());
-}
-template<typename T>
-double cross(const la::vector_t<T> &O, const la::vector_t<T> &A, const la::vector_t<T> &B) {
-    return (A.x() - O.x()) * (B.y() - O.y()) - (A.y() - O.y()) * (B.x() - O.x());
-}
-template<typename T>
-la::vector_t<la::vector_t<T>> computeConvexHull(const la::vector_t<la::vector_t<T>> &points) {
-    la::vector_t<la::vector_t<T>> sortedPoints = points;
-    // Sort the points lexicographically
-    std::sort(sortedPoints.begin(), sortedPoints.end(), comparePoints);
-
-    la::vector_t<la::vector_t<T>> hull;
-
-    // Construct the lower hull
-    for (const auto &point : sortedPoints) {
-        while (hull.size() >= 2 && cross(hull[hull.size() - 2], hull[hull.size() - 1], point) <= 0) {
-            hull.pop_back();
+    la::vector_t<T> g_k(dim);
+    for (int i=0; i<dim; i++) {
+        double temp = 0;
+        for (int j=0; j<m; j++) {
+            temp += gradients[j][i];
+        g_k[i] = temp/m;
         }
-        hull.push_back(point);
     }
-
-    // Construct the upper hull
-    size_t lowerHullSize = hull.size();
-    for (int i = sortedPoints.size() - 1; i >= 0; --i) {
-        while (hull.size() > lowerHullSize && cross(hull[hull.size() - 2], hull[hull.size() - 1], sortedPoints[i]) <= 0) {
-            hull.pop_back();
-        }
-        hull.push_back(sortedPoints[i]);
-    }
-
-    // Remove the last point since it's the same as the first point
-    hull.pop_back();
-    return hull;
-}*/
+    return g_k;
+}
 
 template<typename T>
 gradientsampling_minimizer_t<T>::gradientsampling_minimizer_t(const T& accuracy, bool trace, double smfactor): der_minimizer_t<T>(accuracy, trace, smfactor) {}
@@ -114,7 +58,7 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
     if (_trace) { _states.clear(); _states.push_back(x); _parameters=p; }
     int n = x.size();
     int m = n+1;    // sample size
-    auto [y_disc, y, dydx] = der_objective_t<T>::function_and_derivative(x, p, max_smfactor);
+    auto [y_disc, y, dydx] = der_objective_t<T>::function_and_derivative(x, p, _smfactor);
     // f muss bei x0 diff-bar sein
     if (!dydx.allFinite()) {
         std::cout << "f is not differentiable in x0" << std::endl;
@@ -124,8 +68,9 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
     la::vector_t<T> x_k = x;    
     la::vector_t<T> x_k_new;
     double y_disc_new; double y_new; double dydx_new;
-    double r_k = 2.0; double r_k_new;  // sample radius
-    double v_k = 2.0; double v_k_new; // stationarity target
+    double r_k = 3; double r_k_new;  // sample radius
+    double v_k = 2.5; double v_k_new; // stationarity target
+    // Rosenbrock: r_k = 0.1; v_k = 10.0;
     double t_k;
     la::vector_t<la::vector_t<T>> samples(m);  // Create a vector of size m
     for (int i = 0; i < m; ++i) {
@@ -137,7 +82,7 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
     }
 
     for (int k=0; ;k++) {
-        auto [y_disc_k, y_k, dydx_k] = der_objective_t<T>::function_and_derivative(x_k, p, max_smfactor);
+        auto [y_disc_k, y_k, dydx_k] = der_objective_t<T>::function_and_derivative(x_k, p, _smfactor);
         // independently sample around x_k
         std::random_device rd;
         std::mt19937 gen(rd());
@@ -151,7 +96,7 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
         }
         //std::cout << "gradients" << std::endl;
         for (int i=0; i<m; i++) {
-            auto [y_disc, y, dydx] = der_objective_t<T>::function_and_derivative(samples[i], p, max_smfactor);
+            auto [y_disc, y, dydx] = der_objective_t<T>::function_and_derivative(samples[i], p, _smfactor);
             sample_gradients[i] = dydx;
             //std::cout << sample_gradients[i] << std::endl;
         
@@ -166,6 +111,7 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
         }*/
         // check termination conditions
         double norm_g_k = g_k.norm();
+        //std::cout << norm_g_k << std::endl;
         if (norm_g_k <= _accuracy && r_k <= r_opt) {
             return x_k;
         }
@@ -180,9 +126,8 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
             for (int i=0; ; i++) {
                 t_k = pow(gamma,i);
                 x_k_new = x_k-t_k*g_k;
-                auto [y_disc_new, y_new, dydx_new] = der_objective_t<T>::function_and_derivative(x_k_new, p, max_smfactor);
-                if (y_disc_new >= (y_disc_k - beta*t_k*norm_g_k*norm_g_k)) {
-                    t_k /= gamma;
+                auto [y_disc_new, y_new, dydx_new] = der_objective_t<T>::function_and_derivative(x_k_new, p, _smfactor);
+                if (y_disc_new <= (y_disc_k - beta*t_k*norm_g_k*norm_g_k)) {
                     break;
                 }
             }
@@ -200,7 +145,7 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
                 for (int i=0; i<n; i++) {
                     x_k_new[i] = x_k[i] + dis(gen);
                 }
-                auto [y_disc_new, y_new, dydx_new] = der_objective_t<T>::function_and_derivative(x_k_new, p, max_smfactor);
+                auto [y_disc_new, y_new, dydx_new] = der_objective_t<T>::function_and_derivative(x_k_new, p, _smfactor);
                 temp = x_k - t_k * g_k * x_k_new; 
             } while ((y_disc_new >= y_disc_k-beta*t_k*norm_g_k*norm_g_k) && (temp.norm() > std::min(t_k,r_k)*norm_g_k));
         }
