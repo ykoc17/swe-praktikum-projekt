@@ -3,6 +3,8 @@
 #include "src/adam.hpp"
 #include "src/nelderMead.hpp"
 #include "src/linearAlgebra.hpp"
+#include "src/gradientSampling.hpp"
+
 #include <iostream>
 
 int main(int argc, char* argv[]) {

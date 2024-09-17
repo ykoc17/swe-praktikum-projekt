@@ -62,8 +62,8 @@ la::vector_t<T> adam_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T
         for(int m=0;m<n;m++) {vt_hat[m]=vt[m]/(1-pow(_beta1,j));}
         for(int m=0;m<n;m++) {st_hat[m]=st[m]/(1-pow(_beta2,j));}
 
-        for(int m=0;m<n;m++) {temp2[m]=dydx[m]*vt_hat[m]/sqrt(st_hat[m]+_epsilon);} 
-        dx = (-1) * _eta * temp2;
+        for(int m=0;m<n;m++) {temp2[m]=vt_hat[m]/(sqrt(st_hat[m])+_epsilon);} 
+        dx = _eta * temp2;
         std::cout << "dx0= " << dx(0) << std::endl;
         //std::cout << "dx1= " << dx(1) << std::endl;
         x -= dx;
@@ -77,7 +77,7 @@ la::vector_t<T> adam_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T
         //std::cout << "dydx1= " << dydx(1) << std::endl;
         std::cout << "norm= " << dydx.norm() << std::endl;
         std::cout << "" << std::endl;
-        //std::this_thread::sleep_for(std::chrono::milliseconds(200));
+        std::this_thread::sleep_for(std::chrono::milliseconds(200));
 
     } while (dydx.norm()>_accuracy);
     std::cout << "Number of steps= " << j << std::endl;
