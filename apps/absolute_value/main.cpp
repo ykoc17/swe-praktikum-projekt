@@ -46,14 +46,14 @@ std::cout << "\nAdam" << std::endl;
 
   x(0)=7.0;
 
-//GS
+/* //GS
   cout << "\nGradient Sampling" << endl;
   gradientsampling_minimizer_t<T> minimizer3(1e-5, false, 5.0);
   minimizer3.set_params(0.9, 0.99, 2.5, 0.6, 0.7);
   x = minimizer3.run(x,p);
   
   auto [y_disc3, y3, dydx3] = der_objective_t<T>::function_and_derivative(x, p, 5.0);
-  cout << "x=" << x.transpose() << "\nf(x)=" << y3 << endl;
+  cout << "x=" << x.transpose() << "\nf(x)=" << y3 << endl; */
 
   
   return 0;

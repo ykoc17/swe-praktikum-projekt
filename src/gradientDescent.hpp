@@ -47,12 +47,7 @@ la::vector_t<T> gradientdescent_minimizer_t<T>::run(la::vector_t<T> x, const la:
     if (_trace) _states.push_back(x);
     auto [y_disc_new, y_new, dydx_new] = der_objective_t<T>::function_and_derivative(x, p, _smfactor);
     dydx=dydx_new;
-    std::cout << "y= " << y_new << std::endl;
-    std::cout << "dydx0= " << dydx(0) << std::endl;
-    //std::cout << "dydx1= " << dydx(1) << std::endl;
-    std::cout << "norm= " << dydx.norm() << std::endl;
-    //std::this_thread::sleep_for(std::chrono::milliseconds(1000));
-    std::cout << "" << std::endl;
+    
   } while (dydx.norm()>_accuracy);
   std::cout << "Number of steps= " << i << std::endl;
   return x;

@@ -50,11 +50,11 @@ std::cout << "\nAdam" << std::endl;
   auto [y_disc2, y2, dydx2] = der_objective_t<T>::function_and_derivative(x, p, std::numeric_limits<double>::max());
   cout << "x=" << x.transpose() << "\nf(x)=" << y2 << endl;
 
-//GS
+/* //GS
   cout << "Gradient Sampling" << endl;
   gradientsampling_minimizer_t<T> minimizer3(1e-5, false, std::numeric_limits<double>::max());
   minimizer3.set_params(0.9, 0.99, 2.5, 0.6, 0.7);
-  x = minimizer3.run(x,p); 
+  x = minimizer3.run(x,p);  */
 
   return 0;
 }  

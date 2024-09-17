@@ -49,14 +49,14 @@ std::cout << "\nAdam" << std::endl;
   cout << "x=" << x.transpose() << "\nf(x)=" << y2 << endl;
   la::vector_t<T> x_adam = x;
 
-std::cout << "Gradient Sampling" << endl;
+/* std::cout << "Gradient Sampling" << endl;
   gradientsampling_minimizer_t<T> minimizer3(1e-5, false, 0.5);
   minimizer3.set_params(0.9, 0.99, 2.5, 0.6, 0.7);
   x = minimizer3.run(x,p);
 
   auto [y_disc3, y3, dydx3] = der_objective_t<T>::function_and_derivative(x, p, 0.5);
   cout << "x=" << x.transpose() << "\nf(x)=" << y3 << endl;
-  la::vector_t<T> x_gs = x;
+  la::vector_t<T> x_gs = x; */
 
 
   std::cout << "\nResults:" << std::endl;
@@ -66,8 +66,8 @@ std::cout << "Gradient Sampling" << endl;
   std::cout << "x=" << x_gd.transpose() << "\nf(x)=" << y << std::endl;
   std::cout << "Adam" << std::endl;
   std::cout << "x=" << x_adam.transpose() << "\nf(x)=" << y2 << std::endl;
-  std::cout << "Gradient Sampling" << std::endl;
-  std::cout << "x=" << x_gs.transpose() << "\nf(x)=" << y3 << std::endl;
+/*   std::cout << "Gradient Sampling" << std::endl;
+  std::cout << "x=" << x_gs.transpose() << "\nf(x)=" << y3 << std::endl; */
   std::cout << "Right answer: x=[0,-3], f(x)=-3" << std::endl;
   
   return 0;

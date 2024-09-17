@@ -60,14 +60,14 @@ int main(int argc, char* argv[]) {
   
   minimizer2.plot("steps_adam.plt",0,1);
 
-//GS
+/* //GS
   cout << "Gradient Sampling" << endl;
   gradientsampling_minimizer_t<T> minimizer3(1e-5, false, std::numeric_limits<double>::max());
   minimizer3.set_params(0.9, 0.99, 2.5, 0.6, 0.7);
   x = minimizer3.run(x,p);
   auto [y_disc3, y3, dydx3] = der_objective_t<T>::function_and_derivative(x, p, std::numeric_limits<double>::max());
   cout << "x=" << x.transpose() << "\nf(x)=" << y3 << endl;
-  cout << "Right answer was: " << -sin(p(0)) << " " << -sin(p(1)) << endl;
+  cout << "Right answer was: " << -sin(p(0)) << " " << -sin(p(1)) << endl; */
 
   return 0;
 }  
