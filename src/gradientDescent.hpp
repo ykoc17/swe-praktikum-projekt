@@ -42,6 +42,23 @@ class gradientdescent_minimizer_t : public der_minimizer_t<T> {
         _sm_update_factor = sm_update_factor;
         return *this;
     }
+
+    T get_accuracy() const {
+        return _accuracy;
+    }
+    double get_smfactor() const {
+        return _smfactor;
+    }
+    double get_sm_upper_bound() const {
+        return _sm_upper_bound;
+    }
+    double get_sm_lower_bound() const {
+        return _sm_lower_bound;
+    }
+    double get_sm_update_factor() const {
+        return _sm_update_factor;
+    }
+
 };
 
 
