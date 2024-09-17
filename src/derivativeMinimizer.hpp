@@ -11,15 +11,19 @@ protected:
     using minimizer_t<T>::_accuracy;
     using minimizer_t<T>::_trace;
     double _smfactor;
+    bool _adaptive_sm;
+    double _sm_upper_bound;
+    double _sm_lower_bound;
+    double _sm_update_factor;
 
   public:
-    der_minimizer_t(const T& accuracy, bool trace, double smfactor=std::numeric_limits<double>::max());
+    der_minimizer_t(const T& accuracy, bool trace, double smfactor=std::numeric_limits<double>::max(), bool adaptive_sm=false, double sm_upper_bound=std::numeric_limits<double>::max(), double sm_lower_bound=std::numeric_limits<double>::min(), double sm_update_factor=0.1);
     virtual void plot(const std::string& filename, int i); // 1D plot
     virtual void plot(const std::string& filename, int i, int j); // 2D plot
 };
 
 template<typename T>
-der_minimizer_t<T>::der_minimizer_t(const T& accuracy, bool trace, double smfactor) : minimizer_t<T>(accuracy, trace), _smfactor(smfactor) {}
+der_minimizer_t<T>::der_minimizer_t(const T& accuracy, bool trace, double smfactor, bool adaptive_sm, double sm_upper_bound, double sm_lower_bound, double sm_update_factor) : minimizer_t<T>(accuracy, trace), _smfactor(smfactor), _adaptive_sm(adaptive_sm), _sm_upper_bound(sm_upper_bound), _sm_lower_bound(sm_lower_bound), _sm_update_factor(sm_update_factor) {}
 
 
 template<typename T>

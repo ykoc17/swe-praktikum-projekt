@@ -111,7 +111,7 @@ gradientsampling_minimizer_t<T>::gradientsampling_minimizer_t(const T& accuracy,
 
 template<typename T>
 la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p) {
-    if (_trace) { _states.push_back(x); _parameters=p; }
+    if (_trace) { _states.clear(); _states.push_back(x); _parameters=p; }
     int n = x.size();
     int m = n+1;    // sample size
     auto [y_disc, y, dydx] = der_objective_t<T>::function_and_derivative(x, p, max_smfactor);

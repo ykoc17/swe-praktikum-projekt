@@ -29,7 +29,7 @@ neldermead_minimizer_t<T>::neldermead_minimizer_t(double alpha, double beta, dou
 
 template<typename T>
 la::vector_t<T> neldermead_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p) {
-    if (_trace) { _states.push_back(x); _parameters=p; }
+    if (_trace) { _states.clear(); _states.push_back(x); _parameters=p; }
     const int n = x.size();
     std::vector<la::vector_t<T>> simplex(n + 1, x);
     la::vector_t<T> values(n + 1);

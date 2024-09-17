@@ -28,26 +28,51 @@ std::cout << "Nelder Mead" << std::endl;
   x(1)=1.0;
 
 std::cout << "\nGradient Descent" << std::endl;
-  gradientdescent_minimizer_t<T> minimizer(1e-2, true, 0.5);
+  gradientdescent_minimizer_t<T> minimizer(true, false);
+  minimizer.set_accuracy(1e-2).set_smfactor(0.5);
   x=minimizer.run(x,p);
   minimizer.plot("steps_gd.plt",0);
 
   auto [y_disc, y, dydx] = der_objective_t<T>::function_and_derivative(x, p, 0.5);
-  cout << "x=" << x.transpose() << "\nf(x)=" << y << endl;
-  la::vector_t<T> x_gd = x;
+  cout << "Opt-off: x=" << x.transpose() << "\nf(x)=" << y << endl;
+
+  x(0)=1.0;
+  x(1)=1.0;
+
+std::cout << "\nGradient Descent" << std::endl;
+  gradientdescent_minimizer_t<T> minimizer5(true, true);
+  minimizer5.set_accuracy(1e-2).set_smfactor(0.5).set_sm_upper_bound(2).set_sm_lower_bound(1e-8).set_sm_update_factor(0.1);
+  x=minimizer5.run(x,p);
+  minimizer5.plot("steps_gd.plt",0);
+
+  auto [y_disc5, y5, dydx5] = der_objective_t<T>::function_and_derivative(x, p, 0.5);
+  cout << "Opt-on: x=" << x.transpose() << "\nf(x)=" << y5 << endl;
 
   x(0)=1.0;
   x(1)=1.0;
 
 std::cout << "\nAdam" << std::endl;
-  adam_minimizer_t<T> minimizer2(1e-2, true, 0.5);
+  adam_minimizer_t<T> minimizer2(true, false);
+  minimizer2.set_accuracy(1e-2).set_smfactor(0.5);
   minimizer2.set_params(0.1, 0.9, 0.999, 1e-8);
   x=minimizer2.run(x,p);
   minimizer2.plot("steps_adam.plt",0);
 
   auto [y_disc2, y2, dydx2] = der_objective_t<T>::function_and_derivative(x, p, 0.5);
-  cout << "x=" << x.transpose() << "\nf(x)=" << y2 << endl;
-  la::vector_t<T> x_adam = x;
+  cout << "Opt-off: x=" << x.transpose() << "\nf(x)=" << y2 << endl;
+
+  x(0)=1.0;
+  x(1)=1.0;
+
+std::cout << "\nAdam" << std::endl;
+  adam_minimizer_t<T> minimizer9(true, true);
+  minimizer9.set_accuracy(1e-2).set_smfactor(0.5);
+  minimizer9.set_params(0.1, 0.9, 0.999, 1e-8);
+  x=minimizer9.run(x,p);
+  minimizer9.plot("steps_adam.plt",0);
+
+  auto [y_disc9, y9, dydx9] = der_objective_t<T>::function_and_derivative(x, p, 0.5);
+  cout << "Opt-on: x=" << x.transpose() << "\nf(x)=" << y9 << endl;
 
 /* std::cout << "Gradient Sampling" << endl;
   gradientsampling_minimizer_t<T> minimizer3(1e-5, false, 0.5);
@@ -56,18 +81,9 @@ std::cout << "\nAdam" << std::endl;
 
   auto [y_disc3, y3, dydx3] = der_objective_t<T>::function_and_derivative(x, p, 0.5);
   cout << "x=" << x.transpose() << "\nf(x)=" << y3 << endl;
-  la::vector_t<T> x_gs = x; */
+ */
 
 
-  std::cout << "\nResults:" << std::endl;
-  std::cout << "Nelder Mead" << std::endl;
-  std::cout << "x=" << x_nm.transpose() << "\nf(x)=" << der_free_objective_t::function(x_nm,p) << std::endl;
-  std::cout << "Gradient Descent" << std::endl;
-  std::cout << "x=" << x_gd.transpose() << "\nf(x)=" << y << std::endl;
-  std::cout << "Adam" << std::endl;
-  std::cout << "x=" << x_adam.transpose() << "\nf(x)=" << y2 << std::endl;
-/*   std::cout << "Gradient Sampling" << std::endl;
-  std::cout << "x=" << x_gs.transpose() << "\nf(x)=" << y3 << std::endl; */
   std::cout << "Right answer: x=[0,-3], f(x)=-3" << std::endl;
   
   return 0;
