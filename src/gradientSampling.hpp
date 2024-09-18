@@ -127,7 +127,7 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
                 t_k = pow(gamma,i);
                 x_k_new = x_k-t_k*g_k;
                 auto [y_disc_new, y_new, dydx_new] = der_objective_t<T>::function_and_derivative(x_k_new, p, _smfactor);
-                if (y_disc_new <= (y_disc_k - beta*t_k*norm_g_k*norm_g_k)) {
+                if (y_new <= (y_k - beta*t_k*norm_g_k*norm_g_k)) {
                     break;
                 }
             }
@@ -147,7 +147,7 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
                 }
                 auto [y_disc_new, y_new, dydx_new] = der_objective_t<T>::function_and_derivative(x_k_new, p, _smfactor);
                 temp = x_k - t_k * g_k * x_k_new; 
-            } while ((y_disc_new >= y_disc_k-beta*t_k*norm_g_k*norm_g_k) && (temp.norm() > std::min(t_k,r_k)*norm_g_k));
+            } while ((y_new >= y_k-beta*t_k*norm_g_k*norm_g_k) && (temp.norm() > std::min(t_k,r_k)*norm_g_k));
         }
         std::cout << x_k << std::endl;
         x_k = x_k_new;
