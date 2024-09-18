@@ -29,7 +29,7 @@ std::cout << "Nelder Mead" << std::endl;
 
 std::cout << "\nGradient Descent" << std::endl;
   gradientdescent_minimizer_t<T> minimizer(true, false);
-  minimizer.set_accuracy(1e-2).set_smfactor(0.5);
+  minimizer.set_accuracy(1e-8).set_smfactor(0.5);
   x=minimizer.run(x,p);
   minimizer.plot("steps_gd.plt",0);
 
@@ -41,7 +41,7 @@ std::cout << "\nGradient Descent" << std::endl;
 
 std::cout << "\nGradient Descent" << std::endl;
   gradientdescent_minimizer_t<T> minimizer5(true, true);
-  minimizer5.set_accuracy(1e-2).set_smfactor(0.5).set_sm_upper_bound(2).set_sm_lower_bound(1e-8).set_sm_update_factor(0.1);
+  minimizer5.set_accuracy(1e-8).set_smfactor(0.5).set_sm_upper_bound(10).set_sm_lower_bound(1e-8).set_sm_update_factor(0.1);
   x=minimizer5.run(x,p);
   minimizer5.plot("steps_gd.plt",0);
 
@@ -53,7 +53,7 @@ std::cout << "\nGradient Descent" << std::endl;
 
 std::cout << "\nAdam" << std::endl;
   adam_minimizer_t<T> minimizer2(true, false);
-  minimizer2.set_accuracy(1e-2).set_smfactor(0.5);
+  minimizer2.set_accuracy(1e-8).set_smfactor(0.5);
   minimizer2.set_params(0.1, 0.9, 0.999, 1e-8);
   x=minimizer2.run(x,p);
   minimizer2.plot("steps_adam.plt",0);
@@ -66,7 +66,7 @@ std::cout << "\nAdam" << std::endl;
 
 std::cout << "\nAdam" << std::endl;
   adam_minimizer_t<T> minimizer9(true, true);
-  minimizer9.set_accuracy(1e-2).set_smfactor(0.5);
+  minimizer9.set_accuracy(1e-8).set_smfactor(0.5);
   minimizer9.set_params(0.1, 0.9, 0.999, 1e-8);
   x=minimizer9.run(x,p);
   minimizer9.plot("steps_adam.plt",0);

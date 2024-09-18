@@ -20,25 +20,25 @@ class gradientdescent_minimizer_t : public der_minimizer_t<T> {
     using der_minimizer_t<T>::_sm_lower_bound;
     using der_minimizer_t<T>::_sm_update_factor;
   public:
-    gradientdescent_minimizer_t(bool trace=false, bool adaptive_sm=false, const T& accuracy=1e-8, double smfactor=std::numeric_limits<double>::max(), double sm_upper_bound=1e10, double sm_lower_bound=1e-8, double sm_update_factor=0.1);
+    gradientdescent_minimizer_t(bool trace=false, bool adaptive_sm=false, const T& accuracy=1e-8, T smfactor=std::numeric_limits<T>::max(), T sm_upper_bound=1e10, T sm_lower_bound=1e-8, T sm_update_factor=0.1);
     la::vector_t<T> run(la::vector_t<T>, const la::vector_t<T>&);
     gradientdescent_minimizer_t& set_accuracy(T accuracy) {
         _accuracy = accuracy;
         return *this;
     }
-    gradientdescent_minimizer_t& set_smfactor(double smfactor) {
+    gradientdescent_minimizer_t& set_smfactor(T smfactor) {
         _smfactor = smfactor;
         return *this;
     }
-    gradientdescent_minimizer_t& set_sm_upper_bound(double sm_upper_bound) {
+    gradientdescent_minimizer_t& set_sm_upper_bound(T sm_upper_bound) {
         _sm_upper_bound = sm_upper_bound;
         return *this;
     }
-    gradientdescent_minimizer_t& set_sm_lower_bound(double sm_lower_bound) {
+    gradientdescent_minimizer_t& set_sm_lower_bound(T sm_lower_bound) {
         _sm_lower_bound = sm_lower_bound;
         return *this;
     }
-    gradientdescent_minimizer_t& set_sm_update_factor(double sm_update_factor) {
+    gradientdescent_minimizer_t& set_sm_update_factor(T sm_update_factor) {
         _sm_update_factor = sm_update_factor;
         return *this;
     }
@@ -46,16 +46,16 @@ class gradientdescent_minimizer_t : public der_minimizer_t<T> {
     T get_accuracy() const {
         return _accuracy;
     }
-    double get_smfactor() const {
+    T get_smfactor() const {
         return _smfactor;
     }
-    double get_sm_upper_bound() const {
+    T get_sm_upper_bound() const {
         return _sm_upper_bound;
     }
-    double get_sm_lower_bound() const {
+    T get_sm_lower_bound() const {
         return _sm_lower_bound;
     }
-    double get_sm_update_factor() const {
+    T get_sm_update_factor() const {
         return _sm_update_factor;
     }
 
@@ -63,7 +63,7 @@ class gradientdescent_minimizer_t : public der_minimizer_t<T> {
 
 
 template<typename T>
-gradientdescent_minimizer_t<T>::gradientdescent_minimizer_t(bool trace, bool adaptive_sm, const T& accuracy, double smfactor, double sm_upper_bound, double sm_lower_bound, double sm_update_factor) : der_minimizer_t<T>(accuracy, trace, smfactor, adaptive_sm ,sm_upper_bound, sm_lower_bound, sm_update_factor) {}
+gradientdescent_minimizer_t<T>::gradientdescent_minimizer_t(bool trace, bool adaptive_sm, const T& accuracy, T smfactor, T sm_upper_bound, T sm_lower_bound, T sm_update_factor) : der_minimizer_t<T>(accuracy, trace, smfactor, adaptive_sm ,sm_upper_bound, sm_lower_bound, sm_update_factor) {}
 
 template<typename T>
 la::vector_t<T> gradientdescent_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p) {
@@ -75,7 +75,7 @@ la::vector_t<T> gradientdescent_minimizer_t<T>::run(la::vector_t<T> x, const la:
   do {
     i++;
     y_prev=y;
-    double alpha=2.;
+    T alpha=2.;
     while (y_prev <= y && alpha > _accuracy) {
       la::vector_t<T> x_trial=x;
       alpha/=2.;

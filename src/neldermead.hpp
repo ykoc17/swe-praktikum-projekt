@@ -15,21 +15,22 @@ class neldermead_minimizer_t : public der_free_minimizer_t<T> {
     using minimizer_t<T>::_parameters;
     using minimizer_t<T>::_accuracy;
     using minimizer_t<T>::_trace;
-    double alpha_;  // Reflection coefficient
-    double beta_;   // Contraction coefficient
-    double gamma_;  // Expansion coefficient
+    T alpha_;  // Reflection coefficient
+    T beta_;   // Contraction coefficient
+    T gamma_;  // Expansion coefficient
 public:
-    neldermead_minimizer_t(double alpha = 1.0, double beta = 0.5, double gamma = 2.0, const T& accuracy = 1e-6, bool trace = false);
+    neldermead_minimizer_t(T alpha = 1.0, T beta = 0.5, T gamma = 2.0, const T& accuracy = 1e-6, bool trace = false);
     la::vector_t<T> run(la::vector_t<T>, const la::vector_t<T>&); 
 
 };
 
 template<typename T>
-neldermead_minimizer_t<T>::neldermead_minimizer_t(double alpha, double beta, double gamma, const T& accuracy, bool trace) : der_free_minimizer_t<T>(accuracy, trace), alpha_(alpha), beta_(beta), gamma_(gamma) {}
+neldermead_minimizer_t<T>::neldermead_minimizer_t(T alpha, T beta, T gamma, const T& accuracy, bool trace) : der_free_minimizer_t<T>(accuracy, trace), alpha_(alpha), beta_(beta), gamma_(gamma) {}
 
 template<typename T>
 la::vector_t<T> neldermead_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p) {
-    if (_trace) { _states.clear(); _states.push_back(x); _parameters=p; }
+    if (_trace) { _states.clear(); 
+    _states.push_back(x); _parameters=p; }
     const int n = x.size();
     std::vector<la::vector_t<T>> simplex(n + 1, x);
     la::vector_t<T> values(n + 1);

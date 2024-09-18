@@ -17,15 +17,15 @@ class adam_minimizer_t : public der_minimizer_t<T> {
     using der_minimizer_t<T>::_sm_upper_bound;
     using der_minimizer_t<T>::_sm_lower_bound;
     using der_minimizer_t<T>::_sm_update_factor;
-    double _eta;
-    double _beta1;
-    double _beta2;
-    double _epsilon;
+    T _eta;
+    T _beta1;
+    T _beta2;
+    T _epsilon;
     //int n;
 public:
-    adam_minimizer_t(bool trace=false, bool adaptive_sm=false, const T& accuracy=1e-8,  double smfactor=std::numeric_limits<double>::max(),  double sm_upper_bound=1e10, double sm_lower_bound=1e-8, double sm_update_factor=0.1);
+    adam_minimizer_t(bool trace=false, bool adaptive_sm=false, const T& accuracy=1e-8,  T smfactor=std::numeric_limits<T>::max(),  T sm_upper_bound=1e10, T sm_lower_bound=1e-8, T sm_update_factor=0.1);
     la::vector_t<T> run(la::vector_t<T>, const la::vector_t<T>&);
-    adam_minimizer_t& set_params(double eta, double beta1, double beta2, double epsilon) {
+    adam_minimizer_t& set_params(T eta, T beta1, T beta2, T epsilon) {
         _eta = eta; _beta1 = beta1; _beta2 = beta2; _epsilon = epsilon;
         return *this;
     }
@@ -33,19 +33,19 @@ public:
         _accuracy = accuracy;
         return *this;
     }
-    adam_minimizer_t& set_smfactor(double smfactor) {
+    adam_minimizer_t& set_smfactor(T smfactor) {
         _smfactor = smfactor;
         return *this;
     }
-    adam_minimizer_t& set_sm_upper_bound(double sm_upper_bound) {
+    adam_minimizer_t& set_sm_upper_bound(T sm_upper_bound) {
         _sm_upper_bound = sm_upper_bound;
         return *this;
     }
-    adam_minimizer_t& set_sm_lower_bound(double sm_lower_bound) {
+    adam_minimizer_t& set_sm_lower_bound(T sm_lower_bound) {
         _sm_lower_bound = sm_lower_bound;
         return *this;
     }
-    adam_minimizer_t& set_sm_update_factor(double sm_update_factor) {
+    adam_minimizer_t& set_sm_update_factor(T sm_update_factor) {
         _sm_update_factor = sm_update_factor;
         return *this;
     }
@@ -53,23 +53,23 @@ public:
     T get_accuracy() const {
         return _accuracy;
     }
-    double get_smfactor() const {
+    T get_smfactor() const {
         return _smfactor;
     }
-    double get_sm_upper_bound() const {
+    T get_sm_upper_bound() const {
         return _sm_upper_bound;
     }
-    double get_sm_lower_bound() const {
+    T get_sm_lower_bound() const {
         return _sm_lower_bound;
     }
-    double get_sm_update_factor() const {
+    T get_sm_update_factor() const {
         return _sm_update_factor;
     }
 };
 
 
 template<typename T>
-adam_minimizer_t<T>::adam_minimizer_t(bool trace, bool adaptive_sm, const T& accuracy,  double smfactor,  double sm_upper_bound, double sm_lower_bound, double sm_update_factor) : der_minimizer_t<T>(accuracy, trace, smfactor, adaptive_sm, sm_upper_bound, sm_lower_bound, sm_update_factor) {}
+adam_minimizer_t<T>::adam_minimizer_t(bool trace, bool adaptive_sm, const T& accuracy,  T smfactor,  T sm_upper_bound, T sm_lower_bound, T sm_update_factor) : der_minimizer_t<T>(accuracy, trace, smfactor, adaptive_sm, sm_upper_bound, sm_lower_bound, sm_update_factor) {}
 
 template<typename T>
 la::vector_t<T> adam_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p) {

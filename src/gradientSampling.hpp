@@ -19,18 +19,18 @@ class gradientsampling_minimizer_t: public der_minimizer_t<T> {
     using der_minimizer_t<T>::_trace;
     using der_minimizer_t<T>::_smfactor;
     // search parameters
-    double beta;    // from (0,1]
-    double gamma;   // from (0,1]
+    T beta;    // from (0,1]
+    T gamma;   // from (0,1]
     // sampling radius tolerence
-    double r_opt;   // epsilon_opt
+    T r_opt;   // epsilon_opt
     // reduction factors
-    double theta_r;
-    double theta_v;
-    double max_smfactor = std::numeric_limits<double>::max();
+    T theta_r;
+    T theta_v;
+    T max_smfactor = std::numeric_limits<T>::max();
   public:
-    gradientsampling_minimizer_t(const T& accuracy, bool trace=false, double smfactor=std::numeric_limits<double>::max());
+    gradientsampling_minimizer_t(const T& accuracy, bool trace=false, T smfactor=std::numeric_limits<T>::max());
     la::vector_t<T> run(la::vector_t<T>, const la::vector_t<T>&);
-    void set_params(double _beta, double _gamma, double _r_opt, double _theta_r, double _theta_v) {
+    void set_params(T _beta, T _gamma, T _r_opt, T _theta_r, T _theta_v) {
         beta = _beta; gamma = _gamma; r_opt = _r_opt; theta_r = _theta_r; theta_v = _theta_v;
     }
 };
@@ -41,7 +41,7 @@ la::vector_t<T> compute_convex_combination(const la::vector_t<la::vector_t<T>>& 
     int dim = gradients[0].size();
     la::vector_t<T> g_k(dim);
     for (int i=0; i<dim; i++) {
-        double temp = 0;
+        T temp = 0;
         for (int j=0; j<m; j++) {
             temp += gradients[j][i];
         g_k[i] = temp/m;
@@ -51,7 +51,7 @@ la::vector_t<T> compute_convex_combination(const la::vector_t<la::vector_t<T>>& 
 }
 
 template<typename T>
-gradientsampling_minimizer_t<T>::gradientsampling_minimizer_t(const T& accuracy, bool trace, double smfactor): der_minimizer_t<T>(accuracy, trace, smfactor) {}
+gradientsampling_minimizer_t<T>::gradientsampling_minimizer_t(const T& accuracy, bool trace, T smfactor): der_minimizer_t<T>(accuracy, trace, smfactor) {}
 
 template<typename T>
 la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p) {
@@ -67,11 +67,11 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
 
     la::vector_t<T> x_k = x;    
     la::vector_t<T> x_k_new;
-    double y_disc_new; double y_new; double dydx_new;
-    double r_k = 3; double r_k_new;  // sample radius
-    double v_k = 2.5; double v_k_new; // stationarity target
+    T y_disc_new; T y_new; T dydx_new;
+    T r_k = 3; T r_k_new;  // sample radius
+    T v_k = 2.5; T v_k_new; // stationarity target
     // Rosenbrock: r_k = 0.1; v_k = 10.0;
-    double t_k;
+    T t_k;
     la::vector_t<la::vector_t<T>> samples(m);  // Create a vector of size m
     for (int i = 0; i < m; ++i) {
         samples[i].resize(n);  // Initialize each inner vector with size n
@@ -110,7 +110,7 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
             }
         }*/
         // check termination conditions
-        double norm_g_k = g_k.norm();
+        T norm_g_k = g_k.norm();
         //std::cout << norm_g_k << std::endl;
         if (norm_g_k <= _accuracy && r_k <= r_opt) {
             return x_k;

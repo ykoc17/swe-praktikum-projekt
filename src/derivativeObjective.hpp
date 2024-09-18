@@ -8,11 +8,11 @@
 template<typename T>
 struct der_objective_t {
   static void f(la::vector_t<SType<T>> &x, SOutType &y, const la::vector_t<T> &p);
-  static std::tuple<T, T, la::vector_t<T>> function_and_derivative(la::vector_t<T>& x_in, const la::vector_t<T>& p_in, double smfactor);
+  static std::tuple<T, T, la::vector_t<T>> function_and_derivative(la::vector_t<T>& x_in, const la::vector_t<T>& p_in, T smfactor);
 };
 
 template<typename T>
-std::tuple<T, T, la::vector_t<T>> der_objective_t<T>::function_and_derivative(la::vector_t<T>& x_in, const la::vector_t<T>& p_in, double smfactor) {
+std::tuple<T, T, la::vector_t<T>> der_objective_t<T>::function_and_derivative(la::vector_t<T>& x_in, const la::vector_t<T>& p_in, T smfactor) {
   auto tape_ptr = tape::make_smart_tape_ptr();
 
   la::vector_t<SType<T>> x(x_in.size());
