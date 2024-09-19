@@ -1,4 +1,4 @@
-#include <iostream>
+/* #include <iostream>
 #include <Eigen/Dense>
 #include <unsupported/Eigen/NonLinearOptimization>
 #include "src/gradientDescent.hpp"
@@ -53,5 +53,9 @@ int main() {
     run_benchmark("Adam", adam, x);
     run_benchmark("Nelder Mead", nelder_mead, x);
 
+    return 0;
+} */
+
+int main() {
     return 0;
 }
