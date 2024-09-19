@@ -29,7 +29,7 @@ class gradientsampling_minimizer_t: public der_minimizer_t<T> {
     T max_smfactor = std::numeric_limits<T>::max();
   public:
     gradientsampling_minimizer_t(const T& accuracy, bool trace=false, T smfactor=std::numeric_limits<T>::max());
-    la::vector_t<T> run(la::vector_t<T>, const la::vector_t<T>&);
+    la::vector_t<T> run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps=false);
     void set_params(T _beta, T _gamma, T _r_opt, T _theta_r, T _theta_v) {
         beta = _beta; gamma = _gamma; r_opt = _r_opt; theta_r = _theta_r; theta_v = _theta_v;
     }
@@ -54,7 +54,7 @@ template<typename T>
 gradientsampling_minimizer_t<T>::gradientsampling_minimizer_t(const T& accuracy, bool trace, T smfactor): der_minimizer_t<T>(accuracy, trace, smfactor) {}
 
 template<typename T>
-la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p) {
+la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps) {
     if (_trace) { _states.clear(); _states.push_back(x); _parameters=p; }
     int n = x.size();
     int m = n+1;    // sample size
@@ -115,7 +115,7 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
         T norm_g_k = g_k.norm();
         //std::cout << norm_g_k << std::endl;
         if (norm_g_k <= _accuracy && r_k <= r_opt) {
-            std::cout << "Number of steps: " << j << std::endl;
+            steps = j;
             return x_k;
         }
         
@@ -152,7 +152,7 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
                 temp = x_k - t_k * g_k * x_k_new; 
             } while ((y_new >= y_k-beta*t_k*norm_g_k*norm_g_k) && (temp.norm() > std::min(t_k,r_k)*norm_g_k));
         }
-        std::cout << x_k << std::endl;
+        //std::cout << x_k << std::endl;
         x_k = x_k_new;
         v_k = v_k_new;
         r_k = r_k_new;

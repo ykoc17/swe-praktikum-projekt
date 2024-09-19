@@ -1,6 +1,9 @@
 #pragma once
-
+#include <fstream>
+#include <string>
+#include <iostream>
 #include "minimizer.hpp"
+#include "derivativeFreeObjective.hpp"
 
 template<typename T>
 class der_free_minimizer_t : public minimizer_t<T> {

@@ -21,7 +21,7 @@ class gradientdescent_minimizer_t : public der_minimizer_t<T> {
     using der_minimizer_t<T>::_sm_update_factor;
   public:
     gradientdescent_minimizer_t(bool trace=false, bool adaptive_sm=false, const T& accuracy=1e-8, T smfactor=std::numeric_limits<T>::max(), T sm_upper_bound=1e10, T sm_lower_bound=1e-8, T sm_update_factor=0.1);
-    la::vector_t<T> run(la::vector_t<T>, const la::vector_t<T>&);
+    la::vector_t<T> run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps=false);
     gradientdescent_minimizer_t& set_accuracy(T accuracy) {
         _accuracy = accuracy;
         return *this;
@@ -66,7 +66,7 @@ template<typename T>
 gradientdescent_minimizer_t<T>::gradientdescent_minimizer_t(bool trace, bool adaptive_sm, const T& accuracy, T smfactor, T sm_upper_bound, T sm_lower_bound, T sm_update_factor) : der_minimizer_t<T>(accuracy, trace, smfactor, adaptive_sm ,sm_upper_bound, sm_lower_bound, sm_update_factor) {}
 
 template<typename T>
-la::vector_t<T> gradientdescent_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p) {
+la::vector_t<T> gradientdescent_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps) {
   auto [y_disc, y, dydx] = der_objective_t<T>::function_and_derivative(x, p, _smfactor);
 
   T y_prev;
@@ -108,8 +108,8 @@ la::vector_t<T> gradientdescent_minimizer_t<T>::run(la::vector_t<T> x, const la:
         }
     }
   } while (dydx.norm()>_accuracy);
-  std::cout << "Number of steps= " << i << std::endl;
-  return x;
+    steps=i;
+    return x;
 }
 
 

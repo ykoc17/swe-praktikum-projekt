@@ -20,7 +20,7 @@ class neldermead_minimizer_t : public der_free_minimizer_t<T> {
     T gamma_;  // Expansion coefficient
 public:
     neldermead_minimizer_t(T alpha = 1.0, T beta = 0.5, T gamma = 2.0, const T& accuracy = 1e-6, bool trace = false);
-    la::vector_t<T> run(la::vector_t<T>, const la::vector_t<T>&); 
+    la::vector_t<T> run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps=false); 
 
 };
 
@@ -28,7 +28,7 @@ template<typename T>
 neldermead_minimizer_t<T>::neldermead_minimizer_t(T alpha, T beta, T gamma, const T& accuracy, bool trace) : der_free_minimizer_t<T>(accuracy, trace), alpha_(alpha), beta_(beta), gamma_(gamma) {}
 
 template<typename T>
-la::vector_t<T> neldermead_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p) {
+la::vector_t<T> neldermead_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps) {
     if (_trace) { _states.clear(); 
     _states.push_back(x); _parameters=p; }
     const int n = x.size();
@@ -132,6 +132,6 @@ la::vector_t<T> neldermead_minimizer_t<T>::run(la::vector_t<T> x, const la::vect
 
     // Update the input vector with the best solution
     x = simplex[0];
-    std::cout << "Number of steps= " << i << std::endl;
+    steps=i;
     return x;
 }
