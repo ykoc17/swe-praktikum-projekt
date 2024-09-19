@@ -3,6 +3,7 @@
 #include <Eigen/Dense>
 #include <unsupported/Eigen/NonLinearOptimization>
 #include <unsupported/Eigen/NumericalDiff>
+#include <papi.h>
 
 #include "src/gradientDescent.hpp"
 #include "src/adam.hpp"
@@ -48,11 +49,26 @@ void run_benchmark(const std::string& opt_name, Optimizer& optimizer, la::vector
     auto end = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> elapsed = end - start;
 
+    // Start counting FLOPs
+    float real_time_start, proc_time_start, mflops_start;
+    long long flops_start;
+    if (PAPI_flops(&real_time_start, &proc_time_start, &flops_start, &mflops_start) != PAPI_OK) {
+        std::cerr << "PAPI_flops start error!" << std::endl;
+    }
+    x=optimizer.run(x,p,n);
+    // Stop counting FLOPs
+    float real_time_end, proc_time_end, mflops_end;
+    long long flops_end;
+    if (PAPI_flops(&real_time_end, &proc_time_end, &flops_end, &mflops_end) != PAPI_OK) {
+        std::cerr << "PAPI_flops end error!" << std::endl;
+    }
+
     optimizer.plot("steps_" + opt_name + ".plt",0);
 
     std::cout << opt_name << ":\n";
     if (msg!="") std::cout << msg << std::endl;
     std::cout << "Time elapsed: " << elapsed.count() << " seconds\n";
+    std::cout << "Total FLOPs: " << flops_end - flops_start << std::endl;
     std::cout << "Number of steps: " << n << std::endl;
     std::cout << "x = [" << x[0] << "]\n";
     std::cout << "f(x)=" << der_free_objective_t::function(x,p) << std::endl;
@@ -62,6 +78,12 @@ void run_benchmark(const std::string& opt_name, Optimizer& optimizer, la::vector
 
 int main() {
     using T = double;
+    // Initialize PAPI
+    if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT) {
+        std::cerr << "PAPI library initialization error!" << std::endl;
+        return 1;
+    }
+
     la::vector_t<T> x(1);
     x << 2.0;
 

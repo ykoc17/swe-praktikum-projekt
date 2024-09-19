@@ -23,31 +23,31 @@ all: maxq dem griewank rosenbrock quadratic step sphere
 
 # Link the object files to create the maxq executable
 maxq: $(OBJS_MAXQ)
-	$(CPPC) $(OBJS_MAXQ) -o $(TARGET_MAXQ)
+	$(CPPC) $(OBJS_MAXQ) -o $(TARGET_MAXQ) $(LIBS)
 
 # Link the object files to create the dem executable
 dem: $(OBJS_DEM)
-	$(CPPC) $(OBJS_DEM) -o $(TARGET_DEM)
+	$(CPPC) $(OBJS_DEM) -o $(TARGET_DEM) $(LIBS)
 
 # Link the object files to create the griewank executable
 griewank: $(OBJS_GRIEWANK)
-	$(CPPC) $(OBJS_GRIEWANK) -o $(TARGET_GRIEWANK)
+	$(CPPC) $(OBJS_GRIEWANK) -o $(TARGET_GRIEWANK) $(LIBS)
 
 # Link the object files to create the rosenbrock executable
 rosenbrock: $(OBJS_ROSENBROCK)
-	$(CPPC) $(OBJS_ROSENBROCK) -o $(TARGET_ROSENBROCK)
+	$(CPPC) $(OBJS_ROSENBROCK) -o $(TARGET_ROSENBROCK) $(LIBS)
 
 # Link the object files to create the quadratic executable
 quadratic: $(OBJS_QUADRATIC)
-	$(CPPC) $(OBJS_QUADRATIC) -o $(TARGET_QUADRATIC)
+	$(CPPC) $(OBJS_QUADRATIC) -o $(TARGET_QUADRATIC) $(LIBS)
 
 # Link the object files to create the step executable
 step: $(OBJS_STEP)
-	$(CPPC) $(OBJS_STEP) -o $(TARGET_STEP)
+	$(CPPC) $(OBJS_STEP) -o $(TARGET_STEP) $(LIBS)
 
 # Link the object files to create the sphere executable
 sphere: $(OBJS_SPHERE)
-	$(CPPC) $(OBJS_SPHERE) -o $(TARGET_SPHERE)
+	$(CPPC) $(OBJS_SPHERE) -o $(TARGET_SPHERE) $(LIBS)
 
 # Dependencies for maxq.o
 maxq.o: ../../src/gradientDescent.hpp
