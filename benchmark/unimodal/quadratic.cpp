@@ -40,39 +40,89 @@ struct QuadraticFunctor {
     }
 };
 
+// Template function to calculate standard deviation
+template<typename T, typename U>
+T stddev(const std::vector<U>& v, T mean) {
+    T sum = 0.0;
+    for (auto val : v) {
+        sum += (val - mean) * (val - mean);
+    }
+    return std::sqrt(sum / v.size());
+}
+
 template<typename Optimizer, typename T>
 void run_benchmark(const std::string& opt_name, Optimizer& optimizer, la::vector_t<T> x, const la::vector_t<T>& p, const std::string& msg="") {
     int n;
+    // Define test cases
+    std::vector<la::vector_t<T>> test_cases = {
+        (la::vector_t<T>(1) << 2.0).finished(),
+        (la::vector_t<T>(1) << -2.0).finished(),
+        (la::vector_t<T>(1) << 1.0).finished(),
+        (la::vector_t<T>(1) << -1.0).finished(),
+        (la::vector_t<T>(1) << 0.5).finished(),
+        (la::vector_t<T>(1) << -0.5).finished()
+    };
+    std::vector<double> times;
+    std::vector<int> iterations;
+    std::vector<double> final_values;
+    std::vector<long long> flops;
 
-    auto start = std::chrono::high_resolution_clock::now();
-    x=optimizer.run(x,p,n);
-    auto end = std::chrono::high_resolution_clock::now();
-    std::chrono::duration<double> elapsed = end - start;
 
-    // Start counting FLOPs
-    float real_time_start, proc_time_start, mflops_start;
-    long long flops_start;
-    if (PAPI_flops(&real_time_start, &proc_time_start, &flops_start, &mflops_start) != PAPI_OK) {
-        std::cerr << "PAPI_flops start error!" << std::endl;
+    for (const auto& initial_x : test_cases) {
+        la::vector_t<T> x = initial_x;
+
+        // Run while measuring time
+        auto start = std::chrono::high_resolution_clock::now();
+        x=optimizer.run(x,p,n);
+        auto end = std::chrono::high_resolution_clock::now();
+        std::chrono::duration<double> elapsed = end - start;
+
+        // Run while measuring Flops
+        // Start counting FLOPs
+        float real_time_start, proc_time_start, mflops_start;
+        long long flops_start;
+        if (PAPI_flops(&real_time_start, &proc_time_start, &flops_start, &mflops_start) != PAPI_OK) {
+            std::cerr << "PAPI_flops start error!" << std::endl;
+        }
+        x=optimizer.run(x,p,n);
+        // Stop counting FLOPs
+        float real_time_end, proc_time_end, mflops_end;
+        long long flops_end;
+        if (PAPI_flops(&real_time_end, &proc_time_end, &flops_end, &mflops_end) != PAPI_OK) {
+            std::cerr << "PAPI_flops end error!" << std::endl;
+        }
+
+        times.push_back(elapsed.count());
+        iterations.push_back(n);
+        final_values.push_back(der_free_objective_t::function(x, p));
+        flops.push_back(flops_end - flops_start);
+
     }
-    x=optimizer.run(x,p,n);
-    // Stop counting FLOPs
-    float real_time_end, proc_time_end, mflops_end;
-    long long flops_end;
-    if (PAPI_flops(&real_time_end, &proc_time_end, &flops_end, &mflops_end) != PAPI_OK) {
-        std::cerr << "PAPI_flops end error!" << std::endl;
-    }
 
+    // Calculate average and standard deviation of performance metrics
+    auto avg_time = std::accumulate(times.begin(), times.end(), 0.0) / times.size();
+    auto avg_iterations = std::accumulate(iterations.begin(), iterations.end(), 0) / iterations.size();
+    auto avg_final_value = std::accumulate(final_values.begin(), final_values.end(), 0.0) / final_values.size();
+    auto avg_flops = std::accumulate(flops.begin(), flops.end(), 0.0) / flops.size();
+
+    auto stddev_time = stddev(times, avg_time);
+    auto stddev_iterations = stddev(std::vector<double>(iterations.begin(), iterations.end()), avg_iterations);
+    auto stddev_final_value = stddev(final_values, avg_final_value);
+    auto stddev_flops = stddev(flops, avg_flops);
+
+    // Print steps
     optimizer.plot("steps_" + opt_name + ".plt",0);
 
+    // Print results
     std::cout << opt_name << ":\n";
     if (msg!="") std::cout << msg << std::endl;
-    std::cout << "Time elapsed: " << elapsed.count() << " seconds\n";
-    std::cout << "Total FLOPs: " << flops_end - flops_start << std::endl;
-    std::cout << "Number of steps: " << n << std::endl;
-    std::cout << "x = [" << x[0] << "]\n";
-    std::cout << "f(x)=" << der_free_objective_t::function(x,p) << std::endl;
-    std::cout << "Loss: L[f(x)]= " << abs(der_free_objective_t::function(x,p) - 0) << std::endl;
+    std::cout << "Ground truth: f(x)=0" << std::endl;
+    std::cout << "Average time elapsed: " << avg_time << " seconds (stddev: " << stddev_time << ")\n";
+    std::cout << "Average total FLOPs: " << avg_flops << " (stddev: " << stddev_flops << ")\n";
+    std::cout << "Average number of iterations: " << avg_iterations << " (stddev: " << stddev_iterations << ")\n";
+    std::cout << "Average final value: " << avg_final_value << " (stddev: " << stddev_final_value << ")\n";
+    std::cout << "Average Loss: L[f(x)]= " << abs(avg_final_value - 0) << std::endl;
+
     std::cout << "-----------------------------\n";
 }
 
@@ -123,6 +173,23 @@ int main() {
     lm.minimize(x_eigen);
     auto end = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> elapsed = end - start;
+
+    Eigen::VectorXd x_eigen1(1);
+    x_eigen1 << 2.0;
+
+    // Start counting FLOPs
+    float real_time_start, proc_time_start, mflops_start;
+    long long flops_start;
+    if (PAPI_flops(&real_time_start, &proc_time_start, &flops_start, &mflops_start) != PAPI_OK) {
+        std::cerr << "PAPI_flops start error!" << std::endl;
+    }
+    lm.minimize(x_eigen1);
+    // Stop counting FLOPs
+    float real_time_end, proc_time_end, mflops_end;
+    long long flops_end;
+    if (PAPI_flops(&real_time_end, &proc_time_end, &flops_end, &mflops_end) != PAPI_OK) {
+        std::cerr << "PAPI_flops end error!" << std::endl;
+    }
 
 
     std::cout << "Eigen LNO, Levenberg-Marquardt:\n";
