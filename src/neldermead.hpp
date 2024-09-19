@@ -112,6 +112,22 @@ la::vector_t<T> neldermead_minimizer_t<T>::run(la::vector_t<T> x, const la::vect
         if (max_diff < 1e-6) {
             break;
         }
+
+        if (i%1000000==0) 
+        {
+            std::cout << "Number of steps without found minimum: " << i << std::endl;
+            std::cout << "y to continue, n to stop: " << std::endl;
+            while (true) {
+                char c;
+                std::cin >> c;
+                if (c=='y') break;
+                if (c=='n') 
+                {
+                    std::cout << "Minimum not found!" << std::endl;
+                    return x;
+                }
+            }
+        }
     }
 
     // Update the input vector with the best solution

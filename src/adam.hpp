@@ -112,7 +112,21 @@ la::vector_t<T> adam_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T
         if (_trace) _states.push_back(x);
         auto [y_disc_new, y_new, dydx_new] = der_objective_t<T>::function_and_derivative(x, p, _smfactor);
         dydx = dydx_new;
-
+        if (j%1000000==0) 
+        {
+            std::cout << "Number of steps without found minimum: " << j << std::endl;
+            std::cout << "y to continue, n to stop: " << std::endl;
+            while (true) {
+                char c;
+                std::cin >> c;
+                if (c=='y') break;
+                if (c=='n') 
+                {
+                    std::cout << "Minimum not found!" << std::endl;
+                    return x;
+                }
+            }
+        }
     } while (dydx.norm()>_accuracy);
     std::cout << "Number of steps= " << j << std::endl;
     return x;

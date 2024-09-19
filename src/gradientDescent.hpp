@@ -91,6 +91,22 @@ la::vector_t<T> gradientdescent_minimizer_t<T>::run(la::vector_t<T> x, const la:
     if (_adaptive_sm) {
       if(_smfactor < _sm_upper_bound) _smfactor *= 1+_sm_update_factor;
     }
+
+    if (i%1000000==0) 
+    {
+        std::cout << "Number of steps without found minimum: " << i << std::endl;
+        std::cout << "y to continue, n to stop: " << std::endl;
+        while (true) {
+            char c;
+            std::cin >> c;
+            if (c=='y') break;
+            if (c=='n') 
+            {
+                std::cout << "Minimum not found!" << std::endl;
+                return x;
+            }
+        }
+    }
   } while (dydx.norm()>_accuracy);
   std::cout << "Number of steps= " << i << std::endl;
   return x;

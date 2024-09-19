@@ -33,7 +33,8 @@ int main(int argc, char* argv[]) {
 
 //Gradient Descent
   cout << "Gradient Descent" << endl;
-  gradientdescent_minimizer_t<T> minimizer1(1e-7, true, std::numeric_limits<double>::max());
+  gradientdescent_minimizer_t<T> minimizer1(true, false);
+  minimizer1.set_accuracy(1e-8).set_smfactor(0.5);  
   x=minimizer1.run(x,p);
 
   auto [y_disc1, y1, dydx1] = der_objective_t<T>::function_and_derivative(x, p, std::numeric_limits<double>::max());
@@ -50,7 +51,7 @@ int main(int argc, char* argv[]) {
 
 //Adam
   cout << "Adam" << endl;
-  adam_minimizer_t<T> minimizer2(1e-7, true, std::numeric_limits<double>::max());
+  adam_minimizer_t<T> minimizer2;
   minimizer2.set_params(0.001, 0.9, 0.999, 1e-8);
   x=minimizer2.run(x,p);
 

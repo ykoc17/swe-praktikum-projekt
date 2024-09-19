@@ -81,7 +81,9 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
         sample_gradients[i].resize(n); 
     }
 
+    int j = 0;
     for (int k=0; ;k++) {
+        j++;
         auto [y_disc_k, y_k, dydx_k] = der_objective_t<T>::function_and_derivative(x_k, p, _smfactor);
         // independently sample around x_k
         std::random_device rd;
@@ -113,6 +115,7 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
         T norm_g_k = g_k.norm();
         //std::cout << norm_g_k << std::endl;
         if (norm_g_k <= _accuracy && r_k <= r_opt) {
+            std::cout << "Number of steps: " << j << std::endl;
             return x_k;
         }
         
@@ -155,6 +158,22 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
         r_k = r_k_new;
         if (_trace) {_states.push_back(x_k);}
         //std::this_thread::sleep_for(std::chrono::seconds(1));
+        
+        if (j%1000000==0) 
+        {
+            std::cout << "Number of steps without found minimum: " << j << std::endl;
+            std::cout << "y to continue, n to stop: " << std::endl;
+            while (true) {
+                char c;
+                std::cin >> c;
+                if (c=='y') break;
+                if (c=='n') 
+                {
+                    std::cout << "Minimum not found!" << std::endl;
+                    return x_k;
+                }
+            }
+        }
     }
 }
 
