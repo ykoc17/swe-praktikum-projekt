@@ -143,12 +143,14 @@ void run_benchmark(const std::string& opt_name, Optimizer& optimizer, const std:
     auto third_quartile_loss = losses[3 * losses.size() / 4];
 
     // Print steps
-    optimizer.plot("steps_" + opt_name + ".plt",0);
+    optimizer.plot("steps_Quadratic_" + opt_name + ".plt",0);
 
     // Print results
     std::cout << opt_name << ":\n";
     if (msg!="") std::cout << msg << std::endl;
+    std::cout << "Optimizer ran on " << test_cases.size() << " test cases\n";
     std::cout << "Ground truth: f(x)=" << ground_truth << std::endl;
+    std::cout << "-----------------------------\n";
     std::cout << "Average time elapsed: " << avg_time << " seconds (stddev: " << stddev_time << ")\n";
     std::cout << "Max time elapsed: " << max_time << " seconds\n";
     std::cout << "Min time elapsed: " << min_time << " seconds\n";
