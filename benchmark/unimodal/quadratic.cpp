@@ -4,6 +4,7 @@
 #include <unsupported/Eigen/NonLinearOptimization>
 #include <unsupported/Eigen/NumericalDiff>
 #include <papi.h>
+#include <random>
 
 #include "src/gradientDescent.hpp"
 #include "src/adam.hpp"
@@ -53,15 +54,24 @@ T stddev(const std::vector<U>& v, T mean) {
 template<typename Optimizer, typename T>
 void run_benchmark(const std::string& opt_name, Optimizer& optimizer, la::vector_t<T> x, const la::vector_t<T>& p, const T& ground_truth, const std::string& msg="") {
     int n;
-    // Define test cases
-    std::vector<la::vector_t<T>> test_cases = {
-        (la::vector_t<T>(1) << 2.0).finished(),
-        (la::vector_t<T>(1) << -2.0).finished(),
-        (la::vector_t<T>(1) << 1.0).finished(),
-        (la::vector_t<T>(1) << -1.0).finished(),
-        (la::vector_t<T>(1) << 0.5).finished(),
-        (la::vector_t<T>(1) << -0.5).finished()
-    };
+
+    // Define the number of test cases and the range
+    int num_test_cases = 10; // You can set this to any number you want
+    T range_min = -2.0;
+    T range_max = 2.0;
+
+    // Initialize random number generator
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_real_distribution<T> dis(range_min, range_max);
+
+    // Generate random test cases
+    std::vector<la::vector_t<T>> test_cases;
+    for (int i = 0; i < num_test_cases; ++i) {
+        la::vector_t<T> random_point(1);
+        random_point << dis(gen);
+        test_cases.push_back(random_point);
+    }
     std::vector<double> times;
     std::vector<int> iterations;
     std::vector<double> final_values;
