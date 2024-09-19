@@ -52,26 +52,8 @@ T stddev(const std::vector<U>& v, T mean) {
 }
 
 template<typename Optimizer, typename T>
-void run_benchmark(const std::string& opt_name, Optimizer& optimizer, la::vector_t<T> x, const la::vector_t<T>& p, const T& ground_truth, const std::string& msg="") {
-    int n;
+void run_benchmark(const std::string& opt_name, Optimizer& optimizer, const std::vector<la::vector_t<T>>& test_cases, const la::vector_t<T>& p, const T& ground_truth, const std::string& msg="") {
 
-    // Define the number of test cases and the range
-    int num_test_cases = 10; // You can set this to any number you want
-    T range_min = -2.0;
-    T range_max = 2.0;
-
-    // Initialize random number generator
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::uniform_real_distribution<T> dis(range_min, range_max);
-
-    // Generate random test cases
-    std::vector<la::vector_t<T>> test_cases;
-    for (int i = 0; i < num_test_cases; ++i) {
-        la::vector_t<T> random_point(1);
-        random_point << dis(gen);
-        test_cases.push_back(random_point);
-    }
     std::vector<double> times;
     std::vector<int> iterations;
     std::vector<double> final_values;
@@ -81,7 +63,7 @@ void run_benchmark(const std::string& opt_name, Optimizer& optimizer, la::vector
 
     for (const auto& initial_x : test_cases) {
         la::vector_t<T> x = initial_x;
-
+        int n;
         // Run while measuring time
         auto start = std::chrono::high_resolution_clock::now();
         x=optimizer.run(x,p,n);
@@ -218,8 +200,23 @@ int main() {
         return 1;
     }
 
-    la::vector_t<T> x(1);
-    x << 2.0;
+    // Define the number of test cases and the range
+    int num_test_cases = 10; // You can set this to any number you want
+    T range_min = -2.0;
+    T range_max = 2.0;
+
+    // Initialize random number generator
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_real_distribution<T> dis(range_min, range_max);
+
+    // Generate random test cases
+    std::vector<la::vector_t<T>> test_cases;
+    for (int i = 0; i < num_test_cases; ++i) {
+        la::vector_t<T> random_point(1);
+        random_point << dis(gen);
+        test_cases.push_back(random_point);
+    }
 
     la::vector_t<T> p(1);
     p << 100;
@@ -239,13 +236,10 @@ int main() {
     neldermead_minimizer_t<T> nelder_mead(1.0, 0.5, 2.0, 1e-8, true);
 
     // Run benchmarks for custom optimizers
-    std::cout << "x = [" << x[0] << "]\n";
-    std::cout << "f(x) = " << 100 * x[0] * x[0] << "\n";
-    std::cout << "-----------------------------\n";
-    run_benchmark("Gradient Descent", gradient_descent, x, p, ground_truth);
-    run_benchmark("Adam", adam, x, p, ground_truth);
-    run_benchmark("Nelder Mead", nelder_mead, x, p, ground_truth);
-    run_benchmark("Gradient Sampling", gradient_sampling, x, p, ground_truth);
+    run_benchmark("Gradient Descent", gradient_descent, test_cases, p, ground_truth);
+    run_benchmark("Adam", adam, test_cases, p, ground_truth);
+    run_benchmark("Nelder Mead", nelder_mead, test_cases, p, ground_truth);
+    run_benchmark("Gradient Sampling", gradient_sampling, test_cases, p, ground_truth);
 
     // Using Eigen's NonLinearOptimization
     QuadraticFunctor functor;
