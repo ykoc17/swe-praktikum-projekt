@@ -21,7 +21,7 @@ class gradientdescent_minimizer_t : public der_minimizer_t<T> {
     using der_minimizer_t<T>::_sm_update_factor;
   public:
     gradientdescent_minimizer_t(bool trace=false, bool adaptive_sm=false, const T& accuracy=1e-8, T smfactor=std::numeric_limits<T>::max(), T sm_upper_bound=1e10, T sm_lower_bound=1e-8, T sm_update_factor=0.1);
-    la::vector_t<T> run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps=false);
+    la::vector_t<T> run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps);
     gradientdescent_minimizer_t& set_accuracy(T accuracy) {
         _accuracy = accuracy;
         return *this;

@@ -29,7 +29,7 @@ class gradientsampling_minimizer_t: public der_minimizer_t<T> {
     T max_smfactor = std::numeric_limits<T>::max();
   public:
     gradientsampling_minimizer_t(const T& accuracy, bool trace=false, T smfactor=std::numeric_limits<T>::max());
-    la::vector_t<T> run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps=false);
+    la::vector_t<T> run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps);
     void set_params(T _beta, T _gamma, T _r_opt, T _theta_r, T _theta_v) {
         beta = _beta; gamma = _gamma; r_opt = _r_opt; theta_r = _theta_r; theta_v = _theta_v;
     }
