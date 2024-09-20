@@ -293,10 +293,10 @@ def heatmap(optimizer_name, function, ground_truth, number_test_cases):
 
     # Define the file names and corresponding metric names
     file_names = {
-        'Average Time': 'average_times_'+ optimizer_name +'.plt',
-        'Average Iterations': 'average_iterations_'+ optimizer_name +'.plt',
-        'Average Loss': 'average_losses_'+ optimizer_name +'.plt',
-        'Average Flops': 'average_flops_'+ optimizer_name +'.plt'
+        'Average Time': 'average_times_' + optimizer_name + '.plt',
+        'Average Iterations': 'average_iterations_' + optimizer_name + '.plt',
+        'Average Loss': 'average_losses_' + optimizer_name + '.plt',
+        'Average Flops': 'average_flops_' + optimizer_name + '.plt'
     }
 
     # Define the optimizers
@@ -307,9 +307,15 @@ def heatmap(optimizer_name, function, ground_truth, number_test_cases):
 
     # Read the data from each file and add it to the dictionary
     for metric, file_name in file_names.items():
-        with open(file_name, 'r') as file:
-            values = [float(line.strip()) for line in file.readlines()]
-            data[metric] = values
+        try:
+            with open(file_name, 'r') as file:
+                values = [float(line.strip()) for line in file.readlines()]
+                if len(values) != len(optimizers):
+                    print(f"Warning: Number of values in {file_name} does not match number of optimizers.")
+                data[metric] = values
+        except FileNotFoundError:
+            print(f"File not found: {file_name}")
+            return
 
     # Convert the dictionary to a DataFrame
     df = pd.DataFrame(data)
@@ -318,23 +324,29 @@ def heatmap(optimizer_name, function, ground_truth, number_test_cases):
     df.set_index('Optimizer', inplace=True)
 
     # Custom annotation function
-    def annotate_heatmap(data, fmt=".2f", fmt_no_decimal=".0f", **textkw):
+    def annotate_heatmap(data, ax, fmt=".2f", fmt_no_decimal=".0f", **textkw):
         """
         Annotate a heatmap with different formats for different columns.
+        Now it works on the respective axes.
         """
         for i in range(data.shape[0]):
             for j in range(data.shape[1]):
                 if data.columns[j] in ['Average Flops', 'Average Iterations']:
-                    plt.text(j + 0.5, i + 0.5, format(data.iloc[i, j], fmt_no_decimal), ha="center", va="center", **textkw)
+                    ax.text(j + 0.5, i + 0.5, format(data.iloc[i, j], fmt_no_decimal), ha="center", va="center", **textkw)
                 else:
-                    plt.text(j + 0.5, i + 0.5, format(data.iloc[i, j], fmt), ha="center", va="center", **textkw)
+                    ax.text(j + 0.5, i + 0.5, format(data.iloc[i, j], fmt), ha="center", va="center", **textkw)
 
-    # Create the heat map
-    plt.figure(figsize=(10, 8))
-    ax = sns.heatmap(df, annot=False, cmap='coolwarm', cbar_kws={'format': '%.2f'})
+    # Create the heat map with separate color scales for each column
+    fig, axes = plt.subplots(1, len(df.columns), figsize=(20, 8), sharey=True)
 
-    # Annotate the heat map with custom formatting
-    annotate_heatmap(df, fmt=".10f", fmt_no_decimal=".0f")
+    for ax, (metric, values) in zip(axes, df.items()):
+        sns.heatmap(df[[metric]], annot=False, cmap='coolwarm', cbar_kws={'format': '%.2f'}, ax=ax, vmin=values.min(), vmax=values.max())
+        ax.set_title(metric)
+        ax.set_xlabel('')
+        ax.set_ylabel('')
 
-    plt.title('Comparison of Optimizers')
+        # Annotate the heat map with custom formatting on the correct axis
+        annotate_heatmap(df[[metric]], ax=ax, fmt=".2f", fmt_no_decimal=".0f")
+
+    plt.suptitle('Comparison of Optimizers')
     plt.show()
