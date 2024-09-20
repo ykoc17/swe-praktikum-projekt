@@ -66,7 +66,7 @@ template<typename T>
 gradientdescent_minimizer_t<T>::gradientdescent_minimizer_t(bool trace, bool adaptive_sm, const T& accuracy, T smfactor, T sm_upper_bound, T sm_lower_bound, T sm_update_factor) : der_minimizer_t<T>(accuracy, trace, smfactor, adaptive_sm ,sm_upper_bound, sm_lower_bound, sm_update_factor) {}
 
 template<typename T>
-la::vector_t<T> gradientdescent_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p, int steps) {
+la::vector_t<T> gradientdescent_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps) {
   auto [y_disc, y, dydx] = der_objective_t<T>::function_and_derivative(x, p, _smfactor);
 
   T y_prev;

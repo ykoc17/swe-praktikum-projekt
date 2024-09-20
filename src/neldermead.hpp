@@ -28,7 +28,7 @@ template<typename T>
 neldermead_minimizer_t<T>::neldermead_minimizer_t(T alpha, T beta, T gamma, const T& accuracy, bool trace) : der_free_minimizer_t<T>(accuracy, trace), alpha_(alpha), beta_(beta), gamma_(gamma) {}
 
 template<typename T>
-la::vector_t<T> neldermead_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p, int steps) {
+la::vector_t<T> neldermead_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps) {
     if (_trace) { _states.clear(); 
     _states.push_back(x); _parameters=p; }
     const int n = x.size();

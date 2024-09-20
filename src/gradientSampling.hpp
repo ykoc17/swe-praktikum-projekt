@@ -54,7 +54,7 @@ template<typename T>
 gradientsampling_minimizer_t<T>::gradientsampling_minimizer_t(const T& accuracy, bool trace, T smfactor): der_minimizer_t<T>(accuracy, trace, smfactor) {}
 
 template<typename T>
-la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p, int steps) {
+la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps) {
     if (_trace) { _states.clear(); _states.push_back(x); _parameters=p; }
     int n = x.size();
     int m = n+1;    // sample size
