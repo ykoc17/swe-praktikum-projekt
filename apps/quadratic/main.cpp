@@ -10,6 +10,8 @@ int main(int argc, char* argv[]) {
   using T=double;
   using namespace std;
 
+  int n;
+
   la::vector_t<T> x(1); 
   x(0)=7.0;
   la::vector_t<T> p(1);
@@ -17,15 +19,15 @@ int main(int argc, char* argv[]) {
 
 std::cout << "Nelder Mead" << std::endl;
   neldermead_minimizer_t<T> minimizer1(1.0, 0.5, 2.0, 1e-7, true);
-  x=minimizer1.run(x,p);
+  x=minimizer1.run(x,p,n);
   std::cout << "x=" << x.transpose() << "\nf(x)=" << der_free_objective_t::function(x,p) << std::endl;
   minimizer1.plot("steps_nm.plt",0);
 
   x(0)=7.0;
 
 std::cout << "\nGradient Descent" << std::endl;
-  gradientdescent_minimizer_t<T> minimizer(1e-3, true, std::numeric_limits<double>::max());
-  x=minimizer.run(x,p);
+  gradientdescent_minimizer_t<T> minimizer;
+  x=minimizer.run(x,p,n);
   minimizer.plot("steps_gd.plt",0);
 
   auto [y_disc, y, dydx] = der_objective_t<T>::function_and_derivative(x, p, std::numeric_limits<double>::max());
@@ -34,10 +36,10 @@ std::cout << "\nGradient Descent" << std::endl;
   x(0)=7.0;
 
  std::cout << "\nAdam" << std::endl;
-  adam_minimizer_t<T> minimizer2(1e-3, true, 10.0);
+  adam_minimizer_t<T> minimizer2;
   minimizer2.set_params(0.1, 0.9, 0.999, 1e-8);
   //minimizer.set_size(np);
-  x=minimizer2.run(x,p);
+  x=minimizer2.run(x,p,n);
   minimizer2.plot("steps_adam.plt",0);
 
   auto [y_disc2, y2, dydx2] = der_objective_t<T>::function_and_derivative(x, p, std::numeric_limits<double>::max());

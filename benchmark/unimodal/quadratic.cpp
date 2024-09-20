@@ -51,6 +51,15 @@ T stddev(const std::vector<U>& v, T mean) {
     return std::sqrt(sum / v.size());
 }
 
+template<typename T>
+void plot(const std::string& filename, std::vector<T> data)  {
+    std::ofstream ofs(filename);
+    for (const T& state : data) {
+        ofs << state << ' ' << std::endl;
+    }
+    ofs.close();
+}
+
 template<typename Optimizer, typename T>
 void run_benchmark(const std::string& opt_name, Optimizer& optimizer, const std::vector<la::vector_t<T>>& test_cases, const la::vector_t<T>& p, const T& ground_truth, const std::string& msg="") {
 
@@ -152,43 +161,48 @@ void run_benchmark(const std::string& opt_name, Optimizer& optimizer, const std:
     std::cout << "Ground truth: f(x)=" << ground_truth << std::endl;
     std::cout << "-----------------------------\n";
     std::cout << "Average time elapsed: " << avg_time << " seconds (stddev: " << stddev_time << ")\n";
-    std::cout << "Max time elapsed: " << max_time << " seconds\n";
+/*     std::cout << "Max time elapsed: " << max_time << " seconds\n";
     std::cout << "Min time elapsed: " << min_time << " seconds\n";
     std::cout << "Median time elapsed: " << median_time << " seconds\n";
     std::cout << "First quartile time elapsed: " << first_quartile_time << " seconds\n";
-    std::cout << "Third quartile time elapsed: " << third_quartile_time << " seconds\n";
+    std::cout << "Third quartile time elapsed: " << third_quartile_time << " seconds\n"; */
+    plot("time_Quadratic_" + opt_name + ".plt", times);
     std::cout << "\n";
 
     std::cout << "Average total FLOPs: " << avg_flops << " (stddev: " << stddev_flops << ")\n";
-    std::cout << "Max total FLOPs: " << max_flops << "\n";
+/*     std::cout << "Max total FLOPs: " << max_flops << "\n";
     std::cout << "Min total FLOPs: " << min_flops << "\n";
     std::cout << "Median total FLOPs: " << median_flops << "\n";
     std::cout << "First quartile total FLOPs: " << first_quartile_flops << "\n";
-    std::cout << "Third quartile total FLOPs: " << third_quartile_flops << "\n";
+    std::cout << "Third quartile total FLOPs: " << third_quartile_flops << "\n"; */
+    plot("flops_Quadratic_" + opt_name + ".plt", flops);
     std::cout << "\n";
 
     std::cout << "Average number of iterations: " << avg_iterations << " (stddev: " << stddev_iterations << ")\n";
-    std::cout << "Max number of iterations: " << max_iterations << "\n";
+/*     std::cout << "Max number of iterations: " << max_iterations << "\n";
     std::cout << "Min number of iterations: " << min_iterations << "\n";
     std::cout << "Median number of iterations: " << median_iterations << "\n";
     std::cout << "First quartile number of iterations: " << first_quartile_iterations << "\n";
-    std::cout << "Third quartile number of iterations: " << third_quartile_iterations << "\n";
+    std::cout << "Third quartile number of iterations: " << third_quartile_iterations << "\n"; */
+    plot("iterations_Quadratic_" + opt_name + ".plt", iterations);
     std::cout << "\n";
 
     std::cout << "Average final value: " << avg_final_value << " (stddev: " << stddev_final_value << ")\n";
-    std::cout << "Max final value: " << max_final_value << "\n";
+/*     std::cout << "Max final value: " << max_final_value << "\n";
     std::cout << "Min final value: " << min_final_value << "\n";
     std::cout << "Median final value: " << median_final_value << "\n";
     std::cout << "First quartile final value: " << first_quartile_final_value << "\n";
-    std::cout << "Third quartile final value: " << third_quartile_final_value << "\n";
+    std::cout << "Third quartile final value: " << third_quartile_final_value << "\n"; */
+    plot("final_value_Quadratic_" + opt_name + ".plt", final_values);
     std::cout << "\n";
 
     std::cout << "Average Loss: L[f(x)]= " << avg_loss << " (stddev: " << stddev_loss << ")\n";
-    std::cout << "Max Loss: L[f(x)]= " << max_loss << "\n";
+/*     std::cout << "Max Loss: L[f(x)]= " << max_loss << "\n";
     std::cout << "Min Loss: L[f(x)]= " << min_loss << "\n";
     std::cout << "Median Loss: L[f(x)]= " << median_loss << "\n";
     std::cout << "First quartile Loss: L[f(x)]= " << first_quartile_loss << "\n";
-    std::cout << "Third quartile Loss: L[f(x)]= " << third_quartile_loss << "\n";
+    std::cout << "Third quartile Loss: L[f(x)]= " << third_quartile_loss << "\n"; */
+    plot("loss_Quadratic_" + opt_name + ".plt", losses);
     std::cout << "\n";
 
     std::cout << "-----------------------------\n";
@@ -238,10 +252,10 @@ int main() {
     neldermead_minimizer_t<T> nelder_mead(1.0, 0.5, 2.0, 1e-8, true);
 
     // Run benchmarks for custom optimizers
-    run_benchmark("Gradient Descent", gradient_descent, test_cases, p, ground_truth);
+    run_benchmark("GradientDescent", gradient_descent, test_cases, p, ground_truth);
     run_benchmark("Adam", adam, test_cases, p, ground_truth);
-    run_benchmark("Nelder Mead", nelder_mead, test_cases, p, ground_truth);
-    run_benchmark("Gradient Sampling", gradient_sampling, test_cases, p, ground_truth);
+    run_benchmark("NelderMead", nelder_mead, test_cases, p, ground_truth);
+    run_benchmark("GradientSampling", gradient_sampling, test_cases, p, ground_truth);
 
     // Using Eigen's NonLinearOptimization
     QuadraticFunctor functor;

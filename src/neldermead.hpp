@@ -20,7 +20,7 @@ class neldermead_minimizer_t : public der_free_minimizer_t<T> {
     T gamma_;  // Expansion coefficient
 public:
     neldermead_minimizer_t(T alpha = 1.0, T beta = 0.5, T gamma = 2.0, const T& accuracy = 1e-6, bool trace = false);
-    la::vector_t<T> run(la::vector_t<T> x, const la::vector_t<T>& p, int steps=0); 
+    la::vector_t<T> run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps); 
 
 };
 

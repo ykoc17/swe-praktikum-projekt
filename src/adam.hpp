@@ -24,7 +24,7 @@ class adam_minimizer_t : public der_minimizer_t<T> {
     //int n;
 public:
     adam_minimizer_t(bool trace=false, bool adaptive_sm=false, const T& accuracy=1e-8,  T smfactor=std::numeric_limits<T>::max(),  T sm_upper_bound=1e10, T sm_lower_bound=1e-8, T sm_update_factor=0.1);
-    la::vector_t<T> run(la::vector_t<T> x, const la::vector_t<T>& p, int steps=0);
+    la::vector_t<T> run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps);
     adam_minimizer_t& set_params(T eta, T beta1, T beta2, T epsilon) {
         _eta = eta; _beta1 = beta1; _beta2 = beta2; _epsilon = epsilon;
         return *this;
