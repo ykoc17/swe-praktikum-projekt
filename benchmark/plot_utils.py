@@ -1,3 +1,8 @@
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd # type: ignore
+import seaborn as sns # type: ignore
+
 # Function to read tuples from a file
 def read_tuples_from_file(filename):
     with open(filename, 'r') as file:
@@ -22,3 +27,314 @@ def read_values_from_file(filename):
                 value = float(line)
                 values.append(value)
     return values
+
+# Time
+def boxplot_time(optimizer_name, quadratic_function, quadratic_ground_truth, quadratic_number_test_cases):
+    # Read the time values from the files
+    gd_times = read_values_from_file("time_"+ optimizer_name +"_GradientDescent.plt")
+    a_times = read_values_from_file("time_"+ optimizer_name +"_Adam.plt")
+    nm_times = read_values_from_file("time_"+ optimizer_name +"_NelderMead.plt")
+    gs_times = read_values_from_file("time_"+ optimizer_name +"_GradientSampling.plt")
+    eigenlm_times = read_values_from_file("time_"+ optimizer_name +"_EigenLM.plt")
+
+    # Combine the data into a list of lists
+    data_times = [
+        gd_times,
+        a_times,
+        nm_times,
+        gs_times,
+        eigenlm_times
+    ]
+
+    # Create the box plot
+    plt.figure(figsize=(10, 6))
+    box_times = plt.boxplot(data_times, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
+
+    # Customize box plot
+    colors_times = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow', 'lightgrey']
+    for patch, color in zip(box_times['boxes'], colors_times):
+        patch.set_facecolor(color)
+
+    # Add title and labels
+    plt.title("Elapsed Time for the "+ optimizer_name +" Function")
+    plt.xlabel('Optimization Method')
+    plt.ylabel('Time (seconds)')
+    plt.grid(True)
+    plt.annotate('Number of test cases: ' + str(quadratic_number_test_cases), xy=(0, 1), xycoords='axes fraction',
+                xytext=(10, -10), textcoords='offset points', ha='left', va='top',
+                bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
+    # Show the plot
+    plt.show()
+
+############################################################################################################
+def boxplot_iterations(optimizer_name, quadratic_function, quadratic_ground_truth, quadratic_number_test_cases):
+    # Number of Iterations
+    # Read the iteration values from the files
+    gd_iterations = read_values_from_file("iterations_"+ optimizer_name +"_GradientDescent.plt")
+    a_iterations = read_values_from_file("iterations_"+ optimizer_name +"_Adam.plt")
+    nm_iterations = read_values_from_file("iterations_"+ optimizer_name +"_NelderMead.plt")
+    gs_iterations = read_values_from_file("iterations_"+ optimizer_name +"_GradientSampling.plt")
+
+    # Combine the data into a list of lists
+    data_iterations = [
+        gd_iterations,
+        a_iterations,
+        nm_iterations,
+        gs_iterations
+    ]
+
+    # Create the box plot
+    plt.figure(figsize=(10, 6))
+    box_iterations = plt.boxplot(data_iterations, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
+
+    # Customize box plot
+    colors_iterations = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow']
+    for patch, color in zip(box_iterations['boxes'], colors_iterations):
+        patch.set_facecolor(color)
+
+    # Add title and labels
+    plt.title("Number of Iterations for the " + optimizer_name + " Function")
+    plt.xlabel('Optimization Method')
+    plt.ylabel('Number of Iterations')
+    plt.grid(True)
+    plt.annotate('Number of test cases: ' + str(quadratic_number_test_cases), xy=(0, 1), xycoords='axes fraction',
+                xytext=(10, -10), textcoords='offset points', ha='left', va='top',
+                bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
+
+    # Show the plot
+    plt.show()
+
+############################################################################################################
+def boxplot_final_values(optimizer_name, quadratic_function, quadratic_ground_truth, quadratic_number_test_cases): 
+    # Final Values
+    # Read the final values from the files
+    gd_final_values = read_values_from_file("final_value_"+ optimizer_name +"_GradientDescent.plt")
+    a_final_values = read_values_from_file("final_value_"+ optimizer_name +"_Adam.plt")
+    nm_final_values = read_values_from_file("final_value_"+ optimizer_name +"_NelderMead.plt")
+    gs_final_values = read_values_from_file("final_value_"+ optimizer_name +"_GradientSampling.plt")
+    eigenlm_final_values = read_values_from_file("final_value_"+ optimizer_name +"_EigenLM.plt")
+
+    # Combine the data into a list of lists
+    data_final_values = [
+        gd_final_values,
+        a_final_values,
+        nm_final_values,
+        gs_final_values,
+        eigenlm_final_values
+    ]
+
+    # Create the box plot
+    plt.figure(figsize=(10, 6))
+    box_final_values = plt.boxplot(data_final_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
+
+    # Customize box plot
+    colors_final_values = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow', 'lightgrey']
+    for patch, color in zip(box_final_values['boxes'], colors_final_values):
+        patch.set_facecolor(color)
+
+    # Add title and labels
+    plt.title('Found minima for the '+ optimizer_name +' Function')
+    plt.xlabel('Optimization Method')
+    plt.ylabel('Found minima')
+    plt.grid(True)
+    plt.annotate('Number of test cases: ' + str(quadratic_number_test_cases), xy=(0, 1), xycoords='axes fraction',
+                xytext=(10, -10), textcoords='offset points', ha='left', va='top',
+                bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
+
+    # Add ground truth line
+    plt.axhline(y=quadratic_ground_truth, color='r', linestyle='--', label='Ground Truth')
+
+    # Show the plot
+    plt.legend()
+    plt.show()
+
+############################################################################################################
+def boxplot_loss_values(optimizer_name, quadratic_function, quadratic_ground_truth, quadratic_number_test_cases):
+    # Loss Values
+    # Read the loss values from the files
+    gd_loss_values = read_values_from_file("loss_"+ optimizer_name +"_GradientDescent.plt")
+    a_loss_values = read_values_from_file("loss_"+ optimizer_name +"_Adam.plt")
+    nm_loss_values = read_values_from_file("loss_"+ optimizer_name +"_NelderMead.plt")
+    gs_loss_values = read_values_from_file("loss_"+ optimizer_name +"_GradientSampling.plt")
+    eigenlm_loss_values = read_values_from_file("loss_"+ optimizer_name +"_EigenLM.plt")
+
+    # Combine the data into a list of lists
+    data_loss_values = [
+        gd_loss_values,
+        a_loss_values,
+        nm_loss_values,
+        gs_loss_values,
+        eigenlm_loss_values
+    ]
+
+    # Create the box plot
+    plt.figure(figsize=(10, 6))
+    box_loss_values = plt.boxplot(data_loss_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
+
+    # Customize box plot
+    colors_loss_values = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow', 'lightgrey']
+    for patch, color in zip(box_loss_values['boxes'], colors_loss_values):
+        patch.set_facecolor(color)
+
+    # Add title and labels
+    plt.title('Loss Values for the '+ optimizer_name +' Function')
+    plt.xlabel('Optimization Method')
+    plt.ylabel('Loss Value')
+    plt.grid(True)
+    plt.annotate('Number of test cases: ' + str(quadratic_number_test_cases), xy=(0, 1), xycoords='axes fraction',
+                xytext=(10, -10), textcoords='offset points', ha='left', va='top',
+                bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
+
+    # Add ground truth line
+    plt.axhline(y=quadratic_ground_truth, color='r', linestyle='--', label='Ground Truth')
+
+    # Show the plot
+    plt.legend()
+    plt.show()
+
+############################################################################################################
+def boxplot_flops_values(optimizer_name, quadratic_function, quadratic_ground_truth, quadratic_number_test_cases):
+    # FLOPs Values
+    # Read the FLOPs values from the files
+    gd_flops_values = read_values_from_file("flops_"+ optimizer_name +"_GradientDescent.plt")
+    a_flops_values = read_values_from_file("flops_"+ optimizer_name +"_Adam.plt")
+    nm_flops_values = read_values_from_file("flops_"+ optimizer_name +"_NelderMead.plt")
+    gs_flops_values = read_values_from_file("flops_"+ optimizer_name +"_GradientSampling.plt")
+    eigenlm_flops_values = read_values_from_file("flops_"+ optimizer_name +"_EigenLM.plt")
+
+    # Combine the data into a list of lists
+    data_flops_values = [
+        gd_flops_values,
+        a_flops_values,
+        nm_flops_values,
+        gs_flops_values,
+        eigenlm_flops_values
+    ]
+
+    # Create the box plot
+    plt.figure(figsize=(10, 6))
+    box_flops_values = plt.boxplot(data_flops_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
+
+    # Customize box plot
+    colors_flops_values = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow', 'lightgrey']
+    for patch, color in zip(box_flops_values['boxes'], colors_flops_values):
+        patch.set_facecolor(color)
+
+    # Add title and labels
+    plt.title('FLOPs for the '+ optimizer_name +' Function')
+    plt.xlabel('Optimization Method')
+    plt.ylabel('FLOPs')
+    plt.grid(True)
+    plt.annotate('Number of test cases: ' + str(quadratic_number_test_cases), xy=(0, 1), xycoords='axes fraction',
+                xytext=(10, -10), textcoords='offset points', ha='left', va='top',
+                bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
+
+    # Add ground truth line
+    plt.axhline(y=quadratic_ground_truth, color='r', linestyle='--', label='Ground Truth')
+
+    # Show the plot
+    plt.legend()
+    plt.show()
+
+############################################################################################################
+def convergence_plot(optimizer_name, quadratic_function, quadratic_ground_truth, quadratic_number_test_cases):
+    # Convergence Plot
+
+    gs_steps = read_tuples_from_file("steps_"+ optimizer_name +"_GradientSampling.plt")
+    gd_steps = read_tuples_from_file("steps_"+ optimizer_name +"_GradientDescent.plt")
+    a_steps = read_tuples_from_file("steps_"+ optimizer_name +"_Adam.plt")
+    nm_steps = read_tuples_from_file("steps_"+ optimizer_name +"_NelderMead.plt")
+
+    methods = ['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling']
+    steps_data = [
+        gd_steps,
+        a_steps,
+        nm_steps,
+        gs_steps
+    ]
+
+    colors = ['blue', 'green', 'orange', 'purple']  # Define distinct colors for each method
+
+    plt.figure(figsize=(10, 6))
+    for method, steps, color in zip(methods, steps_data, colors):
+        if steps:  # Check if steps is not empty
+            # Separate the list of tuples into two lists: x and y
+            x, y = zip(*steps)
+            plt.plot(x, y, marker='.', linestyle='-', color=color, label=method)
+            
+            # Add arrows to indicate movement using plt.quiver
+            for i in range(len(x) - 1):
+                plt.quiver(x[i], y[i], x[i+1] - x[i], y[i+1] - y[i], angles='xy', scale_units='xy', scale=1, color=color, width=0.002)
+
+    # Plot the quadratic function as a reference
+    all_x = [x for steps in steps_data for x, _ in steps]
+    x_ref = np.linspace(min(all_x), max(all_x), 100)
+    y_ref = quadratic_function(x_ref)
+    plt.plot(x_ref, y_ref, linestyle='--', color='red', label='"+ optimizer_name +" Function')
+
+    # Add ground truth line
+    plt.axhline(y=quadratic_ground_truth, color='red', linestyle='--', label='Ground Truth')
+
+    # Add title and labels
+    plt.title('Convergence Plot of the Minimizing Process')
+    plt.xlabel('Iteration')
+    plt.ylabel('Objective Function Value')
+    plt.grid(True)
+
+    # Add legend
+    plt.legend(loc='upper right')
+
+    # Show the plot
+    plt.show()
+
+############################################################################################################
+def heatmap(optimizer_name, quadratic_function, quadratic_ground_truth, quadratic_number_test_cases):
+    # Heatmap for the averages
+
+    # Define the file names and corresponding metric names
+    file_names = {
+        'Average Time': 'average_times_'+ optimizer_name +'.plt',
+        'Average Iterations': 'average_iterations_'+ optimizer_name +'.plt',
+        'Average Loss': 'average_losses_'+ optimizer_name +'.plt',
+        'Average Flops': 'average_flops_'+ optimizer_name +'.plt'
+    }
+
+    # Define the optimizers
+    optimizers = ['GradientDescent', 'Adam', 'NelderMead', 'GradientSampling', 'EigenLM']
+
+    # Initialize a dictionary to store the data
+    data = {'Optimizer': optimizers}
+
+    # Read the data from each file and add it to the dictionary
+    for metric, file_name in file_names.items():
+        with open(file_name, 'r') as file:
+            values = [float(line.strip()) for line in file.readlines()]
+            data[metric] = values
+
+    # Convert the dictionary to a DataFrame
+    df = pd.DataFrame(data)
+
+    # Set the Optimizer column as the index
+    df.set_index('Optimizer', inplace=True)
+
+    # Custom annotation function
+    def annotate_heatmap(data, fmt=".2f", fmt_no_decimal=".0f", **textkw):
+        """
+        Annotate a heatmap with different formats for different columns.
+        """
+        for i in range(data.shape[0]):
+            for j in range(data.shape[1]):
+                if data.columns[j] in ['Average Flops', 'Average Iterations']:
+                    plt.text(j + 0.5, i + 0.5, format(data.iloc[i, j], fmt_no_decimal), ha="center", va="center", **textkw)
+                else:
+                    plt.text(j + 0.5, i + 0.5, format(data.iloc[i, j], fmt), ha="center", va="center", **textkw)
+
+    # Create the heat map
+    plt.figure(figsize=(10, 8))
+    ax = sns.heatmap(df, annot=False, cmap='coolwarm', cbar_kws={'format': '%.2f'})
+
+    # Annotate the heat map with custom formatting
+    annotate_heatmap(df, fmt=".10f", fmt_no_decimal=".0f")
+
+    plt.title('Comparison of Optimizers')
+    plt.show()

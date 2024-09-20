@@ -1,4 +1,5 @@
 #include "benchmark/benchmark_utils.cpp"
+#include "apps/quadratic/quadratic.hpp"
 
 
 // Functor for 1D Quadratic function x*x

@@ -14,8 +14,6 @@
 #include "src/gradientSampling.hpp"
 #include "src/linearAlgebra.hpp"
 
-#include "apps/quadratic/quadratic.hpp"
-
 template<typename T>
 void plot(const std::string& filename, std::vector<T> data)  {
     std::ofstream ofs(filename);
