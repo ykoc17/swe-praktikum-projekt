@@ -1,6 +1,8 @@
 import matplotlib.pyplot as plt
 import plot_utils as pu
 import numpy as np
+import pandas as pd # type: ignore
+import seaborn as sns # type: ignore
 
 #Quadratic function
 def quadratic_function(x):
@@ -253,4 +255,55 @@ plt.grid(True)
 plt.legend(loc='upper right')
 
 # Show the plot
+plt.show()
+
+############################################################################################################
+# Heatmap for the averages
+
+# Define the file names and corresponding metric names
+file_names = {
+    'Average Time': 'average_times_Quadratic.plt',
+    'Average Iterations': 'average_iterations_Quadratic.plt',
+    'Average Loss': 'average_losses_Quadratic.plt',
+    'Average Flops': 'average_flops_Quadratic.plt'
+}
+
+# Define the optimizers
+optimizers = ['GradientDescent', 'Adam', 'NelderMead', 'GradientSampling']
+
+# Initialize a dictionary to store the data
+data = {'Optimizer': optimizers}
+
+# Read the data from each file and add it to the dictionary
+for metric, file_name in file_names.items():
+    with open(file_name, 'r') as file:
+        values = [float(line.strip()) for line in file.readlines()]
+        data[metric] = values
+
+# Convert the dictionary to a DataFrame
+df = pd.DataFrame(data)
+
+# Set the Optimizer column as the index
+df.set_index('Optimizer', inplace=True)
+
+# Custom annotation function
+def annotate_heatmap(data, fmt=".2f", fmt_no_decimal=".0f", **textkw):
+    """
+    Annotate a heatmap with different formats for different columns.
+    """
+    for i in range(data.shape[0]):
+        for j in range(data.shape[1]):
+            if data.columns[j] in ['Average Flops', 'Average Iterations']:
+                plt.text(j + 0.5, i + 0.5, format(data.iloc[i, j], fmt_no_decimal), ha="center", va="center", **textkw)
+            else:
+                plt.text(j + 0.5, i + 0.5, format(data.iloc[i, j], fmt), ha="center", va="center", **textkw)
+
+# Create the heat map
+plt.figure(figsize=(10, 8))
+ax = sns.heatmap(df, annot=False, cmap='coolwarm', cbar_kws={'format': '%.2f'})
+
+# Annotate the heat map with custom formatting
+annotate_heatmap(df, fmt=".8f", fmt_no_decimal=".0f")
+
+plt.title('Comparison of Optimizers')
 plt.show()
