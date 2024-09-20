@@ -3,7 +3,6 @@ include ../Makefile.inc
 # List of object files
 OBJS_MAXQ = maxq.o
 OBJS_DEM = dem.o
-OBJS_GRIEWANK = griewank.o
 OBJS_QUADRATIC = quadratic.o
 OBJS_STEP = step.o
 OBJS_SPHERE = sphere.o
@@ -11,13 +10,12 @@ OBJS_SPHERE = sphere.o
 # Target executables
 TARGET_MAXQ = maxq.exe
 TARGET_DEM = dem.exe
-TARGET_GRIEWANK = griewank.exe
 TARGET_QUADRATIC = quadratic.exe
 TARGET_STEP = step.exe
 TARGET_SPHERE = sphere.exe
 
 # Default target
-all: maxq dem griewank quadratic step sphere
+all: maxq dem quadratic step sphere
 
 # Link the object files to create the maxq executable
 maxq: $(OBJS_MAXQ)
@@ -26,10 +24,6 @@ maxq: $(OBJS_MAXQ)
 # Link the object files to create the dem executable
 dem: $(OBJS_DEM)
 	$(CPPC) $(OBJS_DEM) -o $(TARGET_DEM) $(LIBS)
-
-# Link the object files to create the griewank executable
-griewank: $(OBJS_GRIEWANK)
-	$(CPPC) $(OBJS_GRIEWANK) -o $(TARGET_GRIEWANK) $(LIBS)
 
 # Link the object files to create the quadratic executable
 quadratic: $(OBJS_QUADRATIC)
@@ -65,15 +59,6 @@ dem.o: ../../src/derivativeMinimizer.hpp
 dem.o: ../../src/gradientSampling.hpp
 dem.o: ../../src/adam.hpp
 
-# Dependencies for griewank.o
-griewank.o: ../../src/gradientDescent.hpp
-griewank.o: ../../src/minimizer.hpp
-griewank.o: ../../src/derivativeObjective.hpp
-griewank.o: ../../src/derivativeFreeObjective.hpp
-griewank.o: ../../src/neldermead.hpp
-griewank.o: ../../src/derivativeFreeMinimizer.hpp
-griewank.o: ../../src/derivativeMinimizer.hpp
-
 # Dependencies for quadratic.o
 quadratic.o: ../../src/gradientDescent.hpp
 quadratic.o: ../../src/minimizer.hpp
@@ -103,6 +88,6 @@ sphere.o: ../../src/derivativeMinimizer.hpp
 
 # Clean target
 clean:
-	rm -f $(OBJS_MAXQ) $(OBJS_DEM) $(OBJS_GRIEWANK) $(OBJS_QUADRATIC) $(OBJS_STEP) $(OBJS_SPHERE) $(TARGET_MAXQ) $(TARGET_DEM) $(TARGET_GRIEWANK) $(TARGET_QUADRATIC) $(TARGET_STEP) $(TARGET_SPHERE) *.plt Makefile.bak *.out
+	rm -f $(OBJS_MAXQ) $(OBJS_DEM) $(OBJS_QUADRATIC) $(OBJS_STEP) $(OBJS_SPHERE) $(TARGET_MAXQ) $(TARGET_DEM) $(TARGET_QUADRATIC) $(TARGET_STEP) $(TARGET_SPHERE) *.plt Makefile.bak *.out
 
 .PHONY: all clean

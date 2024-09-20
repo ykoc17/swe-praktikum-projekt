@@ -18,18 +18,20 @@ gd_quadratic_times = pu.read_values_from_file("time_Quadratic_GradientDescent.pl
 a_quadratic_times = pu.read_values_from_file("time_Quadratic_Adam.plt")
 nm_quadratic_times = pu.read_values_from_file("time_Quadratic_NelderMead.plt")
 gs_quadratic_times = pu.read_values_from_file("time_Quadratic_GradientSampling.plt")
+eigenlm_quadratic_times = pu.read_values_from_file("time_Quadratic_EigenLM.plt")
 
 # Combine the data into a list of lists
 data = [
     gd_quadratic_times,
     a_quadratic_times,
     nm_quadratic_times,
-    gs_quadratic_times
+    gs_quadratic_times,
+    eigenlm_quadratic_times
 ]
 
 # Create the box plot
 plt.figure(figsize=(10, 6))
-box = plt.boxplot(data, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling'])
+box = plt.boxplot(data, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'])
 
 # Customize box plot
 colors = ['lightblue', 'lightgreen', 'lightcoral']
@@ -91,18 +93,20 @@ gd_quadratic_final_values = pu.read_values_from_file("final_value_Quadratic_Grad
 a_quadratic_final_values = pu.read_values_from_file("final_value_Quadratic_Adam.plt")
 nm_quadratic_final_values = pu.read_values_from_file("final_value_Quadratic_NelderMead.plt")
 gs_quadratic_final_values = pu.read_values_from_file("final_value_Quadratic_GradientSampling.plt")
+eigenlm_quadratic_final_values = pu.read_values_from_file("final_value_Quadratic_EigenLM.plt")
 
 # Combine the data into a list of lists
 data_final_values = [
     gd_quadratic_final_values,
     a_quadratic_final_values,
     nm_quadratic_final_values,
-    gs_quadratic_final_values
+    gs_quadratic_final_values,
+    eigenlm_quadratic_final_values
 ]
 
 # Create the box plot
 plt.figure(figsize=(10, 6))
-box_final_values = plt.boxplot(data_final_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling'])
+box_final_values = plt.boxplot(data_final_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'])
 
 # Customize box plot
 colors_iterations = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow']
@@ -132,18 +136,20 @@ gd_quadratic_loss_values = pu.read_values_from_file("loss_Quadratic_GradientDesc
 a_quadratic_loss_values = pu.read_values_from_file("loss_Quadratic_Adam.plt")
 nm_quadratic_loss_values = pu.read_values_from_file("loss_Quadratic_NelderMead.plt")
 gs_quadratic_loss_values = pu.read_values_from_file("loss_Quadratic_GradientSampling.plt")
+eigenlm_quadratic_loss_values = pu.read_values_from_file("loss_Quadratic_EigenLM.plt")
 
 # Combine the data into a list of lists
 data_loss_values = [
     gd_quadratic_loss_values,
     a_quadratic_loss_values,
     nm_quadratic_loss_values,
-    gs_quadratic_loss_values
+    gs_quadratic_loss_values,
+    eigenlm_quadratic_loss_values
 ]
 
 # Create the box plot
 plt.figure(figsize=(10, 6))
-box_loss_values = plt.boxplot(data_loss_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling'])
+box_loss_values = plt.boxplot(data_loss_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'])
 
 # Customize box plot
 colors_loss_values = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow']
@@ -173,18 +179,20 @@ gd_quadratic_flops_values = pu.read_values_from_file("flops_Quadratic_GradientDe
 a_quadratic_flops_values = pu.read_values_from_file("flops_Quadratic_Adam.plt")
 nm_quadratic_flops_values = pu.read_values_from_file("flops_Quadratic_NelderMead.plt")
 gs_quadratic_flops_values = pu.read_values_from_file("flops_Quadratic_GradientSampling.plt")
+eigenlm_quadratic_flops_values = pu.read_values_from_file("flops_Quadratic_EigenLM.plt")
 
 # Combine the data into a list of lists
 data_flops_values = [
     gd_quadratic_flops_values,
     a_quadratic_flops_values,
     nm_quadratic_flops_values,
-    gs_quadratic_flops_values
+    gs_quadratic_flops_values,
+    eigenlm_quadratic_flops_values
 ]
 
 # Create the box plot
 plt.figure(figsize=(10, 6))
-box_flops_values = plt.boxplot(data_flops_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling'])
+box_flops_values = plt.boxplot(data_flops_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'])
 
 # Customize box plot
 colors_flops_values = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow']
@@ -269,7 +277,7 @@ file_names = {
 }
 
 # Define the optimizers
-optimizers = ['GradientDescent', 'Adam', 'NelderMead', 'GradientSampling']
+optimizers = ['GradientDescent', 'Adam', 'NelderMead', 'GradientSampling', 'EigenLM']
 
 # Initialize a dictionary to store the data
 data = {'Optimizer': optimizers}
