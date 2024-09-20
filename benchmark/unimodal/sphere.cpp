@@ -21,7 +21,7 @@ struct SphereFunctor { // Set
 
     // Operator to compute the function value
     int operator()(const Eigen::VectorXd &x, Eigen::VectorXd &fvec) const {
-        assert(x.size() == 1);
+        assert(x.size() == 2);
         fvec(0) = (1*(sin(1)+x(0)))*(1*(sin(1)+x(0))) + ((2*(sin(2)+x(1)))*(2*(sin(2)+x(1))));
         return 0;
     }
@@ -49,8 +49,9 @@ int main() {
     // Generate random test cases
     std::vector<la::vector_t<T>> test_cases;
     for (int i = 0; i < num_test_cases; ++i) {
-        la::vector_t<T> random_point(1);
-        random_point << dis(gen);
+        la::vector_t<T> random_point(2); // Set
+        random_point(0) = dis(gen); // Set
+        random_point(1) = dis(gen); // Set
         test_cases.push_back(random_point);
     }
 

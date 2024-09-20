@@ -71,7 +71,8 @@ void run_benchmark(const std::string& opt_name, Optimizer& optimizer, const std:
     auto avg_loss = std::accumulate(losses.begin(), losses.end(), 0.0) / losses.size();
 
     // Print steps
-    optimizer.plot("steps_"+ system_name +"_" + opt_name + ".plt",0);
+    if (test_cases[0].size()==1) optimizer.plot("steps_"+ system_name +"_" + opt_name + ".plt",0);
+    if (test_cases[0].size()==2) optimizer.plot("steps_"+ system_name +"_" + opt_name + ".plt",0,1);
 
     // Print results
     std::cout << opt_name << ":\n";

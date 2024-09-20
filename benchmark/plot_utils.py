@@ -238,7 +238,7 @@ def boxplot_flops_values(optimizer_name, function, ground_truth, number_test_cas
 
 ############################################################################################################
 def convergence_plot(optimizer_name, function, ground_truth, number_test_cases):
-    # Convergence Plot
+    # Convergence Plot for the 1D case
 
     gs_steps = read_tuples_from_file("steps_"+ optimizer_name +"_GradientSampling.plt")
     gd_steps = read_tuples_from_file("steps_"+ optimizer_name +"_GradientDescent.plt")
