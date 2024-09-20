@@ -24,7 +24,7 @@ class adam_minimizer_t : public der_minimizer_t<T> {
     //int n;
 public:
     adam_minimizer_t(bool trace=false, bool adaptive_sm=false, const T& accuracy=1e-8,  T smfactor=std::numeric_limits<T>::max(),  T sm_upper_bound=1e10, T sm_lower_bound=1e-8, T sm_update_factor=0.1);
-    la::vector_t<T> run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps=false);
+    la::vector_t<T> run(la::vector_t<T> x, const la::vector_t<T>& p, int steps=0);
     adam_minimizer_t& set_params(T eta, T beta1, T beta2, T epsilon) {
         _eta = eta; _beta1 = beta1; _beta2 = beta2; _epsilon = epsilon;
         return *this;
@@ -72,7 +72,7 @@ template<typename T>
 adam_minimizer_t<T>::adam_minimizer_t(bool trace, bool adaptive_sm, const T& accuracy,  T smfactor,  T sm_upper_bound, T sm_lower_bound, T sm_update_factor) : der_minimizer_t<T>(accuracy, trace, smfactor, adaptive_sm, sm_upper_bound, sm_lower_bound, sm_update_factor) {}
 
 template<typename T>
-la::vector_t<T> adam_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps) {
+la::vector_t<T> adam_minimizer_t<T>::run(la::vector_t<T> x, const la::vector_t<T>& p, int steps) {
     if (_trace) { _states.clear(); _states.push_back(x); _parameters=p; }
     int n = x.size();
     auto [y_disc, y, dydx] = der_objective_t<T>::function_and_derivative(x, p, _smfactor);
