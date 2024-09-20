@@ -21,7 +21,7 @@ gs_quadratic_times = pu.read_values_from_file("time_Quadratic_GradientSampling.p
 eigenlm_quadratic_times = pu.read_values_from_file("time_Quadratic_EigenLM.plt")
 
 # Combine the data into a list of lists
-data = [
+data_times = [
     gd_quadratic_times,
     a_quadratic_times,
     nm_quadratic_times,
@@ -31,11 +31,11 @@ data = [
 
 # Create the box plot
 plt.figure(figsize=(10, 6))
-box = plt.boxplot(data, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'])
+box_times = plt.boxplot(data_times, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
 
 # Customize box plot
-colors = ['lightblue', 'lightgreen', 'lightcoral']
-for patch, color in zip(box['boxes'], colors):
+colors_times = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow', 'lightgrey']
+for patch, color in zip(box_times['boxes'], colors_times):
     patch.set_facecolor(color)
 
 # Add title and labels
@@ -67,7 +67,7 @@ data_iterations = [
 
 # Create the box plot
 plt.figure(figsize=(10, 6))
-box_iterations = plt.boxplot(data_iterations, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling'])
+box_iterations = plt.boxplot(data_iterations, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
 
 # Customize box plot
 colors_iterations = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow']
@@ -104,19 +104,26 @@ data_final_values = [
     eigenlm_quadratic_final_values
 ]
 
+# Print the data for debugging
+print("Nelder Mead Final Values:", nm_quadratic_final_values)
+
+# Check for outliers or incorrect values
+print("Mean of Nelder Mead Final Values:", np.mean(nm_quadratic_final_values))
+print("Standard Deviation of Nelder Mead Final Values:", np.std(nm_quadratic_final_values))
+
 # Create the box plot
 plt.figure(figsize=(10, 6))
-box_final_values = plt.boxplot(data_final_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'])
+box_final_values = plt.boxplot(data_final_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
 
 # Customize box plot
-colors_iterations = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow']
-for patch, color in zip(box_iterations['boxes'], colors_iterations):
+colors_final_values = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow', 'lightgrey']
+for patch, color in zip(box_final_values['boxes'], colors_final_values):
     patch.set_facecolor(color)
 
 # Add title and labels
 plt.title('Found minima for the Quadratic Function')
 plt.xlabel('Optimization Method')
-plt.ylabel('Number of Iterations')
+plt.ylabel('Found minima')
 plt.grid(True)
 plt.annotate('Number of test cases: ' + str(quadratic_number_test_cases), xy=(0, 1), xycoords='axes fraction',
              xytext=(10, -10), textcoords='offset points', ha='left', va='top',
@@ -149,10 +156,10 @@ data_loss_values = [
 
 # Create the box plot
 plt.figure(figsize=(10, 6))
-box_loss_values = plt.boxplot(data_loss_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'])
+box_loss_values = plt.boxplot(data_loss_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
 
 # Customize box plot
-colors_loss_values = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow']
+colors_loss_values = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow', 'lightgrey']
 for patch, color in zip(box_loss_values['boxes'], colors_loss_values):
     patch.set_facecolor(color)
 
@@ -192,10 +199,10 @@ data_flops_values = [
 
 # Create the box plot
 plt.figure(figsize=(10, 6))
-box_flops_values = plt.boxplot(data_flops_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'])
+box_flops_values = plt.boxplot(data_flops_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
 
 # Customize box plot
-colors_flops_values = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow']
+colors_flops_values = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow', 'lightgrey']
 for patch, color in zip(box_flops_values['boxes'], colors_flops_values):
     patch.set_facecolor(color)
 
@@ -311,7 +318,7 @@ plt.figure(figsize=(10, 8))
 ax = sns.heatmap(df, annot=False, cmap='coolwarm', cbar_kws={'format': '%.2f'})
 
 # Annotate the heat map with custom formatting
-annotate_heatmap(df, fmt=".8f", fmt_no_decimal=".0f")
+annotate_heatmap(df, fmt=".10f", fmt_no_decimal=".0f")
 
 plt.title('Comparison of Optimizers')
 plt.show()
