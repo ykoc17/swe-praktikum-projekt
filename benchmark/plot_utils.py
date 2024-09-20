@@ -29,7 +29,7 @@ def read_values_from_file(filename):
     return values
 
 # Time
-def boxplot_time(optimizer_name, quadratic_function, quadratic_ground_truth, quadratic_number_test_cases):
+def boxplot_time(optimizer_name, function, ground_truth, number_test_cases):
     # Read the time values from the files
     gd_times = read_values_from_file("time_"+ optimizer_name +"_GradientDescent.plt")
     a_times = read_values_from_file("time_"+ optimizer_name +"_Adam.plt")
@@ -60,14 +60,14 @@ def boxplot_time(optimizer_name, quadratic_function, quadratic_ground_truth, qua
     plt.xlabel('Optimization Method')
     plt.ylabel('Time (seconds)')
     plt.grid(True)
-    plt.annotate('Number of test cases: ' + str(quadratic_number_test_cases), xy=(0, 1), xycoords='axes fraction',
+    plt.annotate('Number of test cases: ' + str(number_test_cases), xy=(0, 1), xycoords='axes fraction',
                 xytext=(10, -10), textcoords='offset points', ha='left', va='top',
                 bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
     # Show the plot
     plt.show()
 
 ############################################################################################################
-def boxplot_iterations(optimizer_name, quadratic_function, quadratic_ground_truth, quadratic_number_test_cases):
+def boxplot_iterations(optimizer_name, function, ground_truth, number_test_cases):
     # Number of Iterations
     # Read the iteration values from the files
     gd_iterations = read_values_from_file("iterations_"+ optimizer_name +"_GradientDescent.plt")
@@ -97,7 +97,7 @@ def boxplot_iterations(optimizer_name, quadratic_function, quadratic_ground_trut
     plt.xlabel('Optimization Method')
     plt.ylabel('Number of Iterations')
     plt.grid(True)
-    plt.annotate('Number of test cases: ' + str(quadratic_number_test_cases), xy=(0, 1), xycoords='axes fraction',
+    plt.annotate('Number of test cases: ' + str(number_test_cases), xy=(0, 1), xycoords='axes fraction',
                 xytext=(10, -10), textcoords='offset points', ha='left', va='top',
                 bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
 
@@ -105,7 +105,7 @@ def boxplot_iterations(optimizer_name, quadratic_function, quadratic_ground_trut
     plt.show()
 
 ############################################################################################################
-def boxplot_final_values(optimizer_name, quadratic_function, quadratic_ground_truth, quadratic_number_test_cases): 
+def boxplot_final_values(optimizer_name, function, ground_truth, number_test_cases): 
     # Final Values
     # Read the final values from the files
     gd_final_values = read_values_from_file("final_value_"+ optimizer_name +"_GradientDescent.plt")
@@ -137,19 +137,19 @@ def boxplot_final_values(optimizer_name, quadratic_function, quadratic_ground_tr
     plt.xlabel('Optimization Method')
     plt.ylabel('Found minima')
     plt.grid(True)
-    plt.annotate('Number of test cases: ' + str(quadratic_number_test_cases), xy=(0, 1), xycoords='axes fraction',
+    plt.annotate('Number of test cases: ' + str(number_test_cases), xy=(0, 1), xycoords='axes fraction',
                 xytext=(10, -10), textcoords='offset points', ha='left', va='top',
                 bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
 
     # Add ground truth line
-    plt.axhline(y=quadratic_ground_truth, color='r', linestyle='--', label='Ground Truth')
+    plt.axhline(y=ground_truth, color='r', linestyle='--', label='Ground Truth')
 
     # Show the plot
     plt.legend()
     plt.show()
 
 ############################################################################################################
-def boxplot_loss_values(optimizer_name, quadratic_function, quadratic_ground_truth, quadratic_number_test_cases):
+def boxplot_loss_values(optimizer_name, function, ground_truth, number_test_cases):
     # Loss Values
     # Read the loss values from the files
     gd_loss_values = read_values_from_file("loss_"+ optimizer_name +"_GradientDescent.plt")
@@ -181,19 +181,19 @@ def boxplot_loss_values(optimizer_name, quadratic_function, quadratic_ground_tru
     plt.xlabel('Optimization Method')
     plt.ylabel('Loss Value')
     plt.grid(True)
-    plt.annotate('Number of test cases: ' + str(quadratic_number_test_cases), xy=(0, 1), xycoords='axes fraction',
+    plt.annotate('Number of test cases: ' + str(number_test_cases), xy=(0, 1), xycoords='axes fraction',
                 xytext=(10, -10), textcoords='offset points', ha='left', va='top',
                 bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
 
     # Add ground truth line
-    plt.axhline(y=quadratic_ground_truth, color='r', linestyle='--', label='Ground Truth')
+    plt.axhline(y=ground_truth, color='r', linestyle='--', label='Ground Truth')
 
     # Show the plot
     plt.legend()
     plt.show()
 
 ############################################################################################################
-def boxplot_flops_values(optimizer_name, quadratic_function, quadratic_ground_truth, quadratic_number_test_cases):
+def boxplot_flops_values(optimizer_name, function, ground_truth, number_test_cases):
     # FLOPs Values
     # Read the FLOPs values from the files
     gd_flops_values = read_values_from_file("flops_"+ optimizer_name +"_GradientDescent.plt")
@@ -225,19 +225,19 @@ def boxplot_flops_values(optimizer_name, quadratic_function, quadratic_ground_tr
     plt.xlabel('Optimization Method')
     plt.ylabel('FLOPs')
     plt.grid(True)
-    plt.annotate('Number of test cases: ' + str(quadratic_number_test_cases), xy=(0, 1), xycoords='axes fraction',
+    plt.annotate('Number of test cases: ' + str(number_test_cases), xy=(0, 1), xycoords='axes fraction',
                 xytext=(10, -10), textcoords='offset points', ha='left', va='top',
                 bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
 
     # Add ground truth line
-    plt.axhline(y=quadratic_ground_truth, color='r', linestyle='--', label='Ground Truth')
+    plt.axhline(y=ground_truth, color='r', linestyle='--', label='Ground Truth')
 
     # Show the plot
     plt.legend()
     plt.show()
 
 ############################################################################################################
-def convergence_plot(optimizer_name, quadratic_function, quadratic_ground_truth, quadratic_number_test_cases):
+def convergence_plot(optimizer_name, function, ground_truth, number_test_cases):
     # Convergence Plot
 
     gs_steps = read_tuples_from_file("steps_"+ optimizer_name +"_GradientSampling.plt")
@@ -269,11 +269,11 @@ def convergence_plot(optimizer_name, quadratic_function, quadratic_ground_truth,
     # Plot the quadratic function as a reference
     all_x = [x for steps in steps_data for x, _ in steps]
     x_ref = np.linspace(min(all_x), max(all_x), 100)
-    y_ref = quadratic_function(x_ref)
+    y_ref = function(x_ref)
     plt.plot(x_ref, y_ref, linestyle='--', color='red', label='"+ optimizer_name +" Function')
 
     # Add ground truth line
-    plt.axhline(y=quadratic_ground_truth, color='red', linestyle='--', label='Ground Truth')
+    plt.axhline(y=ground_truth, color='red', linestyle='--', label='Ground Truth')
 
     # Add title and labels
     plt.title('Convergence Plot of the Minimizing Process')
@@ -288,7 +288,7 @@ def convergence_plot(optimizer_name, quadratic_function, quadratic_ground_truth,
     plt.show()
 
 ############################################################################################################
-def heatmap(optimizer_name, quadratic_function, quadratic_ground_truth, quadratic_number_test_cases):
+def heatmap(optimizer_name, function, ground_truth, number_test_cases):
     # Heatmap for the averages
 
     # Define the file names and corresponding metric names

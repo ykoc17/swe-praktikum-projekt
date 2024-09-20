@@ -1,7 +1,7 @@
 #include "benchmark/benchmark_utils.cpp"
 #include "apps/sphere/sphere.hpp"
 
-// Functor for 1D Quadratic function x*x
+// Functor for 2D Sphere function
 struct SphereFunctor { // Set
     // Required typedefs and constants
     typedef double Scalar;
@@ -22,7 +22,7 @@ struct SphereFunctor { // Set
     // Operator to compute the function value
     int operator()(const Eigen::VectorXd &x, Eigen::VectorXd &fvec) const {
         assert(x.size() == 1);
-        fvec(0) = ((1*(sin(p(0))+x(0)))*(1*(sin(p(0))+x(0)))) + ((1*(sin(p(1))+x(1)))*(1*(sin(p(1))+x(1))));
+        fvec(0) = (1*(sin(1)+x(0)))*(1*(sin(1)+x(0))) + ((2*(sin(2)+x(1)))*(2*(sin(2)+x(1))));
         return 0;
     }
 };
@@ -55,16 +55,17 @@ int main() {
     }
 
     la::vector_t<T> p(2); // Set
-    p << 1.0 << 1.0;
+    p(0) = 1;
+    p(1) = 2;
 
     T ground_truth = 0.0; // Set
 
     // Open files for the average values
     std::vector<std::string> file_names = {
-        "average_times_Quadratic.plt",
-        "average_iterations_Quadratic.plt",
-        "average_losses_Quadratic.plt",
-        "average_flops_Quadratic.plt"
+        "average_times_Sphere.plt",
+        "average_iterations_Sphere.plt",
+        "average_losses_Sphere.plt",
+        "average_flops_Sphere.plt"
     };
 
     std::vector<std::unique_ptr<std::ofstream>> ofs;
@@ -93,21 +94,22 @@ int main() {
 
     neldermead_minimizer_t<T> nelder_mead(1.0, 0.5, 2.0, 1e-8, true);
 
+    // Set
     // Run benchmarks for custom optimizers
-    run_benchmark("GradientDescent", gradient_descent, test_cases, p, ground_truth, ofs, "Quadratic");
-    run_benchmark("Adam", adam, test_cases, p, ground_truth, ofs, "Quadratic");
-    run_benchmark("NelderMead", nelder_mead, test_cases, p, ground_truth, ofs, "Quadratic");
-    run_benchmark("GradientSampling", gradient_sampling, test_cases, p, ground_truth, ofs, "Quadratic");
+    run_benchmark("GradientDescent", gradient_descent, test_cases, p, ground_truth, ofs, "Sphere");
+    run_benchmark("Adam", adam, test_cases, p, ground_truth, ofs, "Sphere");
+    run_benchmark("NelderMead", nelder_mead, test_cases, p, ground_truth, ofs, "Sphere");
+    run_benchmark("GradientSampling", gradient_sampling, test_cases, p, ground_truth, ofs, "Sphere");
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Using Eigen's NonLinearOptimization
-    QuadraticFunctor functor;
-    Eigen::NumericalDiff<QuadraticFunctor> numDiff(functor);
-    Eigen::LevenbergMarquardt<Eigen::NumericalDiff<QuadraticFunctor>> lm(numDiff);
+    SphereFunctor functor;
+    Eigen::NumericalDiff<SphereFunctor> numDiff(functor);
+    Eigen::LevenbergMarquardt<Eigen::NumericalDiff<SphereFunctor>> lm(numDiff);
 
     // Run benchmark
-    run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs, "Quadratic");
+    run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs, "Sphere");
 
 
 
