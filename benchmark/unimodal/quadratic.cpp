@@ -1,18 +1,4 @@
-#include <iostream>
-#include <chrono>
-#include <Eigen/Dense>
-#include <unsupported/Eigen/NonLinearOptimization>
-#include <unsupported/Eigen/NumericalDiff>
-#include <papi.h>
-#include <random>
-
-#include "src/gradientDescent.hpp"
-#include "src/adam.hpp"
-#include "src/nelderMead.hpp"
-#include "src/gradientSampling.hpp"
-#include "src/linearAlgebra.hpp"
-
-#include "apps/quadratic/quadratic.hpp"
+#include "benchmark/benchmark_utils.cpp"
 
 
 // Functor for 1D Quadratic function x*x
@@ -41,179 +27,6 @@ struct QuadraticFunctor {
     }
 };
 
-
-template<typename T>
-void plot(const std::string& filename, std::vector<T> data)  {
-    std::ofstream ofs(filename);
-    for (const T& state : data) {
-        ofs << state << ' ' << std::endl;
-    }
-    ofs.close();
-}
-
-template<typename Optimizer, typename T>
-void run_benchmark(const std::string& opt_name, Optimizer& optimizer, const std::vector<la::vector_t<T>>& test_cases, const la::vector_t<T>& p, const T& ground_truth, std::vector<std::unique_ptr<std::ofstream>>& ofs, const std::string& msg="") {
-
-    std::vector<double> times;
-    std::vector<int> iterations;
-    std::vector<double> final_values;
-    std::vector<long long> flops;
-    std::vector<double> losses;
-
-
-    for (const auto& initial_x : test_cases) {
-        la::vector_t<T> x = initial_x;
-        int n;
-        // Run while measuring time
-        auto start = std::chrono::high_resolution_clock::now();
-        x=optimizer.run(x,p,n);
-        auto end = std::chrono::high_resolution_clock::now();
-        std::chrono::duration<double> elapsed = end - start;
-
-        // Run while measuring Flops
-        float real_time_start, proc_time_start, mflops_start;
-        long long flops_start;
-        if (PAPI_flops(&real_time_start, &proc_time_start, &flops_start, &mflops_start) != PAPI_OK) {
-            std::cerr << "PAPI_flops start error!" << std::endl;
-        }
-        x=optimizer.run(x,p,n);
-        float real_time_end, proc_time_end, mflops_end;
-        long long flops_end;
-        if (PAPI_flops(&real_time_end, &proc_time_end, &flops_end, &mflops_end) != PAPI_OK) {
-            std::cerr << "PAPI_flops end error!" << std::endl;
-        }
-        // Store performance metrics
-        times.push_back(elapsed.count());
-        iterations.push_back(n);
-        final_values.push_back(der_free_objective_t::function(x, p));
-        flops.push_back(flops_end - flops_start);
-        losses.push_back(abs(der_free_objective_t::function(x,p) - ground_truth));
-
-    }
-
-    // Calculate average standard deviation, max, min, median and quartiles of performance metrics
-    auto avg_time = std::accumulate(times.begin(), times.end(), 0.0) / times.size();
-    auto avg_iterations = std::accumulate(iterations.begin(), iterations.end(), 0) / iterations.size();
-    auto avg_final_value = std::accumulate(final_values.begin(), final_values.end(), 0.0) / final_values.size();
-    auto avg_flops = std::accumulate(flops.begin(), flops.end(), 0.0) / flops.size();
-    auto avg_loss = std::accumulate(losses.begin(), losses.end(), 0.0) / losses.size();
-
-    // Print steps
-    optimizer.plot("steps_Quadratic_" + opt_name + ".plt",0);
-
-    // Print results
-    std::cout << opt_name << ":\n";
-    if (msg!="") std::cout << msg << std::endl;
-    std::cout << "Optimizer ran on " << test_cases.size() << " test cases\n";
-    std::cout << "Ground truth: f(x)=" << ground_truth << std::endl;
-    std::cout << "-----------------------------\n";
-
-    std::cout << "Average time elapsed: " << avg_time << " seconds.\n";
-    plot("time_Quadratic_" + opt_name + ".plt", times);
-
-    std::cout << "Average total FLOPs: " << avg_flops  << "\n";
-    plot("flops_Quadratic_" + opt_name + ".plt", flops);
-
-    std::cout << "Average number of iterations: " << avg_iterations  << "\n";
-    plot("iterations_Quadratic_" + opt_name + ".plt", iterations);
-
-    std::cout << "Average final value: " << avg_final_value  << "\n";
-    plot("final_value_Quadratic_" + opt_name + ".plt", final_values);
-
-    std::cout << "Average Loss: L[f(x)]= " << avg_loss << "\n";
-    plot("loss_Quadratic_" + opt_name + ".plt", losses);
-
-    std::cout << "-----------------------------\n";
-
-    *ofs[0] << avg_time << std::endl;
-    *ofs[1] << avg_iterations << std::endl;
-    *ofs[2] << avg_loss << std::endl;
-    *ofs[3] << avg_flops << std::endl;
-}
-
-template<typename Optimizer, typename T>
-void run_benchmark_eigen(const std::string& opt_name, Optimizer& optimizer, const std::vector<la::vector_t<T>>& test_cases, const la::vector_t<T>& p, const T& ground_truth, std::vector<std::unique_ptr<std::ofstream>>& ofs, const std::string& msg="") {
-
-    std::vector<double> times;
-    std::vector<int> iterations;
-    std::vector<double> final_values;
-    std::vector<long long> flops;
-    std::vector<double> losses;
-
-
-    for (const auto& initial_x : test_cases) {
-        la::vector_t<T> x = initial_x;
-        int n;
-
-        // Convert la::vector_t to Eigen::VectorXd using Eigen::Map
-        Eigen::Map<Eigen::VectorXd> x_map(x.data(), x.size());
-        Eigen::VectorXd x_eigen = x_map;
-
-        auto start = std::chrono::high_resolution_clock::now();
-        optimizer.minimize(x_eigen); // Ensure this method exists in your optimizer classes
-        auto end = std::chrono::high_resolution_clock::now();
-        std::chrono::duration<double> elapsed = end - start;
-
-         // Run while measuring Flops
-        float real_time_start, proc_time_start, mflops_start;
-        long long flops_start;
-        if (PAPI_flops(&real_time_start, &proc_time_start, &flops_start, &mflops_start) != PAPI_OK) {
-            std::cerr << "PAPI_flops start error!" << std::endl;
-        }
-        optimizer.minimize(x_eigen); // Ensure this method exists in your optimizer classes
-        float real_time_end, proc_time_end, mflops_end;
-        long long flops_end;
-        if (PAPI_flops(&real_time_end, &proc_time_end, &flops_end, &mflops_end) != PAPI_OK) {
-            std::cerr << "PAPI_flops end error!" << std::endl;
-        } 
-        std::cout << x_eigen(0) << std::endl;
-        //Convert Eigen::VectorXd to la::vector_t
-        for (int i = 0; i < x.size(); ++i) {
-            x(i) = x_eigen(i);
-        }
-
-        // Store performance metrics
-        times.push_back(elapsed.count());
-        iterations.push_back(n);
-        final_values.push_back(der_free_objective_t::function(x, p));
-        flops.push_back(flops_end - flops_start);
-        losses.push_back(abs(der_free_objective_t::function(x,p) - ground_truth));
-
-    }
-
-    // Calculate average standard deviation, max, min, median and quartiles of performance metrics
-    auto avg_time = std::accumulate(times.begin(), times.end(), 0.0) / times.size();
-    auto avg_iterations = std::accumulate(iterations.begin(), iterations.end(), 0) / iterations.size();
-    auto avg_final_value = std::accumulate(final_values.begin(), final_values.end(), 0.0) / final_values.size();
-    auto avg_flops = std::accumulate(flops.begin(), flops.end(), 0.0) / flops.size();
-    auto avg_loss = std::accumulate(losses.begin(), losses.end(), 0.0) / losses.size();
-
-    // Print results
-    std::cout << opt_name << ":\n";
-    if (msg!="") std::cout << msg << std::endl;
-    std::cout << "Optimizer ran on " << test_cases.size() << " test cases\n";
-    std::cout << "Ground truth: f(x)=" << ground_truth << std::endl;
-    std::cout << "-----------------------------\n";
-
-    std::cout << "Average time elapsed: " << avg_time << " seconds.\n";
-    plot("time_Quadratic_" + opt_name + ".plt", times);
-
-    std::cout << "Average total FLOPs: " << avg_flops  << "\n";
-    plot("flops_Quadratic_" + opt_name + ".plt", flops);
-
-    std::cout << "Average final value: " << avg_final_value  << "\n";
-    plot("final_value_Quadratic_" + opt_name + ".plt", final_values);
-
-    std::cout << "Average Loss: L[f(x)]= " << avg_loss << "\n";
-    plot("loss_Quadratic_" + opt_name + ".plt", losses);
-
-    std::cout << "-----------------------------\n";
-
-    *ofs[0] << avg_time << std::endl;
-    *ofs[1] << avg_iterations << std::endl;
-    *ofs[2] << avg_loss << std::endl;
-    *ofs[3] << avg_flops << std::endl;
-}
 
 int main() {
     using T = double;
@@ -281,10 +94,10 @@ int main() {
     neldermead_minimizer_t<T> nelder_mead(1.0, 0.5, 2.0, 1e-8, true);
 
     // Run benchmarks for custom optimizers
-    run_benchmark("GradientDescent", gradient_descent, test_cases, p, ground_truth, ofs);
-    run_benchmark("Adam", adam, test_cases, p, ground_truth, ofs);
-    run_benchmark("NelderMead", nelder_mead, test_cases, p, ground_truth, ofs);
-    run_benchmark("GradientSampling", gradient_sampling, test_cases, p, ground_truth, ofs);
+    run_benchmark("GradientDescent", gradient_descent, test_cases, p, ground_truth, ofs, "Quadratic");
+    run_benchmark("Adam", adam, test_cases, p, ground_truth, ofs, "Quadratic");
+    run_benchmark("NelderMead", nelder_mead, test_cases, p, ground_truth, ofs, "Quadratic");
+    run_benchmark("GradientSampling", gradient_sampling, test_cases, p, ground_truth, ofs, "Quadratic");
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -294,7 +107,7 @@ int main() {
     Eigen::LevenbergMarquardt<Eigen::NumericalDiff<QuadraticFunctor>> lm(numDiff);
 
     // Run benchmark
-    run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs);
+    run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs, "Quadratic");
 
 
 

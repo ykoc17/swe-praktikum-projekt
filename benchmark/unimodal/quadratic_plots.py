@@ -1,8 +1,15 @@
 import matplotlib.pyplot as plt
-import plot_utils as pu
 import numpy as np
 import pandas as pd # type: ignore
 import seaborn as sns # type: ignore
+
+import sys
+import os
+
+parent_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+sys.path.append(parent_dir)
+
+import plot_utils as pu
 
 #Quadratic function
 def quadratic_function(x):
