@@ -41,15 +41,6 @@ struct QuadraticFunctor {
     }
 };
 
-// Template function to calculate standard deviation
-template<typename T, typename U>
-T stddev(const std::vector<U>& v, T mean) {
-    T sum = 0.0;
-    for (auto val : v) {
-        sum += (val - mean) * (val - mean);
-    }
-    return std::sqrt(sum / v.size());
-}
 
 template<typename T>
 void plot(const std::string& filename, std::vector<T> data)  {
