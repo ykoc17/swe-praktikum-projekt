@@ -271,12 +271,20 @@ int main() {
 
     // Define optimizers
     gradientdescent_minimizer_t<T> gradient_descent(true, false);
-    gradient_descent.set_accuracy(1e-8).set_smfactor(0.5);
+    gradient_descent.set_accuracy(1e-8).set_smfactor(std::numeric_limits<T>::max());
+
+    //Adaptive smfactor->also test for discontinuous functions
+/*     gradientdescent_minimizer_t<T> gradient_descent_as(true, true);
+    gradient_descent.set_accuracy(1e-8).set_smfactor(std::numeric_limits<T>::max()); */
 
     adam_minimizer_t<T> adam(true, false);
-    adam.set_params(0.1, 0.9, 0.999, 1e-8).set_accuracy(1e-8).set_smfactor(0.5);
+    adam.set_params(0.1, 0.9, 0.999, 1e-8).set_accuracy(1e-8).set_smfactor(std::numeric_limits<T>::max());
 
-    gradientsampling_minimizer_t<T> gradient_sampling(1e-5, false, 0.5);
+    //Adaptive smfactor->also test for discontinuous functions
+/*     adam_minimizer_t<T> adam_as(true, true);
+    adam.set_params(0.1, 0.9, 0.999, 1e-8).set_accuracy(1e-8).set_smfactor(std::numeric_limits<T>::max()); */
+
+    gradientsampling_minimizer_t<T> gradient_sampling(1e-8, true, std::numeric_limits<T>::max());
     gradient_sampling.set_params(0.9, 0.99, 2.5, 0.6, 0.7);
 
     neldermead_minimizer_t<T> nelder_mead(1.0, 0.5, 2.0, 1e-8, true);

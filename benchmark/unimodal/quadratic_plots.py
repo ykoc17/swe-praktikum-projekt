@@ -104,13 +104,6 @@ data_final_values = [
     eigenlm_quadratic_final_values
 ]
 
-# Print the data for debugging
-print("Nelder Mead Final Values:", nm_quadratic_final_values)
-
-# Check for outliers or incorrect values
-print("Mean of Nelder Mead Final Values:", np.mean(nm_quadratic_final_values))
-print("Standard Deviation of Nelder Mead Final Values:", np.std(nm_quadratic_final_values))
-
 # Create the box plot
 plt.figure(figsize=(10, 6))
 box_final_values = plt.boxplot(data_final_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
