@@ -40,6 +40,7 @@ la::vector_t<T> compute_convex_combination(const la::vector_t<la::vector_t<T>>& 
     int m = gradients.size();
     int dim = gradients[0].size();
     la::vector_t<T> g_k(dim);
+    g_k = gradients[0];
     for (int i=0; i<dim; i++) {
         T temp = 0;
         for (int j=0; j<m; j++) {
@@ -68,8 +69,8 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
     la::vector_t<T> x_k = x;    
     la::vector_t<T> x_k_new;
     T y_disc_new; T y_new; T dydx_new;
-    T r_k = 3; T r_k_new;  // sample radius
-    T v_k = 2.5; T v_k_new; // stationarity target
+    T r_k = 5; T r_k_new;  // sample radius
+    T v_k = 5; T v_k_new; // stationarity target
     // Rosenbrock: r_k = 0.1; v_k = 10.0;
     T t_k;
     la::vector_t<la::vector_t<T>> samples(m);  // Create a vector of size m
@@ -119,7 +120,7 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
             return x_k;
         }
         
-        if ( norm_g_k <= v_k){
+        if (norm_g_k <= v_k){
             v_k_new = theta_v * v_k;
             r_k_new = theta_r * r_k;
             t_k = 0;
@@ -159,7 +160,7 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
         if (_trace) {_states.push_back(x_k);}
         //std::this_thread::sleep_for(std::chrono::seconds(1));
         
-        if (j%1000000==0) 
+        if (j%10000==0) 
         {
             std::cout << "Number of steps without found minimum: " << j << std::endl;
             std::cout << "y to continue, n to stop: " << std::endl;
