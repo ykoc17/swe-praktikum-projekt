@@ -35,7 +35,8 @@ void run_benchmark(const std::string& opt_name, Optimizer& optimizer, const std:
 
 
     for (const auto& initial_x : test_cases) {
-        std::cout << "x=" << initial_x(0) << std::endl;
+        std::cout << "x0=" << initial_x(0) << std::endl;
+        if (test_cases[0].size()==2) std::cout << "x1=" << initial_x(1) << std::endl;
         la::vector_t<T> x = initial_x;
         int n;
         // Run while measuring time
@@ -50,7 +51,7 @@ void run_benchmark(const std::string& opt_name, Optimizer& optimizer, const std:
         }
         if (test_cases[0].size()==2) 
         {
-            optimizer.plot("steps_"+ system_name +"_" + opt_name + ".plt",0,1);
+            optimizer.plot("steps_"+ std::to_string(initial_x(0)) + "_"+ std::to_string(initial_x(1))+ "_" + system_name +"_" + opt_name + ".plt",0,1);
         }
 
 /*         // Run while measuring Flops
