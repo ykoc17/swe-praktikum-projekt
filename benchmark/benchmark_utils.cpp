@@ -110,6 +110,22 @@ void run_benchmark(const std::string& opt_name, Optimizer& optimizer, const std:
     *ofs[1] << avg_iterations << std::endl;
     *ofs[2] << avg_loss << std::endl;
     //*ofs[3] << avg_flops << std::endl;
+    if (opt_name == "GradientDescent") {
+        *ofs[3] << avg_time << std::endl;
+        *ofs[4] << avg_loss << std::endl;
+    }
+    if (opt_name == "Adam") {
+        *ofs[5] << avg_time << std::endl;
+        *ofs[6] << avg_loss << std::endl;
+    }
+    if (opt_name == "NelderMead") {
+        *ofs[7] << avg_time << std::endl;
+        *ofs[8] << avg_loss << std::endl;
+    }
+    if (opt_name == "GradientSampling") {
+        *ofs[9] << avg_time << std::endl;
+        *ofs[10] << avg_loss << std::endl;
+    }
 }
 
 template<typename Optimizer, typename T>

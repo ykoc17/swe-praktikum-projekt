@@ -1,28 +1,28 @@
 include ../Makefile.inc
 
 # List of object files
-OBJS_LR = logistic_regression.o
+OBJS_LR = rl.o
 
 # Target executables
-TARGET_LR = logistic_regression.exe
+TARGET_LR = rl.exe
 
 # Default target
-all: logistic_regression
+all: rl
 
 # Link the object files to create the maxq executable
-logistic_regression: $(OBJS_LR)
+rl: $(OBJS_LR)
 	$(CPPC) $(OBJS_LR) -o $(TARGET_LR)
 
 # Dependencies for maxq.o
-logistic_regression.o: ../../src/gradientDescent.hpp
-logistic_regression.o: ../../src/minimizer.hpp
-logistic_regression.o: ../../src/derivativeObjective.hpp
-logistic_regression.o: ../../src/derivativeFreeObjective.hpp
-logistic_regression.o: ../../src/neldermead.hpp
-logistic_regression.o: ../../src/derivativeFreeMinimizer.hpp
-logistic_regression.o: ../../src/derivativeMinimizer.hpp
-logistic_regression.o: ../../src/gradientSampling.hpp
-logistic_regression.o: ../../src/adam.hpp
+rl.o: ../../src/gradientDescent.hpp
+rl.o: ../../src/minimizer.hpp
+rl.o: ../../src/derivativeObjective.hpp
+rl.o: ../../src/derivativeFreeObjective.hpp
+rl.o: ../../src/neldermead.hpp
+rl.o: ../../src/derivativeFreeMinimizer.hpp
+rl.o: ../../src/derivativeMinimizer.hpp
+rl.o: ../../src/gradientSampling.hpp
+rl.o: ../../src/adam.hpp
 
 # Clean target
 clean:

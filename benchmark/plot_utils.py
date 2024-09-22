@@ -29,13 +29,13 @@ def read_values_from_file(filename):
     return values
 
 # Time
-def boxplot_time(optimizer_name, function, ground_truth, number_test_cases):
+def boxplot_time(objective_name, function, ground_truth, number_test_cases):
     # Read the time values from the files
-    gd_times = read_values_from_file("time_"+ optimizer_name +"_GradientDescent.plt")
-    a_times = read_values_from_file("time_"+ optimizer_name +"_Adam.plt")
-    nm_times = read_values_from_file("time_"+ optimizer_name +"_NelderMead.plt")
-    gs_times = read_values_from_file("time_"+ optimizer_name +"_GradientSampling.plt")
-    eigenlm_times = read_values_from_file("time_"+ optimizer_name +"_EigenLM.plt")
+    gd_times = read_values_from_file("time_"+ objective_name +"_GradientDescent.plt")
+    a_times = read_values_from_file("time_"+ objective_name +"_Adam.plt")
+    nm_times = read_values_from_file("time_"+ objective_name +"_NelderMead.plt")
+    gs_times = read_values_from_file("time_"+ objective_name +"_GradientSampling.plt")
+    eigenlm_times = read_values_from_file("time_"+ objective_name +"_EigenLM.plt")
 
     # Combine the data into a list of lists
     data_times = [
@@ -56,7 +56,7 @@ def boxplot_time(optimizer_name, function, ground_truth, number_test_cases):
         patch.set_facecolor(color)
 
     # Add title and labels
-    plt.title("Elapsed Time for the "+ optimizer_name +" Function")
+    plt.title("Elapsed Time for the "+ objective_name +" Function")
     plt.xlabel('Optimization Method')
     plt.ylabel('Time (seconds)')
     plt.grid(True)
@@ -67,13 +67,13 @@ def boxplot_time(optimizer_name, function, ground_truth, number_test_cases):
     plt.show()
 
 ############################################################################################################
-def boxplot_iterations(optimizer_name, function, ground_truth, number_test_cases):
+def boxplot_iterations(objective_name, function, ground_truth, number_test_cases):
     # Number of Iterations
     # Read the iteration values from the files
-    gd_iterations = read_values_from_file("iterations_"+ optimizer_name +"_GradientDescent.plt")
-    a_iterations = read_values_from_file("iterations_"+ optimizer_name +"_Adam.plt")
-    nm_iterations = read_values_from_file("iterations_"+ optimizer_name +"_NelderMead.plt")
-    gs_iterations = read_values_from_file("iterations_"+ optimizer_name +"_GradientSampling.plt")
+    gd_iterations = read_values_from_file("iterations_"+ objective_name +"_GradientDescent.plt")
+    a_iterations = read_values_from_file("iterations_"+ objective_name +"_Adam.plt")
+    nm_iterations = read_values_from_file("iterations_"+ objective_name +"_NelderMead.plt")
+    gs_iterations = read_values_from_file("iterations_"+ objective_name +"_GradientSampling.plt")
 
     # Combine the data into a list of lists
     data_iterations = [
@@ -93,7 +93,7 @@ def boxplot_iterations(optimizer_name, function, ground_truth, number_test_cases
         patch.set_facecolor(color)
 
     # Add title and labels
-    plt.title("Number of Iterations for the " + optimizer_name + " Function")
+    plt.title("Number of Iterations for the " + objective_name + " Function")
     plt.xlabel('Optimization Method')
     plt.ylabel('Number of Iterations')
     plt.grid(True)
@@ -105,14 +105,14 @@ def boxplot_iterations(optimizer_name, function, ground_truth, number_test_cases
     plt.show()
 
 ############################################################################################################
-def boxplot_final_values(optimizer_name, function, ground_truth, number_test_cases): 
+def boxplot_final_values(objective_name, function, ground_truth, number_test_cases): 
     # Final Values
     # Read the final values from the files
-    gd_final_values = read_values_from_file("final_value_"+ optimizer_name +"_GradientDescent.plt")
-    a_final_values = read_values_from_file("final_value_"+ optimizer_name +"_Adam.plt")
-    nm_final_values = read_values_from_file("final_value_"+ optimizer_name +"_NelderMead.plt")
-    gs_final_values = read_values_from_file("final_value_"+ optimizer_name +"_GradientSampling.plt")
-    eigenlm_final_values = read_values_from_file("final_value_"+ optimizer_name +"_EigenLM.plt")
+    gd_final_values = read_values_from_file("final_value_"+ objective_name +"_GradientDescent.plt")
+    a_final_values = read_values_from_file("final_value_"+ objective_name +"_Adam.plt")
+    nm_final_values = read_values_from_file("final_value_"+ objective_name +"_NelderMead.plt")
+    gs_final_values = read_values_from_file("final_value_"+ objective_name +"_GradientSampling.plt")
+    eigenlm_final_values = read_values_from_file("final_value_"+ objective_name +"_EigenLM.plt")
 
     # Combine the data into a list of lists
     data_final_values = [
@@ -133,7 +133,7 @@ def boxplot_final_values(optimizer_name, function, ground_truth, number_test_cas
         patch.set_facecolor(color)
 
     # Add title and labels
-    plt.title('Found minima for the '+ optimizer_name +' Function')
+    plt.title('Found minima for the '+ objective_name +' Function')
     plt.xlabel('Optimization Method')
     plt.ylabel('Found minima')
     plt.grid(True)
@@ -149,14 +149,14 @@ def boxplot_final_values(optimizer_name, function, ground_truth, number_test_cas
     plt.show()
 
 ############################################################################################################
-def boxplot_loss_values(optimizer_name, function, ground_truth, number_test_cases):
+def boxplot_loss_values(objective_name, function, ground_truth, number_test_cases):
     # Loss Values
     # Read the loss values from the files
-    gd_loss_values = read_values_from_file("loss_"+ optimizer_name +"_GradientDescent.plt")
-    a_loss_values = read_values_from_file("loss_"+ optimizer_name +"_Adam.plt")
-    nm_loss_values = read_values_from_file("loss_"+ optimizer_name +"_NelderMead.plt")
-    gs_loss_values = read_values_from_file("loss_"+ optimizer_name +"_GradientSampling.plt")
-    eigenlm_loss_values = read_values_from_file("loss_"+ optimizer_name +"_EigenLM.plt")
+    gd_loss_values = read_values_from_file("loss_"+ objective_name +"_GradientDescent.plt")
+    a_loss_values = read_values_from_file("loss_"+ objective_name +"_Adam.plt")
+    nm_loss_values = read_values_from_file("loss_"+ objective_name +"_NelderMead.plt")
+    gs_loss_values = read_values_from_file("loss_"+ objective_name +"_GradientSampling.plt")
+    eigenlm_loss_values = read_values_from_file("loss_"+ objective_name +"_EigenLM.plt")
 
     # Combine the data into a list of lists
     data_loss_values = [
@@ -177,7 +177,7 @@ def boxplot_loss_values(optimizer_name, function, ground_truth, number_test_case
         patch.set_facecolor(color)
 
     # Add title and labels
-    plt.title('Loss Values for the '+ optimizer_name +' Function')
+    plt.title('Loss Values for the '+ objective_name +' Function')
     plt.xlabel('Optimization Method')
     plt.ylabel('Loss Value')
     plt.grid(True)
@@ -190,14 +190,14 @@ def boxplot_loss_values(optimizer_name, function, ground_truth, number_test_case
     plt.show()
 
 ############################################################################################################
-def boxplot_flops_values(optimizer_name, function, ground_truth, number_test_cases):
+def boxplot_flops_values(objective_name, function, ground_truth, number_test_cases):
     # FLOPs Values
     # Read the FLOPs values from the files
-    gd_flops_values = read_values_from_file("flops_"+ optimizer_name +"_GradientDescent.plt")
-    a_flops_values = read_values_from_file("flops_"+ optimizer_name +"_Adam.plt")
-    nm_flops_values = read_values_from_file("flops_"+ optimizer_name +"_NelderMead.plt")
-    gs_flops_values = read_values_from_file("flops_"+ optimizer_name +"_GradientSampling.plt")
-    eigenlm_flops_values = read_values_from_file("flops_"+ optimizer_name +"_EigenLM.plt")
+    gd_flops_values = read_values_from_file("flops_"+ objective_name +"_GradientDescent.plt")
+    a_flops_values = read_values_from_file("flops_"+ objective_name +"_Adam.plt")
+    nm_flops_values = read_values_from_file("flops_"+ objective_name +"_NelderMead.plt")
+    gs_flops_values = read_values_from_file("flops_"+ objective_name +"_GradientSampling.plt")
+    eigenlm_flops_values = read_values_from_file("flops_"+ objective_name +"_EigenLM.plt")
 
     # Combine the data into a list of lists
     data_flops_values = [
@@ -218,7 +218,7 @@ def boxplot_flops_values(optimizer_name, function, ground_truth, number_test_cas
         patch.set_facecolor(color)
 
     # Add title and labels
-    plt.title('FLOPs for the '+ optimizer_name +' Function')
+    plt.title('FLOPs for the '+ objective_name +' Function')
     plt.xlabel('Optimization Method')
     plt.ylabel('FLOPs')
     plt.grid(True)
@@ -234,13 +234,13 @@ def boxplot_flops_values(optimizer_name, function, ground_truth, number_test_cas
     plt.show()
 
 ############################################################################################################
-def convergence_plot(optimizer_name, function, ground_truth, number_test_cases, initial_x):
+def convergence_plot(objective_name, function, ground_truth, number_test_cases, initial_x):
     # Convergence Plot for the 1D case
 
-    gs_steps = read_tuples_from_file("steps_" + initial_x + "_" + optimizer_name +"_GradientSampling.plt")
-    gd_steps = read_tuples_from_file("steps_"+ initial_x + "_" + optimizer_name +"_GradientDescent.plt")
-    a_steps = read_tuples_from_file("steps_"+ initial_x + "_" + optimizer_name +"_Adam.plt")
-    nm_steps = read_tuples_from_file("steps_"+ initial_x + "_" + optimizer_name +"_NelderMead.plt")
+    gs_steps = read_tuples_from_file("steps_" + initial_x + "_" + objective_name +"_GradientSampling.plt")
+    gd_steps = read_tuples_from_file("steps_"+ initial_x + "_" + objective_name +"_GradientDescent.plt")
+    a_steps = read_tuples_from_file("steps_"+ initial_x + "_" + objective_name +"_Adam.plt")
+    nm_steps = read_tuples_from_file("steps_"+ initial_x + "_" + objective_name +"_NelderMead.plt")
 
     methods = ['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling']
     steps_data = [
@@ -267,7 +267,7 @@ def convergence_plot(optimizer_name, function, ground_truth, number_test_cases, 
     all_x = [x for steps in steps_data for x, _ in steps]
     x_ref = np.linspace(min(all_x), max(all_x), 100)
     y_ref = function(x_ref)
-    plt.plot(x_ref, y_ref, linestyle='--', color='black', label=''+ optimizer_name +' Function')
+    plt.plot(x_ref, y_ref, linestyle='--', color='black', label=''+ objective_name +' Function')
 
     # Add ground truth line
     plt.axhline(y=ground_truth, color='red', linestyle='--', label='Ground Truth')
@@ -285,15 +285,15 @@ def convergence_plot(optimizer_name, function, ground_truth, number_test_cases, 
     plt.show()
 
 ############################################################################################################
-def heatmap(optimizer_name, function, ground_truth, number_test_cases):
+def heatmap(objective_name, function, ground_truth, number_test_cases):
     # Heatmap for the averages
 
     # Define the file names and corresponding metric names
     file_names = {
-        'Average Time': 'average_times_' + optimizer_name + '.plt',
-        'Average Iterations': 'average_iterations_' + optimizer_name + '.plt',
-        'Average Loss': 'average_losses_' + optimizer_name + '.plt'
-        #'Average Flops': 'average_flops_' + optimizer_name + '.plt'
+        'Average Time': 'average_times_' + objective_name + '.plt',
+        'Average Iterations': 'average_iterations_' + objective_name + '.plt',
+        'Average Loss': 'average_losses_' + objective_name + '.plt'
+        #'Average Flops': 'average_flops_' + objective_name + '.plt'
     }
 
     # Define the optimizers
@@ -346,4 +346,28 @@ def heatmap(optimizer_name, function, ground_truth, number_test_cases):
         annotate_heatmap(df[[metric]], ax=ax, fmt=".2f", fmt_no_decimal=".0f")
 
     plt.suptitle('Comparison of Optimizers')
+    plt.show()
+
+############################################################################################################
+def point_map(objective_name, number_test_cases, max_dim, plot_type):
+
+    gd_avg_data = read_values_from_file("ndim_" + objective_name + "_" + plot_type + "_GradientDescent.plt")
+    a_avg_data = read_values_from_file("ndim_" + objective_name + "_" + plot_type + "_Adam.plt")
+    nm_avg_data = read_values_from_file("ndim_" + objective_name + "_" + plot_type + "_NelderMead.plt")
+    gs_avg_data = read_values_from_file("ndim_" + objective_name + "_" + plot_type + "_GradientSampling.plt")
+    #eigen_avg_data = read_values_from_file("ndim_" + objective_name + "_" + plot_type + "_EigenLM.plt")
+    dimensions = [i for i in range(1, max_dim + 1)]
+
+    plt.figure(figsize=(10, 6))
+    plt.plot(dimensions, gd_avg_data, marker='o', linestyle='-', color='b', label=f'{objective_name} Average {plot_type} (Gradient Descent)')
+    plt.plot(dimensions, a_avg_data, marker='o', linestyle='-', color='g', label=f'{objective_name} Average {plot_type} (Adam)')
+    plt.plot(dimensions, nm_avg_data, marker='o', linestyle='-', color='r', label=f'{objective_name} Average {plot_type} (Nelder Mead)')
+    #plt.plot(dimensions, gs_avg_data, marker='o', linestyle='-', color='y', label=f'{objective_name} Average {plot_type} (Gradient Sampling)')
+    # plt.plot(dimensions, eigen_avg_data, marker='o', linestyle='-', color='m', label=f'{objective_name} Average {plot_type} (EigenLM)')
+
+    plt.xlabel('Dimension (n)')
+    plt.ylabel('Average ' + plot_type)
+    plt.title(f'Average {plot_type} for Different Optimizers')
+    plt.legend()
+    plt.grid(True)
     plt.show()
