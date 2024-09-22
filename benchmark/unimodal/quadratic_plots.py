@@ -18,10 +18,10 @@ def quadratic_function(x):
 quadratic_ground_truth = 0.0
 quadratic_number_test_cases = 10
 
-pu.boxplot_time("Quadratic", quadratic_function, quadratic_ground_truth, quadratic_number_test_cases)
+pu.convergence_plot("Quadratic", quadratic_function, quadratic_ground_truth, quadratic_number_test_cases, "-10.000000")
+pu.convergence_plot("Quadratic", quadratic_function, quadratic_ground_truth, quadratic_number_test_cases, "5.555556")
 pu.boxplot_iterations("Quadratic", quadratic_function, quadratic_ground_truth, quadratic_number_test_cases)
 pu.boxplot_final_values("Quadratic", quadratic_function, quadratic_ground_truth, quadratic_number_test_cases)
 pu.boxplot_loss_values("Quadratic", quadratic_function, quadratic_ground_truth, quadratic_number_test_cases)
-pu.boxplot_flops_values("Quadratic", quadratic_function, quadratic_ground_truth, quadratic_number_test_cases)
-pu.convergence_plot("Quadratic", quadratic_function, quadratic_ground_truth, quadratic_number_test_cases)
+#pu.boxplot_flops_values("Quadratic", quadratic_function, quadratic_ground_truth, quadratic_number_test_cases)
 pu.heatmap("Quadratic", quadratic_function, quadratic_ground_truth, quadratic_number_test_cases)

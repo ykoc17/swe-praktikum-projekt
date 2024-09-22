@@ -39,20 +39,24 @@ int main() {
 
     // Define the number of test cases and the range
     int num_test_cases = 10; // You can set this to any number you want
-    T range_min = -2.0;
-    T range_max = 2.0;
+    T range_min = -10.0;
+    T range_max = 10.0;
 
-    // Initialize random number generator
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::uniform_real_distribution<T> dis(range_min, range_max);
+    // Calculate step size
+    T step_size = (range_max - range_min) / (num_test_cases - 1);
 
-    // Generate random test cases
+    // Generate linspace test cases
     std::vector<la::vector_t<T>> test_cases;
     for (int i = 0; i < num_test_cases; ++i) {
-        la::vector_t<T> random_point(1);
-        random_point << dis(gen);
-        test_cases.push_back(random_point);
+        la::vector_t<T> point(1); // Set
+        point(0) = range_min + i * step_size; // Set
+        test_cases.push_back(point);
+    }
+
+    // Print the test cases for verification
+    std::cout << "Test cases: " << std::endl;
+    for (const auto& point : test_cases) {
+        std::cout << point(0) << std::endl;
     }
 
     la::vector_t<T> p(1);
@@ -64,8 +68,7 @@ int main() {
     std::vector<std::string> file_names = {
         "average_times_Quadratic.plt",
         "average_iterations_Quadratic.plt",
-        "average_losses_Quadratic.plt",
-        "average_flops_Quadratic.plt"
+        "average_losses_Quadratic.plt"
     };
 
     std::vector<std::unique_ptr<std::ofstream>> ofs;

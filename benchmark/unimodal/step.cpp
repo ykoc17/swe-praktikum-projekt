@@ -74,8 +74,7 @@ int main() {
     std::vector<std::string> file_names = { // Set
         "average_times_Step.plt",
         "average_iterations_Step.plt",
-        "average_losses_Step.plt",
-        "average_flops_Step.plt"
+        "average_losses_Step.plt"
     };
 
     std::vector<std::unique_ptr<std::ofstream>> ofs;

@@ -41,18 +41,21 @@ int main() {
     T range_min = -20.0;
     T range_max = 20.0;
 
-    // Initialize random number generator
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::uniform_real_distribution<T> dis(range_min, range_max);
+    T step_size = (range_max - range_min) / (num_test_cases - 1);
 
-    // Generate random test cases
+    // Generate linspace test cases
     std::vector<la::vector_t<T>> test_cases;
     for (int i = 0; i < num_test_cases; ++i) {
-        la::vector_t<T> random_point(2); // Set
-        random_point(0) = dis(gen); // Set
-        random_point(1) = dis(gen); // Set
-        test_cases.push_back(random_point);
+        la::vector_t<T> point(2); // Set
+        point(0) = range_min + i * step_size; // Set
+        point(1) = range_min + i * step_size; // Set
+        test_cases.push_back(point);
+    }
+
+    // Print the test cases for verification
+    std::cout << "Test cases: " << std::endl;
+    for (const auto& point : test_cases) {
+        std::cout << point(0) << point(1) << std::endl;
     }
 
     la::vector_t<T> p(2); // Set

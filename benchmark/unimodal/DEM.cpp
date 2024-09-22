@@ -52,6 +52,7 @@ int main() {
     int num_test_cases = 10; // Set
     T range_min = -20.0;
     T range_max = 20.0;
+    //40x40 box around origin
 
     // Initialize random number generator
     std::random_device rd;

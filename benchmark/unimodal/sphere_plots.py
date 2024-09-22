@@ -25,5 +25,5 @@ pu.boxplot_time("Sphere", sphere_function, sphere_ground_truth, sphere_number_te
 pu.boxplot_iterations("Sphere", sphere_function, sphere_ground_truth, sphere_number_test_cases)
 pu.boxplot_final_values("Sphere", sphere_function, sphere_ground_truth, sphere_number_test_cases)
 pu.boxplot_loss_values("Sphere", sphere_function, sphere_ground_truth, sphere_number_test_cases)
-pu.boxplot_flops_values("Sphere", sphere_function, sphere_ground_truth, sphere_number_test_cases)
+#pu.boxplot_flops_values("Sphere", sphere_function, sphere_ground_truth, sphere_number_test_cases)
 pu.heatmap("Sphere", sphere_function, sphere_ground_truth, sphere_number_test_cases)

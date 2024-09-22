@@ -140,9 +140,12 @@ def boxplot_final_values(optimizer_name, function, ground_truth, number_test_cas
     plt.annotate('Number of test cases: ' + str(number_test_cases), xy=(0, 1), xycoords='axes fraction',
                 xytext=(10, -10), textcoords='offset points', ha='left', va='top',
                 bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
+    
+    # Add ground truth line
+    plt.axhline(y=ground_truth, color='r', linestyle='--', label='Ground Truth')
 
     # Show the plot
-    plt.legend()
+    plt.legend(loc='upper left', bbox_to_anchor=(1, 1))
     plt.show()
 
 ############################################################################################################
@@ -181,9 +184,6 @@ def boxplot_loss_values(optimizer_name, function, ground_truth, number_test_case
     plt.annotate('Number of test cases: ' + str(number_test_cases), xy=(0, 1), xycoords='axes fraction',
                 xytext=(10, -10), textcoords='offset points', ha='left', va='top',
                 bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
-
-    # Add ground truth line
-    plt.axhline(y=ground_truth, color='r', linestyle='--', label='Ground Truth')
 
     # Show the plot
     plt.legend()
