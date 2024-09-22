@@ -12,7 +12,7 @@ void der_objective_t<T>::f(la::vector_t<SType<T>> &x, SOutType &y, const la::vec
   IF(x(0) < SType<double>(10) && x(0) >= SType<double>(4)) {
       y = -0.3*x(0)-5.0;
   }
-  ELSE(){
+  IF(x(0) >= SType<double>(10)) {
       y = (x(0)-12.0)*(x(0)-12.0)-10.0;
   }
 }
@@ -26,7 +26,7 @@ T der_free_objective_t::function(const la::vector_t<T>& x, const la::vector_t<T>
   if (x(0) < 10.0 && x(0) >= 4) {
       y = -0.3*x(0)-5.0;
   }
-  else {
+  if (x(0) >= 10.0) {
       y = (x(0)-12.0)*(x(0)-12.0)-10.0;
   }
   return y;

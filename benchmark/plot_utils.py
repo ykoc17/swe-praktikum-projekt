@@ -141,9 +141,6 @@ def boxplot_final_values(optimizer_name, function, ground_truth, number_test_cas
                 xytext=(10, -10), textcoords='offset points', ha='left', va='top',
                 bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
 
-    # Add ground truth line
-    plt.axhline(y=ground_truth, color='r', linestyle='--', label='Ground Truth')
-
     # Show the plot
     plt.legend()
     plt.show()
@@ -240,10 +237,10 @@ def boxplot_flops_values(optimizer_name, function, ground_truth, number_test_cas
 def convergence_plot(optimizer_name, function, ground_truth, number_test_cases, initial_x):
     # Convergence Plot for the 1D case
 
-    gs_steps = read_tuples_from_file("steps_"+ optimizer_name +"_GradientSampling.plt")
-    gd_steps = read_tuples_from_file("steps_"+ optimizer_name +"_GradientDescent.plt")
-    a_steps = read_tuples_from_file("steps_"+ optimizer_name +"_Adam.plt")
-    nm_steps = read_tuples_from_file("steps_"+ optimizer_name +"_NelderMead.plt")
+    gs_steps = read_tuples_from_file("steps_" + initial_x + "_" + optimizer_name +"_GradientSampling.plt")
+    gd_steps = read_tuples_from_file("steps_"+ initial_x + "_" + optimizer_name +"_GradientDescent.plt")
+    a_steps = read_tuples_from_file("steps_"+ initial_x + "_" + optimizer_name +"_Adam.plt")
+    nm_steps = read_tuples_from_file("steps_"+ initial_x + "_" + optimizer_name +"_NelderMead.plt")
 
     methods = ['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling']
     steps_data = [
@@ -269,7 +266,6 @@ def convergence_plot(optimizer_name, function, ground_truth, number_test_cases, 
     # Plot the quadratic function as a reference
     all_x = [x for steps in steps_data for x, _ in steps]
     x_ref = np.linspace(min(all_x), max(all_x), 100)
-    print(type(x_ref))
     y_ref = function(x_ref)
     plt.plot(x_ref, y_ref, linestyle='--', color='black', label=''+ optimizer_name +' Function')
 
@@ -277,7 +273,7 @@ def convergence_plot(optimizer_name, function, ground_truth, number_test_cases, 
     plt.axhline(y=ground_truth, color='red', linestyle='--', label='Ground Truth')
 
     # Add title and labels
-    plt.title('Convergence Plot of the Minimizing Process. Initial x = ' + str(initial_x))
+    plt.title('Convergence Plot of the Minimizing Process. Initial x = ' + initial_x)
     plt.xlabel('Iteration')
     plt.ylabel('Objective Function Value')
     plt.grid(True)

@@ -22,8 +22,9 @@ def step_function(x):
     mask3 = x > 10
     
     y[mask1] = -x[mask1]
-    y[mask2] = (x[mask2] - 12) * (x[mask2] - 12) - 10
-    y[mask3] = -0.3 * x[mask3] - 5
+    y[mask2] = -0.3 * x[mask2] - 5
+    y[mask3] = (x[mask3] - 12) * (x[mask3] - 12) - 10
+    
     
     return y
         
@@ -32,7 +33,9 @@ def step_function(x):
 step_ground_truth = -10
 step_number_test_cases = 10
 
-pu.convergence_plot("Step", step_function, step_ground_truth, step_number_test_cases, 20)
+pu.convergence_plot("Step", step_function, step_ground_truth, step_number_test_cases, "20.000000")
+pu.convergence_plot("Step", step_function, step_ground_truth, step_number_test_cases, "-3.333333")
+pu.convergence_plot("Step", step_function, step_ground_truth, step_number_test_cases, "6.666667")
 pu.boxplot_time("Step", step_function, step_ground_truth, step_number_test_cases)
 pu.boxplot_iterations("Step", step_function, step_ground_truth, step_number_test_cases)
 pu.boxplot_final_values("Step", step_function, step_ground_truth, step_number_test_cases)

@@ -7,6 +7,7 @@
 #include <unsupported/Eigen/NumericalDiff>
 #include <papi.h>
 #include <random>
+#include <string>
 
 #include "src/gradientDescent.hpp"
 #include "src/adam.hpp"
@@ -34,7 +35,7 @@ void run_benchmark(const std::string& opt_name, Optimizer& optimizer, const std:
 
 
     for (const auto& initial_x : test_cases) {
-        std::cout << initial_x(0) << std::endl;
+        std::cout << "x=" << initial_x(0) << std::endl;
         la::vector_t<T> x = initial_x;
         int n;
         // Run while measuring time
@@ -42,6 +43,15 @@ void run_benchmark(const std::string& opt_name, Optimizer& optimizer, const std:
         x=optimizer.run(x,p,n);
         auto end = std::chrono::high_resolution_clock::now();
         std::chrono::duration<double> elapsed = end - start;
+            // Print steps
+        if (test_cases[0].size()==1) 
+        {
+            optimizer.plot("steps_"+ std::to_string(initial_x(0)) + "_" + system_name +"_" + opt_name + ".plt",0);
+        }
+        if (test_cases[0].size()==2) 
+        {
+            optimizer.plot("steps_"+ system_name +"_" + opt_name + ".plt",0,1);
+        }
 
 /*         // Run while measuring Flops
         float real_time_start, proc_time_start, mflops_start;
@@ -71,10 +81,6 @@ void run_benchmark(const std::string& opt_name, Optimizer& optimizer, const std:
     auto avg_final_value = std::accumulate(final_values.begin(), final_values.end(), 0.0) / final_values.size();
     //auto avg_flops = std::accumulate(flops.begin(), flops.end(), 0.0) / flops.size();
     auto avg_loss = std::accumulate(losses.begin(), losses.end(), 0.0) / losses.size();
-
-    // Print steps
-    if (test_cases[0].size()==1) optimizer.plot("steps_"+ system_name +"_" + opt_name + ".plt",0);
-    if (test_cases[0].size()==2) optimizer.plot("steps_"+ system_name +"_" + opt_name + ".plt",0,1);
 
     // Print results
     std::cout << opt_name << ":\n";
