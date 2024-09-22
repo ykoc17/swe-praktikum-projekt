@@ -10,7 +10,7 @@ struct DemFunctor { // Set
     typedef Eigen::MatrixXd JacobianType;
 
     enum {
-        InputsAtCompileTime = 1,
+        InputsAtCompileTime = 2,
         ValuesAtCompileTime = 1
     };
 

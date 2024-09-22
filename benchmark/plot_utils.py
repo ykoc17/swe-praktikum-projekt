@@ -237,7 +237,7 @@ def boxplot_flops_values(optimizer_name, function, ground_truth, number_test_cas
     plt.show()
 
 ############################################################################################################
-def convergence_plot(optimizer_name, function, ground_truth, number_test_cases):
+def convergence_plot(optimizer_name, function, ground_truth, number_test_cases, initial_x):
     # Convergence Plot for the 1D case
 
     gs_steps = read_tuples_from_file("steps_"+ optimizer_name +"_GradientSampling.plt")
@@ -269,20 +269,21 @@ def convergence_plot(optimizer_name, function, ground_truth, number_test_cases):
     # Plot the quadratic function as a reference
     all_x = [x for steps in steps_data for x, _ in steps]
     x_ref = np.linspace(min(all_x), max(all_x), 100)
+    print(type(x_ref))
     y_ref = function(x_ref)
-    plt.plot(x_ref, y_ref, linestyle='--', color='red', label='"+ optimizer_name +" Function')
+    plt.plot(x_ref, y_ref, linestyle='--', color='black', label=''+ optimizer_name +' Function')
 
     # Add ground truth line
     plt.axhline(y=ground_truth, color='red', linestyle='--', label='Ground Truth')
 
     # Add title and labels
-    plt.title('Convergence Plot of the Minimizing Process')
+    plt.title('Convergence Plot of the Minimizing Process. Initial x = ' + str(initial_x))
     plt.xlabel('Iteration')
     plt.ylabel('Objective Function Value')
     plt.grid(True)
 
     # Add legend
-    plt.legend(loc='upper right')
+    plt.legend(loc='upper left')
 
     # Show the plot
     plt.show()
@@ -295,8 +296,8 @@ def heatmap(optimizer_name, function, ground_truth, number_test_cases):
     file_names = {
         'Average Time': 'average_times_' + optimizer_name + '.plt',
         'Average Iterations': 'average_iterations_' + optimizer_name + '.plt',
-        'Average Loss': 'average_losses_' + optimizer_name + '.plt',
-        'Average Flops': 'average_flops_' + optimizer_name + '.plt'
+        'Average Loss': 'average_losses_' + optimizer_name + '.plt'
+        #'Average Flops': 'average_flops_' + optimizer_name + '.plt'
     }
 
     # Define the optimizers
@@ -331,7 +332,7 @@ def heatmap(optimizer_name, function, ground_truth, number_test_cases):
         """
         for i in range(data.shape[0]):
             for j in range(data.shape[1]):
-                if data.columns[j] in ['Average Flops', 'Average Iterations']:
+                if data.columns[j] in ['Average Iterations']: #'Average Flops',
                     ax.text(j + 0.5, i + 0.5, format(data.iloc[i, j], fmt_no_decimal), ha="center", va="center", **textkw)
                 else:
                     ax.text(j + 0.5, i + 0.5, format(data.iloc[i, j], fmt), ha="center", va="center", **textkw)
