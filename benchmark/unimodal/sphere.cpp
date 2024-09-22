@@ -69,7 +69,16 @@ int main() {
         "average_times_Sphere.plt",
         "average_iterations_Sphere.plt",
         "average_losses_Sphere.plt",
-        "average_flops_Sphere.plt"
+        "ndim_Sphere_Time_GradientDescent.plt",
+        "ndim_Sphere_Loss_GradientDescent.plt",
+        "ndim_Sphere_Time_Adam.plt",
+        "ndim_Sphere_Loss_Adam.plt",
+        "ndim_Sphere_Time_NelderMead.plt",
+        "ndim_Sphere_Loss_NelderMead.plt",
+        "ndim_Sphere_Time_GradientSampling.plt",
+        "ndim_Sphere_Loss_GradientSampling.plt",
+        "ndim_Sphere_Time_EigenLM.plt",
+        "ndim_Sphere_Loss_EigenLM.plt"
     };
 
     std::vector<std::unique_ptr<std::ofstream>> ofs;

@@ -68,7 +68,17 @@ int main() {
     std::vector<std::string> file_names = {
         "average_times_Quadratic.plt",
         "average_iterations_Quadratic.plt",
-        "average_losses_Quadratic.plt"
+        "average_losses_Quadratic.plt",
+        "ndim_Quadratic_Time_GradientDescent.plt",
+        "ndim_Quadratic_Loss_GradientDescent.plt",
+        "ndim_Quadratic_Time_Adam.plt",
+        "ndim_Quadratic_Loss_Adam.plt",
+        "ndim_Quadratic_Time_NelderMead.plt",
+        "ndim_Quadratic_Loss_NelderMead.plt",
+        "ndim_Quadratic_Time_GradientSampling.plt",
+        "ndim_Quadratic_Loss_GradientSampling.plt",
+        "ndim_Quadratic_Time_EigenLM.plt",
+        "ndim_Quadratic_Loss_EigenLM.plt"
     };
 
     std::vector<std::unique_ptr<std::ofstream>> ofs;

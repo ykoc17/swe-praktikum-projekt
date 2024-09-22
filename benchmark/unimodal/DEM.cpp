@@ -77,7 +77,16 @@ int main() {
         "average_times_Dem.plt",
         "average_iterations_Dem.plt",
         "average_losses_Dem.plt",
-        "average_flops_Dem.plt"
+        "ndim_Dem_Time_GradientDescent.plt",
+        "ndim_Dem_Loss_GradientDescent.plt",
+        "ndim_Dem_Time_Adam.plt",
+        "ndim_Dem_Loss_Adam.plt",
+        "ndim_Dem_Time_NelderMead.plt",
+        "ndim_Dem_Loss_NelderMead.plt",
+        "ndim_Dem_Time_GradientSampling.plt",
+        "ndim_Dem_Loss_GradientSampling.plt",
+        "ndim_Dem_Time_EigenLM.plt",
+        "ndim_Dem_Loss_EigenLM.plt"
     };
 
     std::vector<std::unique_ptr<std::ofstream>> ofs;

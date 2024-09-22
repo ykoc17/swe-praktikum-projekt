@@ -74,7 +74,17 @@ int main() {
     std::vector<std::string> file_names = { // Set
         "average_times_Step.plt",
         "average_iterations_Step.plt",
-        "average_losses_Step.plt"
+        "average_losses_Step.plt",
+        "ndim_Step_Time_GradientDescent.plt",        
+        "ndim_Step_Loss_GradientDescent.plt",
+        "ndim_Step_Time_Adam.plt",        
+        "ndim_Step_Loss_Adam.plt",
+        "ndim_Step_Time_NelderMead.plt",
+        "ndim_Step_Loss_NelderMead.plt",
+        "ndim_Step_Time_GradientSampling.plt",         
+        "ndim_Step_Loss_GradientSampling.plt",
+        "ndim_Step_Time_EigenLM.plt",
+        "ndim_Step_Loss_EigenLM.plt"
     };
 
     std::vector<std::unique_ptr<std::ofstream>> ofs;

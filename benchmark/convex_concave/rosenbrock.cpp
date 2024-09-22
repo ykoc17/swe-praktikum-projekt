@@ -41,15 +41,18 @@ int main() {
     T range_min = -20.0;
     T range_max = 20.0;
 
-    T step_size = (range_max - range_min) / (num_test_cases - 1);
+    // Initialize random number generator
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_real_distribution<T> dis(range_min, range_max);
 
-    // Generate linspace test cases
+    // Generate random test cases
     std::vector<la::vector_t<T>> test_cases;
     for (int i = 0; i < num_test_cases; ++i) {
-        la::vector_t<T> point(2); // Set
-        point(0) = range_min + i * step_size; // Set
-        point(1) = range_min + i * step_size; // Set
-        test_cases.push_back(point);
+        la::vector_t<T> random_point(2); // Set
+        random_point(0) = dis(gen); // Set
+        random_point(1) = dis(gen); // Set
+        test_cases.push_back(random_point);
     }
 
     // Print the test cases for verification
@@ -67,7 +70,16 @@ int main() {
         "average_times_Rosenbrock.plt",
         "average_iterations_Rosenbrock.plt",
         "average_losses_Rosenbrock.plt",
-        "average_flops_Rosenbrock.plt"
+        "ndim_Rosenbrock_Time_GradientDescent.plt",
+        "ndim_Rosenbrock_Loss_GradientDescent.plt",
+        "ndim_Rosenbrock_Time_Adam.plt",
+        "ndim_Rosenbrock_Loss_Adam.plt",
+        "ndim_Rosenbrock_Time_NelderMead.plt",
+        "ndim_Rosenbrock_Loss_NelderMead.plt",
+        "ndim_Rosenbrock_Time_GradientSampling.plt",
+        "ndim_Rosenbrock_Loss_GradientSampling.plt",
+        "ndim_Rosenbrock_Time_EigenLM.plt",
+        "ndim_Rosenbrock_Loss_EigenLM.plt"
     };
 
     std::vector<std::unique_ptr<std::ofstream>> ofs;
@@ -98,9 +110,9 @@ int main() {
 
     // Set
     // Run benchmarks for custom optimizers
-    run_benchmark("GradientDescent", gradient_descent, test_cases, p, ground_truth, ofs, "Rosenbrock");
-    run_benchmark("Adam", adam, test_cases, p, ground_truth, ofs, "Rosenbrock");
-    run_benchmark("NelderMead", nelder_mead, test_cases, p, ground_truth, ofs, "Rosenbrock");
+    //run_benchmark("GradientDescent", gradient_descent, test_cases, p, ground_truth, ofs, "Rosenbrock");
+    //run_benchmark("Adam", adam, test_cases, p, ground_truth, ofs, "Rosenbrock");
+    //run_benchmark("NelderMead", nelder_mead, test_cases, p, ground_truth, ofs, "Rosenbrock");
     run_benchmark("GradientSampling", gradient_sampling, test_cases, p, ground_truth, ofs, "Rosenbrock");
 
 
