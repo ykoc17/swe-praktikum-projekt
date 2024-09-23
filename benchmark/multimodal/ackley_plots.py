@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd # type: ignore
 import seaborn as sns # type: ignore
-import cmath as m
+import math as m
 
 import sys
 import os
@@ -23,6 +23,4 @@ pu.boxplot_time("Ackley", ackley_function, ackley_ground_truth, ackley_number_te
 pu.boxplot_iterations("Ackley", ackley_function, ackley_ground_truth, ackley_number_test_cases)
 pu.boxplot_final_values("Ackley", ackley_function, ackley_ground_truth, ackley_number_test_cases)
 pu.boxplot_loss_values("Ackley", ackley_function, ackley_ground_truth, ackley_number_test_cases)
-pu.boxplot_flops_values("Ackley", ackley_function, ackley_ground_truth, ackley_number_test_cases)
-pu.convergence_plot("Ackley", ackley_function, ackley_ground_truth, ackley_number_test_cases)
 pu.heatmap("Ackley", ackley_function, ackley_ground_truth, ackley_number_test_cases)

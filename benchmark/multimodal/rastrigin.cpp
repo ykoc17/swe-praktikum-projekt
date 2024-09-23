@@ -64,7 +64,16 @@ int main() {
         "average_times_Rastrigin.plt",
         "average_iterations_Rastrigin.plt",
         "average_losses_Rastrigin.plt",
-        "average_flops_Rastrigin.plt"
+        "ndim_Rastrigin_Time_GradientDescent.plt",
+        "ndim_Rastrigin_Loss_GradientDescent.plt",
+        "ndim_Rastrigin_Time_Adam.plt",
+        "ndim_Rastrigin_Loss_Adam.plt",
+        "ndim_Rastrigin_Time_NelderMead.plt",
+        "ndim_Rastrigin_Loss_NelderMead.plt",
+        "ndim_Rastrigin_Time_GradientSampling.plt",
+        "ndim_Rastrigin_Loss_GradientSampling.plt",
+        "ndim_Rastrigin_Time_EigenLM.plt",
+        "ndim_Rastrigin_Loss_EigenLM.plt"
     };
 
     std::vector<std::unique_ptr<std::ofstream>> ofs;
@@ -72,24 +81,23 @@ int main() {
         ofs.push_back(std::make_unique<std::ofstream>(file_name, std::ios::app));
     }
 
-
     // Define optimizers
     gradientdescent_minimizer_t<T> gradient_descent(true, false);
-    gradient_descent.set_accuracy(1e-8).set_smfactor(std::numeric_limits<T>::max());
+    gradient_descent.set_accuracy(1e-4).set_smfactor(0.5);
 
     //Adaptive smfactor->also test for discontinuous functions
 /*     gradientdescent_minimizer_t<T> gradient_descent_as(true, true);
     gradient_descent.set_accuracy(1e-8).set_smfactor(std::numeric_limits<T>::max()); */
 
     adam_minimizer_t<T> adam(true, false);
-    adam.set_params(0.1, 0.9, 0.999, 1e-8).set_accuracy(1e-8).set_smfactor(std::numeric_limits<T>::max());
+    adam.set_params(0.1, 0.9, 0.999, 1e-8).set_accuracy(1e-8).set_smfactor(0.5);
 
     //Adaptive smfactor->also test for discontinuous functions
 /*     adam_minimizer_t<T> adam_as(true, true);
     adam.set_params(0.1, 0.9, 0.999, 1e-8).set_accuracy(1e-8).set_smfactor(std::numeric_limits<T>::max()); */
 
-    gradientsampling_minimizer_t<T> gradient_sampling(1e-8, true, std::numeric_limits<T>::max());
-    gradient_sampling.set_params(0.8, 0.9, 0.1, 0.9, 0.9);
+    gradientsampling_minimizer_t<T> gradient_sampling(0.5, true, 0.5);
+    gradient_sampling.set_params(0.8, 0.9, 0.1, 0.6, 0.6);
 
     neldermead_minimizer_t<T> nelder_mead(1.0, 0.5, 2.0, 1e-8, true);
 

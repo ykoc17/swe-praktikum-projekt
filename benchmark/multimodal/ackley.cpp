@@ -37,8 +37,8 @@ int main() {
 
     // Define the number of test cases and the range
     int num_test_cases = 10; // You can set this to any number you want
-    T range_min = -2;
-    T range_max = 2;
+    T range_min = -5;
+    T range_max = 5;
 
     // Initialize random number generator
     std::random_device rd;
@@ -54,8 +54,7 @@ int main() {
         test_cases.push_back(random_point);
     }
 
-    la::vector_t<T> p(1);
-    p << 100;
+    la::vector_t<T> p(0);
 
     T ground_truth = 0.0;
 
@@ -64,7 +63,16 @@ int main() {
         "average_times_Ackley.plt",
         "average_iterations_Ackley.plt",
         "average_losses_Ackley.plt",
-        "average_flops_Ackley.plt"
+        "ndim_Ackley_Time_GradientDescent.plt",
+        "ndim_Ackley_Loss_GradientDescent.plt",
+        "ndim_Ackley_Time_Adam.plt",
+        "ndim_Ackley_Loss_Adam.plt",
+        "ndim_Ackley_Time_NelderMead.plt",
+        "ndim_Ackley_Loss_NelderMead.plt",
+        "ndim_Ackley_Time_GradientSampling.plt",
+        "ndim_Ackley_Loss_GradientSampling.plt",
+        "ndim_Ackley_Time_EigenLM.plt",
+        "ndim_Ackley_Loss_EigenLM.plt"
     };
 
     std::vector<std::unique_ptr<std::ofstream>> ofs;
@@ -75,21 +83,21 @@ int main() {
 
     // Define optimizers
     gradientdescent_minimizer_t<T> gradient_descent(true, false);
-    gradient_descent.set_accuracy(1e-8).set_smfactor(std::numeric_limits<T>::max());
+    gradient_descent.set_accuracy(1e-4).set_smfactor(0.5);
 
     //Adaptive smfactor->also test for discontinuous functions
 /*     gradientdescent_minimizer_t<T> gradient_descent_as(true, true);
     gradient_descent.set_accuracy(1e-8).set_smfactor(std::numeric_limits<T>::max()); */
 
     adam_minimizer_t<T> adam(true, false);
-    adam.set_params(0.1, 0.9, 0.999, 1e-8).set_accuracy(1e-8).set_smfactor(std::numeric_limits<T>::max());
+    adam.set_params(0.1, 0.9, 0.999, 1e-8).set_accuracy(1e-8).set_smfactor(0.5);
 
     //Adaptive smfactor->also test for discontinuous functions
 /*     adam_minimizer_t<T> adam_as(true, true);
     adam.set_params(0.1, 0.9, 0.999, 1e-8).set_accuracy(1e-8).set_smfactor(std::numeric_limits<T>::max()); */
 
-    gradientsampling_minimizer_t<T> gradient_sampling(1e-8, true, std::numeric_limits<T>::max());
-    gradient_sampling.set_params(0.8, 0.9, 0.1, 0.9, 0.9);
+    gradientsampling_minimizer_t<T> gradient_sampling(0.5, true, 0.5);
+    gradient_sampling.set_params(0.8, 0.9, 0.1, 0.6, 0.6);
 
     neldermead_minimizer_t<T> nelder_mead(1.0, 0.5, 2.0, 1e-8, true);
 

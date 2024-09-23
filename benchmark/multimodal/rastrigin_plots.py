@@ -23,6 +23,4 @@ pu.boxplot_time("Rastrigin", rastrigin_function, rastrigin_ground_truth, rastrig
 pu.boxplot_iterations("Rastrigin", rastrigin_function, rastrigin_ground_truth, rastrigin_number_test_cases)
 pu.boxplot_final_values("Rastrigin", rastrigin_function, rastrigin_ground_truth, rastrigin_number_test_cases)
 pu.boxplot_loss_values("Rastrigin", rastrigin_function, rastrigin_ground_truth, rastrigin_number_test_cases)
-pu.boxplot_flops_values("Rastrigin", rastrigin_function, rastrigin_ground_truth, rastrigin_number_test_cases)
-pu.convergence_plot("Rastrigin", rastrigin_function, rastrigin_ground_truth, rastrigin_number_test_cases)
 pu.heatmap("Rastrigin", rastrigin_function, rastrigin_ground_truth, rastrigin_number_test_cases)

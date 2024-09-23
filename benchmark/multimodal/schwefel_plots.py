@@ -23,6 +23,4 @@ pu.boxplot_time("Schwefel", schwefel_function, schwefel_ground_truth, schwefel_n
 pu.boxplot_iterations("Schwefel", schwefel_function, schwefel_ground_truth, schwefel_number_test_cases)
 pu.boxplot_final_values("Schwefel", schwefel_function, schwefel_ground_truth, schwefel_number_test_cases)
 pu.boxplot_loss_values("Schwefel", schwefel_function, schwefel_ground_truth, schwefel_number_test_cases)
-pu.boxplot_flops_values("Schwefel", schwefel_function, schwefel_ground_truth, schwefel_number_test_cases)
-pu.convergence_plot("Schwefel", schwefel_function, schwefel_ground_truth, schwefel_number_test_cases)
 pu.heatmap("Schwefel", schwefel_function, schwefel_ground_truth, schwefel_number_test_cases)
