@@ -20,7 +20,7 @@ class gradientdescent_minimizer_t : public der_minimizer_t<T> {
     using der_minimizer_t<T>::_sm_lower_bound;
     using der_minimizer_t<T>::_sm_update_factor;
   public:
-    gradientdescent_minimizer_t(bool trace=false, bool adaptive_sm=false, const T& accuracy=1e-8, T smfactor=std::numeric_limits<T>::max(), T sm_upper_bound=1e10, T sm_lower_bound=1e-8, T sm_update_factor=0.1);
+    gradientdescent_minimizer_t(bool trace=false, bool adaptive_sm=false, const T& accuracy=1e-8, T smfactor=std::numeric_limits<T>::max(), T sm_upper_bound=1e3, T sm_lower_bound=1e-5, T sm_update_factor=0.1);
     la::vector_t<T> run(la::vector_t<T> x, const la::vector_t<T>& p, int& steps);
     gradientdescent_minimizer_t& set_accuracy(T accuracy) {
         _accuracy = accuracy;
@@ -107,7 +107,10 @@ la::vector_t<T> gradientdescent_minimizer_t<T>::run(la::vector_t<T> x, const la:
             }
         }
     }
-    //std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+/*         if (i%50==0) {
+            std::cout << "Norm of gradient: " << dydx.norm() << std::endl;
+            std::this_thread::sleep_for(std::chrono::milliseconds(800));
+        } */
   } while (dydx.norm()>_accuracy);
     steps=i;
     return x;

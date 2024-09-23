@@ -63,7 +63,7 @@ int main() {
 /*     adam_minimizer_t<T> adam_as(true, true);
     adam.set_params(0.1, 0.9, 0.999, 1e-8).set_accuracy(1e-8).set_smfactor(std::numeric_limits<T>::max()); */
 
-  gradientsampling_minimizer_t<T> gradient_sampling(1e-7, true, 5);
+    gradientsampling_minimizer_t<T> gradient_sampling(1e-7, true, 5);
     gradient_sampling.set_params(0.9, 0.99, 2.5, 0.6, 0.7);
 
     neldermead_minimizer_t<T> nelder_mead(1.0, 0.5, 2.0, 1e-7, true);
