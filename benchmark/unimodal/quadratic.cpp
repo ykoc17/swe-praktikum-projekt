@@ -38,9 +38,9 @@ int main() {
     }
 
     // Define the number of test cases and the range
-    int num_test_cases = 10; // You can set this to any number you want
-    T range_min = -10.0;
-    T range_max = 10.0;
+    int num_test_cases = 100; // You can set this to any number you want
+    T range_min = -100.0;
+    T range_max = 100.0;
 
     // Calculate step size
     T step_size = (range_max - range_min) / (num_test_cases - 1);
@@ -119,6 +119,9 @@ int main() {
     QuadraticFunctor functor;
     Eigen::NumericalDiff<QuadraticFunctor> numDiff(functor);
     Eigen::LevenbergMarquardt<Eigen::NumericalDiff<QuadraticFunctor>> lm(numDiff);
+
+    lm.parameters.ftol = 1e-8; // Function tolerance
+    lm.parameters.xtol = 1e-8; // Parameter tolerance
 
     // Run benchmark
     run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs, "Quadratic");

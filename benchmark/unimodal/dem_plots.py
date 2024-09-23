@@ -29,7 +29,7 @@ def dem_function(x0, x1):
 
 
 dem_ground_truth = -3
-dem_number_test_cases = 10
+dem_number_test_cases = 100
 
 pu.boxplot_time("Dem", dem_function, dem_ground_truth, dem_number_test_cases)
 pu.boxplot_iterations("Dem", dem_function, dem_ground_truth, dem_number_test_cases)

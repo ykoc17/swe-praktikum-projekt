@@ -89,7 +89,7 @@ def boxplot_time(objective_name, function, ground_truth, number_test_cases, gd=T
     plt.show()
 
 ############################################################################################################
-def boxplot_iterations(objective_name, function, ground_truth, number_test_cases, gd=True, a=True, nm=True, gs=True, eigenlm=True):
+def boxplot_iterations(objective_name, function, ground_truth, number_test_cases, gd=True, a=True, nm=True, gs=True, eigenlm=False):
     # Read the iteration values from the files based on the boolean parameters
     if gd:
         gd_iterations = read_values_from_file("iterations_" + objective_name + "_GradientDescent.plt")

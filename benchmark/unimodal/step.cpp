@@ -25,7 +25,7 @@ struct StepFunctor { // Set
         if (x(0) < 4.0) {
             fvec(0) = -x(0);
         } 
-        if (x(0) < 10.0 && x(0) >= 4) {
+        else if (x(0) < 10.0) {
             fvec(0) = -0.3*x(0)-5;
         }
         else {
@@ -45,9 +45,9 @@ int main() {
     }
 
     // Define the number of test cases and the range
-    int num_test_cases = 10; // Set
-    T range_min = -10.0;
-    T range_max = 20.0;
+    int num_test_cases = 100; // Set
+    T range_min = -60.0;
+    T range_max = 40.0;
 
     // Calculate step size
     T step_size = (range_max - range_min) / (num_test_cases - 1);
@@ -128,6 +128,8 @@ int main() {
     StepFunctor functor; // Set
     Eigen::NumericalDiff<StepFunctor> numDiff(functor);
     Eigen::LevenbergMarquardt<Eigen::NumericalDiff<StepFunctor>> lm(numDiff);
+    lm.parameters.ftol = 1e-7; // Function tolerance
+    lm.parameters.xtol = 1e-7; // Parameter tolerance
 
     // Run benchmark
     run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs, "Step"); // Set

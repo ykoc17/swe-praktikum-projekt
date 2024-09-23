@@ -31,10 +31,10 @@ def step_function(x):
 
 
 step_ground_truth = -10
-step_number_test_cases = 10
+step_number_test_cases = 100
 
-pu.convergence_plot("Step", step_function, step_ground_truth, step_number_test_cases, "20.000000")
-pu.convergence_plot("Step", step_function, step_ground_truth, step_number_test_cases, "-3.333333")
+pu.convergence_plot("Step", step_function, step_ground_truth, step_number_test_cases, "20.808081")
+pu.convergence_plot("Step", step_function, step_ground_truth, step_number_test_cases, "-3.434343")
 pu.convergence_plot("Step", step_function, step_ground_truth, step_number_test_cases, "6.666667")
 pu.boxplot_time("Step", step_function, step_ground_truth, step_number_test_cases)
 pu.boxplot_iterations("Step", step_function, step_ground_truth, step_number_test_cases)

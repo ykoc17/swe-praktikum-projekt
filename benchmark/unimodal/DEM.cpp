@@ -49,9 +49,9 @@ int main() {
     }
 
     // Define the number of test cases and the range
-    int num_test_cases = 10; // Set
-    T range_min = -20.0;
-    T range_max = 20.0;
+    int num_test_cases = 100; // Set
+    T range_min = -100.0;
+    T range_max = 100.0;
     //40x40 box around origin
 
     // Initialize random number generator
@@ -128,6 +128,9 @@ int main() {
     DemFunctor functor;
     Eigen::NumericalDiff<DemFunctor> numDiff(functor);
     Eigen::LevenbergMarquardt<Eigen::NumericalDiff<DemFunctor>> lm(numDiff);
+
+    lm.parameters.ftol = 1e-8; // Function tolerance
+    lm.parameters.xtol = 1e-8; // Parameter tolerance
 
     // Run benchmark
     run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs, "Dem"); // Set

@@ -19,7 +19,7 @@ def sphere_function(x0, x1):
 x0 = -m.sin(1)
 x1 = -m.sin(2)
 sphere_ground_truth = sphere_function(x0, x1)
-sphere_number_test_cases = 10
+sphere_number_test_cases = 100
 
 pu.boxplot_time("Sphere", sphere_function, sphere_ground_truth, sphere_number_test_cases)
 pu.boxplot_iterations("Sphere", sphere_function, sphere_ground_truth, sphere_number_test_cases)

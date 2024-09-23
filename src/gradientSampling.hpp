@@ -86,7 +86,7 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
     for (int k=0; ;k++) {
         j++;
         auto [y_disc_k, y_k, dydx_k] = der_objective_t<T>::function_and_derivative(x_k, p, _smfactor);
-        std::cout << "Norm of gradient: " << dydx_k.norm() << std::endl;
+        //std::cout << "Norm of gradient: " << dydx_k.norm() << std::endl;
         // independently sample around x_k
         std::random_device rd;
         std::mt19937 gen(rd());

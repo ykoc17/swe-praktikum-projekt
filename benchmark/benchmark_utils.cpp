@@ -35,8 +35,8 @@ void run_benchmark(const std::string& opt_name, Optimizer& optimizer, const std:
 
 
     for (const auto& initial_x : test_cases) {
-        std::cout << "x0=" << initial_x(0) << std::endl;
-        if (test_cases[0].size()==2) std::cout << "x1=" << initial_x(1) << std::endl;
+/*         std::cout << "x0=" << initial_x(0) << std::endl;
+        if (test_cases[0].size()==2) std::cout << "x1=" << initial_x(1) << std::endl; */
         la::vector_t<T> x = initial_x;
         int n;
         // Run while measuring time
@@ -147,7 +147,8 @@ void run_benchmark_eigen(const std::string& opt_name, Optimizer& optimizer, cons
         Eigen::VectorXd x_eigen = x_map;
 
         auto start = std::chrono::high_resolution_clock::now();
-        optimizer.minimize(x_eigen);
+        int status = optimizer.minimize(x_eigen);
+        //std::cout << "Optimization status: " << status << std::endl;
         auto end = std::chrono::high_resolution_clock::now();
         std::chrono::duration<double> elapsed = end - start;
 
