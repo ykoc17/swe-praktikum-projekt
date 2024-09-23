@@ -19,9 +19,9 @@ def rosenbrock_function(x0, x1):
 rosenbrock_ground_truth = 0.0
 rosenbrock_number_test_cases = 10
 
-pu.boxplot_time("Rosenbrock", rosenbrock_function, rosenbrock_ground_truth, rosenbrock_number_test_cases)
-pu.boxplot_iterations("Rosenbrock", rosenbrock_function, rosenbrock_ground_truth, rosenbrock_number_test_cases)
-pu.boxplot_final_values("Rosenbrock", rosenbrock_function, rosenbrock_ground_truth, rosenbrock_number_test_cases)
-pu.boxplot_loss_values("Rosenbrock", rosenbrock_function, rosenbrock_ground_truth, rosenbrock_number_test_cases)
-#pu.boxplot_flops_values("Rosenbrock", rosenbrock_function, rosenbrock_ground_truth, rosenbrock_number_test_cases)
-pu.heatmap("Rosenbrock", rosenbrock_function, rosenbrock_ground_truth, rosenbrock_number_test_cases)
+pu.boxplot_time("Rosenbrock", rosenbrock_function, rosenbrock_ground_truth, rosenbrock_number_test_cases, gs=False, eigenlm=False)
+pu.boxplot_iterations("Rosenbrock", rosenbrock_function, rosenbrock_ground_truth, rosenbrock_number_test_cases, gs=False, eigenlm=False)
+pu.boxplot_final_values("Rosenbrock", rosenbrock_function, rosenbrock_ground_truth, rosenbrock_number_test_cases, gs=False, eigenlm=False)
+pu.boxplot_loss_values("Rosenbrock", rosenbrock_function, rosenbrock_ground_truth, rosenbrock_number_test_cases, gs=False, eigenlm=False)
+#pu.boxplot_flops_values("Rosenbrock", rosenbrock_function, rosenbrock_ground_truth, rosenbrock_number_test_cases, gs=False, eigenlm=False)
+pu.heatmap("Rosenbrock", rosenbrock_function, rosenbrock_ground_truth, rosenbrock_number_test_cases, gs=False, eigenlm=False)

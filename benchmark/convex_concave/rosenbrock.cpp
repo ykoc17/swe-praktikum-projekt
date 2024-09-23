@@ -110,9 +110,9 @@ int main() {
 
     // Set
     // Run benchmarks for custom optimizers
-    //run_benchmark("GradientDescent", gradient_descent, test_cases, p, ground_truth, ofs, "Rosenbrock");
-    //run_benchmark("Adam", adam, test_cases, p, ground_truth, ofs, "Rosenbrock");
-    //run_benchmark("NelderMead", nelder_mead, test_cases, p, ground_truth, ofs, "Rosenbrock");
+    run_benchmark("GradientDescent", gradient_descent, test_cases, p, ground_truth, ofs, "Rosenbrock");
+    run_benchmark("Adam", adam, test_cases, p, ground_truth, ofs, "Rosenbrock");
+    run_benchmark("NelderMead", nelder_mead, test_cases, p, ground_truth, ofs, "Rosenbrock");
     run_benchmark("GradientSampling", gradient_sampling, test_cases, p, ground_truth, ofs, "Rosenbrock");
 
 

@@ -28,67 +28,111 @@ def read_values_from_file(filename):
                 values.append(value)
     return values
 
+############################################################################################################
 # Time
-def boxplot_time(objective_name, function, ground_truth, number_test_cases):
+def boxplot_time(objective_name, function, ground_truth, number_test_cases, gd=True, a=True, nm=True, gs=True, eigenlm=True):
     # Read the time values from the files
-    gd_times = read_values_from_file("time_"+ objective_name +"_GradientDescent.plt")
-    a_times = read_values_from_file("time_"+ objective_name +"_Adam.plt")
-    nm_times = read_values_from_file("time_"+ objective_name +"_NelderMead.plt")
-    gs_times = read_values_from_file("time_"+ objective_name +"_GradientSampling.plt")
-    eigenlm_times = read_values_from_file("time_"+ objective_name +"_EigenLM.plt")
+    if gd:
+        gd_times = read_values_from_file("time_" + objective_name + "_GradientDescent.plt")
+    if a:
+        a_times = read_values_from_file("time_" + objective_name + "_Adam.plt")
+    if nm:
+        nm_times = read_values_from_file("time_" + objective_name + "_NelderMead.plt")
+    if gs:
+        gs_times = read_values_from_file("time_" + objective_name + "_GradientSampling.plt")
+    if eigenlm:
+        eigenlm_times = read_values_from_file("time_" + objective_name + "_EigenLM.plt")
 
-    # Combine the data into a list of lists
-    data_times = [
-        gd_times,
-        a_times,
-        nm_times,
-        gs_times,
-        eigenlm_times
-    ]
+    # Combine the data into a list of lists based on the boolean parameters
+    data_times = []
+    labels = []
+    colors_times = []
+
+    if gd:
+        data_times.append(gd_times)
+        labels.append('Gradient Descent')
+        colors_times.append('lightblue')
+    if a:
+        data_times.append(a_times)
+        labels.append('Adam')
+        colors_times.append('lightgreen')
+    if nm:
+        data_times.append(nm_times)
+        labels.append('Nelder Mead')
+        colors_times.append('lightcoral')
+    if gs:
+        data_times.append(gs_times)
+        labels.append('Gradient Sampling')
+        colors_times.append('lightyellow')
+    if eigenlm:
+        data_times.append(eigenlm_times)
+        labels.append('EigenLM')
+        colors_times.append('lightgrey')
 
     # Create the box plot
     plt.figure(figsize=(10, 6))
-    box_times = plt.boxplot(data_times, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
+    box_times = plt.boxplot(data_times, patch_artist=True, labels=labels, showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
 
     # Customize box plot
-    colors_times = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow', 'lightgrey']
     for patch, color in zip(box_times['boxes'], colors_times):
         patch.set_facecolor(color)
 
     # Add title and labels
-    plt.title("Elapsed Time for the "+ objective_name +" Function")
+    plt.title("Elapsed Time for the " + objective_name + " Function")
     plt.xlabel('Optimization Method')
     plt.ylabel('Time (seconds)')
     plt.grid(True)
     plt.annotate('Number of test cases: ' + str(number_test_cases), xy=(0, 1), xycoords='axes fraction',
-                xytext=(10, -10), textcoords='offset points', ha='left', va='top',
-                bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
+                 xytext=(10, -10), textcoords='offset points', ha='left', va='top',
+                 bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
     # Show the plot
     plt.show()
 
 ############################################################################################################
-def boxplot_iterations(objective_name, function, ground_truth, number_test_cases):
-    # Number of Iterations
-    # Read the iteration values from the files
-    gd_iterations = read_values_from_file("iterations_"+ objective_name +"_GradientDescent.plt")
-    a_iterations = read_values_from_file("iterations_"+ objective_name +"_Adam.plt")
-    nm_iterations = read_values_from_file("iterations_"+ objective_name +"_NelderMead.plt")
-    gs_iterations = read_values_from_file("iterations_"+ objective_name +"_GradientSampling.plt")
+def boxplot_iterations(objective_name, function, ground_truth, number_test_cases, gd=True, a=True, nm=True, gs=True, eigenlm=True):
+    # Read the iteration values from the files based on the boolean parameters
+    if gd:
+        gd_iterations = read_values_from_file("iterations_" + objective_name + "_GradientDescent.plt")
+    if a:
+        a_iterations = read_values_from_file("iterations_" + objective_name + "_Adam.plt")
+    if nm:
+        nm_iterations = read_values_from_file("iterations_" + objective_name + "_NelderMead.plt")
+    if gs:
+        gs_iterations = read_values_from_file("iterations_" + objective_name + "_GradientSampling.plt")
+    if eigenlm:
+        eigenlm_iterations = read_values_from_file("iterations_" + objective_name + "_EigenLM.plt")
 
-    # Combine the data into a list of lists
-    data_iterations = [
-        gd_iterations,
-        a_iterations,
-        nm_iterations,
-        gs_iterations
-    ]
+    # Combine the data into a list of lists based on the boolean parameters
+    data_iterations = []
+    labels = []
+    colors_iterations = []
+
+    if gd:
+        data_iterations.append(gd_iterations)
+        labels.append('Gradient Descent')
+        colors_iterations.append('lightblue')
+    if a:
+        data_iterations.append(a_iterations)
+        labels.append('Adam')
+        colors_iterations.append('lightgreen')
+    if nm:
+        data_iterations.append(nm_iterations)
+        labels.append('Nelder Mead')
+        colors_iterations.append('lightcoral')
+    if gs:
+        data_iterations.append(gs_iterations)
+        labels.append('Gradient Sampling')
+        colors_iterations.append('lightyellow')
+    if eigenlm:
+        data_iterations.append(eigenlm_iterations)
+        labels.append('EigenLM')
+        colors_iterations.append('lightgrey')
 
     # Create the box plot
     plt.figure(figsize=(10, 6))
-    box_iterations = plt.boxplot(data_iterations, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
+    box_iterations = plt.boxplot(data_iterations, patch_artist=True, labels=labels, showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
 
     # Customize box plot
-    colors_iterations = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow']
     for patch, color in zip(box_iterations['boxes'], colors_iterations):
         patch.set_facecolor(color)
 
@@ -98,48 +142,68 @@ def boxplot_iterations(objective_name, function, ground_truth, number_test_cases
     plt.ylabel('Number of Iterations')
     plt.grid(True)
     plt.annotate('Number of test cases: ' + str(number_test_cases), xy=(0, 1), xycoords='axes fraction',
-                xytext=(10, -10), textcoords='offset points', ha='left', va='top',
-                bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
+                 xytext=(10, -10), textcoords='offset points', ha='left', va='top',
+                 bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
 
     # Show the plot
     plt.show()
 
 ############################################################################################################
-def boxplot_final_values(objective_name, function, ground_truth, number_test_cases): 
-    # Final Values
-    # Read the final values from the files
-    gd_final_values = read_values_from_file("final_value_"+ objective_name +"_GradientDescent.plt")
-    a_final_values = read_values_from_file("final_value_"+ objective_name +"_Adam.plt")
-    nm_final_values = read_values_from_file("final_value_"+ objective_name +"_NelderMead.plt")
-    gs_final_values = read_values_from_file("final_value_"+ objective_name +"_GradientSampling.plt")
-    eigenlm_final_values = read_values_from_file("final_value_"+ objective_name +"_EigenLM.plt")
+def boxplot_final_values(objective_name, function, ground_truth, number_test_cases, gd=True, a=True, nm=True, gs=True, eigenlm=True):
+    # Read the final values from the files based on the boolean parameters
+    if gd:
+        gd_final_values = read_values_from_file("final_value_" + objective_name + "_GradientDescent.plt")
+    if a:
+        a_final_values = read_values_from_file("final_value_" + objective_name + "_Adam.plt")
+    if nm:
+        nm_final_values = read_values_from_file("final_value_" + objective_name + "_NelderMead.plt")
+    if gs:
+        gs_final_values = read_values_from_file("final_value_" + objective_name + "_GradientSampling.plt")
+    if eigenlm:
+        eigenlm_final_values = read_values_from_file("final_value_" + objective_name + "_EigenLM.plt")
 
-    # Combine the data into a list of lists
-    data_final_values = [
-        gd_final_values,
-        a_final_values,
-        nm_final_values,
-        gs_final_values,
-        eigenlm_final_values
-    ]
+    # Combine the data into a list of lists based on the boolean parameters
+    data_final_values = []
+    labels = []
+    colors_final_values = []
+
+    if gd:
+        data_final_values.append(gd_final_values)
+        labels.append('Gradient Descent')
+        colors_final_values.append('lightblue')
+    if a:
+        data_final_values.append(a_final_values)
+        labels.append('Adam')
+        colors_final_values.append('lightgreen')
+    if nm:
+        data_final_values.append(nm_final_values)
+        labels.append('Nelder Mead')
+        colors_final_values.append('lightcoral')
+    if gs:
+        data_final_values.append(gs_final_values)
+        labels.append('Gradient Sampling')
+        colors_final_values.append('lightyellow')
+    if eigenlm:
+        data_final_values.append(eigenlm_final_values)
+        labels.append('EigenLM')
+        colors_final_values.append('lightgrey')
 
     # Create the box plot
     plt.figure(figsize=(10, 6))
-    box_final_values = plt.boxplot(data_final_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
+    box_final_values = plt.boxplot(data_final_values, patch_artist=True, labels=labels, showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
 
     # Customize box plot
-    colors_final_values = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow', 'lightgrey']
     for patch, color in zip(box_final_values['boxes'], colors_final_values):
         patch.set_facecolor(color)
 
     # Add title and labels
-    plt.title('Found minima for the '+ objective_name +' Function')
+    plt.title('Found minima for the ' + objective_name + ' Function')
     plt.xlabel('Optimization Method')
     plt.ylabel('Found minima')
     plt.grid(True)
     plt.annotate('Number of test cases: ' + str(number_test_cases), xy=(0, 1), xycoords='axes fraction',
-                xytext=(10, -10), textcoords='offset points', ha='left', va='top',
-                bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
+                 xytext=(10, -10), textcoords='offset points', ha='left', va='top',
+                 bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
     
     # Add ground truth line
     plt.axhline(y=ground_truth, color='r', linestyle='--', label='Ground Truth')
@@ -149,82 +213,124 @@ def boxplot_final_values(objective_name, function, ground_truth, number_test_cas
     plt.show()
 
 ############################################################################################################
-def boxplot_loss_values(objective_name, function, ground_truth, number_test_cases):
-    # Loss Values
-    # Read the loss values from the files
-    gd_loss_values = read_values_from_file("loss_"+ objective_name +"_GradientDescent.plt")
-    a_loss_values = read_values_from_file("loss_"+ objective_name +"_Adam.plt")
-    nm_loss_values = read_values_from_file("loss_"+ objective_name +"_NelderMead.plt")
-    gs_loss_values = read_values_from_file("loss_"+ objective_name +"_GradientSampling.plt")
-    eigenlm_loss_values = read_values_from_file("loss_"+ objective_name +"_EigenLM.plt")
+import matplotlib.pyplot as plt
 
-    # Combine the data into a list of lists
-    data_loss_values = [
-        gd_loss_values,
-        a_loss_values,
-        nm_loss_values,
-        gs_loss_values,
-        eigenlm_loss_values
-    ]
+def boxplot_loss_values(objective_name, function, ground_truth, number_test_cases, gd=True, a=True, nm=True, gs=True, eigenlm=True):
+    # Read the loss values from the files based on the boolean parameters
+    if gd:
+        gd_loss_values = read_values_from_file("loss_" + objective_name + "_GradientDescent.plt")
+    if a:
+        a_loss_values = read_values_from_file("loss_" + objective_name + "_Adam.plt")
+    if nm:
+        nm_loss_values = read_values_from_file("loss_" + objective_name + "_NelderMead.plt")
+    if gs:
+        gs_loss_values = read_values_from_file("loss_" + objective_name + "_GradientSampling.plt")
+    if eigenlm:
+        eigenlm_loss_values = read_values_from_file("loss_" + objective_name + "_EigenLM.plt")
+
+    # Combine the data into a list of lists based on the boolean parameters
+    data_loss_values = []
+    labels = []
+    colors_loss_values = []
+
+    if gd:
+        data_loss_values.append(gd_loss_values)
+        labels.append('Gradient Descent')
+        colors_loss_values.append('lightblue')
+    if a:
+        data_loss_values.append(a_loss_values)
+        labels.append('Adam')
+        colors_loss_values.append('lightgreen')
+    if nm:
+        data_loss_values.append(nm_loss_values)
+        labels.append('Nelder Mead')
+        colors_loss_values.append('lightcoral')
+    if gs:
+        data_loss_values.append(gs_loss_values)
+        labels.append('Gradient Sampling')
+        colors_loss_values.append('lightyellow')
+    if eigenlm:
+        data_loss_values.append(eigenlm_loss_values)
+        labels.append('EigenLM')
+        colors_loss_values.append('lightgrey')
 
     # Create the box plot
     plt.figure(figsize=(10, 6))
-    box_loss_values = plt.boxplot(data_loss_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
+    box_loss_values = plt.boxplot(data_loss_values, patch_artist=True, labels=labels, showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
 
     # Customize box plot
-    colors_loss_values = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow', 'lightgrey']
     for patch, color in zip(box_loss_values['boxes'], colors_loss_values):
         patch.set_facecolor(color)
 
     # Add title and labels
-    plt.title('Loss Values for the '+ objective_name +' Function')
+    plt.title('Loss Values for the ' + objective_name + ' Function')
     plt.xlabel('Optimization Method')
     plt.ylabel('Loss Value')
     plt.grid(True)
     plt.annotate('Number of test cases: ' + str(number_test_cases), xy=(0, 1), xycoords='axes fraction',
-                xytext=(10, -10), textcoords='offset points', ha='left', va='top',
-                bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
+                 xytext=(10, -10), textcoords='offset points', ha='left', va='top',
+                 bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
 
     # Show the plot
     plt.legend()
     plt.show()
 
 ############################################################################################################
-def boxplot_flops_values(objective_name, function, ground_truth, number_test_cases):
-    # FLOPs Values
-    # Read the FLOPs values from the files
-    gd_flops_values = read_values_from_file("flops_"+ objective_name +"_GradientDescent.plt")
-    a_flops_values = read_values_from_file("flops_"+ objective_name +"_Adam.plt")
-    nm_flops_values = read_values_from_file("flops_"+ objective_name +"_NelderMead.plt")
-    gs_flops_values = read_values_from_file("flops_"+ objective_name +"_GradientSampling.plt")
-    eigenlm_flops_values = read_values_from_file("flops_"+ objective_name +"_EigenLM.plt")
+def boxplot_flops_values(objective_name, function, ground_truth, number_test_cases, gd=True, a=True, nm=True, gs=True, eigenlm=True):
+    # Read the FLOPs values from the files based on the boolean parameters
+    if gd:
+        gd_flops_values = read_values_from_file("flops_" + objective_name + "_GradientDescent.plt")
+    if a:
+        a_flops_values = read_values_from_file("flops_" + objective_name + "_Adam.plt")
+    if nm:
+        nm_flops_values = read_values_from_file("flops_" + objective_name + "_NelderMead.plt")
+    if gs:
+        gs_flops_values = read_values_from_file("flops_" + objective_name + "_GradientSampling.plt")
+    if eigenlm:
+        eigenlm_flops_values = read_values_from_file("flops_" + objective_name + "_EigenLM.plt")
 
-    # Combine the data into a list of lists
-    data_flops_values = [
-        gd_flops_values,
-        a_flops_values,
-        nm_flops_values,
-        gs_flops_values,
-        eigenlm_flops_values
-    ]
+    # Combine the data into a list of lists based on the boolean parameters
+    data_flops_values = []
+    labels = []
+    colors_flops_values = []
+
+    if gd:
+        data_flops_values.append(gd_flops_values)
+        labels.append('Gradient Descent')
+        colors_flops_values.append('lightblue')
+    if a:
+        data_flops_values.append(a_flops_values)
+        labels.append('Adam')
+        colors_flops_values.append('lightgreen')
+    if nm:
+        data_flops_values.append(nm_flops_values)
+        labels.append('Nelder Mead')
+        colors_flops_values.append('lightcoral')
+    if gs:
+        data_flops_values.append(gs_flops_values)
+        labels.append('Gradient Sampling')
+        colors_flops_values.append('lightyellow')
+    if eigenlm:
+        data_flops_values.append(eigenlm_flops_values)
+        labels.append('EigenLM')
+        colors_flops_values.append('lightgrey')
 
     # Create the box plot
     plt.figure(figsize=(10, 6))
-    box_flops_values = plt.boxplot(data_flops_values, patch_artist=True, labels=['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling', 'EigenLM'], showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
+    box_flops_values = plt.boxplot(data_flops_values, patch_artist=True, labels=labels, showmeans=True, meanprops={"marker":"o", "markerfacecolor":"red", "markeredgecolor":"black"})
 
     # Customize box plot
-    colors_flops_values = ['lightblue', 'lightgreen', 'lightcoral', 'lightyellow', 'lightgrey']
     for patch, color in zip(box_flops_values['boxes'], colors_flops_values):
         patch.set_facecolor(color)
 
     # Add title and labels
-    plt.title('FLOPs for the '+ objective_name +' Function')
+    plt.title('FLOPs for the ' + objective_name + ' Function')
     plt.xlabel('Optimization Method')
     plt.ylabel('FLOPs')
     plt.grid(True)
     plt.annotate('Number of test cases: ' + str(number_test_cases), xy=(0, 1), xycoords='axes fraction',
-                xytext=(10, -10), textcoords='offset points', ha='left', va='top',
-                bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
+                 xytext=(10, -10), textcoords='offset points', ha='left', va='top',
+                 bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
 
     # Add ground truth line
     plt.axhline(y=ground_truth, color='r', linestyle='--', label='Ground Truth')
@@ -234,23 +340,44 @@ def boxplot_flops_values(objective_name, function, ground_truth, number_test_cas
     plt.show()
 
 ############################################################################################################
-def convergence_plot(objective_name, function, ground_truth, number_test_cases, initial_x):
-    # Convergence Plot for the 1D case
+def convergence_plot(objective_name, function, ground_truth, number_test_cases, initial_x, gd=True, a=True, nm=True, gs=True, eigenlm=False):
+    # Read the steps values from the files based on the boolean parameters
+    if gd:
+        gd_steps = read_tuples_from_file("steps_" + initial_x + "_" + objective_name + "_GradientDescent.plt")
+    if a:
+        a_steps = read_tuples_from_file("steps_" + initial_x + "_" + objective_name + "_Adam.plt")
+    if nm:
+        nm_steps = read_tuples_from_file("steps_" + initial_x + "_" + objective_name + "_NelderMead.plt")
+    if gs:
+        gs_steps = read_tuples_from_file("steps_" + initial_x + "_" + objective_name + "_GradientSampling.plt")
+    if eigenlm:
+        eigenlm_steps = read_tuples_from_file("steps_" + initial_x + "_" + objective_name + "_EigenLM.plt")
 
-    gs_steps = read_tuples_from_file("steps_" + initial_x + "_" + objective_name +"_GradientSampling.plt")
-    gd_steps = read_tuples_from_file("steps_"+ initial_x + "_" + objective_name +"_GradientDescent.plt")
-    a_steps = read_tuples_from_file("steps_"+ initial_x + "_" + objective_name +"_Adam.plt")
-    nm_steps = read_tuples_from_file("steps_"+ initial_x + "_" + objective_name +"_NelderMead.plt")
+    # Combine the data into a list of lists based on the boolean parameters
+    methods = []
+    steps_data = []
+    colors = []
 
-    methods = ['Gradient Descent', 'Adam', 'Nelder Mead', 'Gradient Sampling']
-    steps_data = [
-        gd_steps,
-        a_steps,
-        nm_steps,
-        gs_steps
-    ]
-
-    colors = ['blue', 'green', 'orange', 'purple']  # Define distinct colors for each method
+    if gd:
+        methods.append('Gradient Descent')
+        steps_data.append(gd_steps)
+        colors.append('blue')
+    if a:
+        methods.append('Adam')
+        steps_data.append(a_steps)
+        colors.append('green')
+    if nm:
+        methods.append('Nelder Mead')
+        steps_data.append(nm_steps)
+        colors.append('orange')
+    if gs:
+        methods.append('Gradient Sampling')
+        steps_data.append(gs_steps)
+        colors.append('purple')
+    if eigenlm:
+        methods.append('EigenLM')
+        steps_data.append(eigenlm_steps)
+        colors.append('grey')
 
     plt.figure(figsize=(10, 6))
     for method, steps, color in zip(methods, steps_data, colors):
@@ -285,7 +412,7 @@ def convergence_plot(objective_name, function, ground_truth, number_test_cases, 
     plt.show()
 
 ############################################################################################################
-def heatmap(objective_name, function, ground_truth, number_test_cases):
+def heatmap(objective_name, function, ground_truth, number_test_cases, gd=True, a=True, nm=True, gs=True, eigenlm=True):
     # Heatmap for the averages
 
     # Define the file names and corresponding metric names
@@ -296,8 +423,18 @@ def heatmap(objective_name, function, ground_truth, number_test_cases):
         #'Average Flops': 'average_flops_' + objective_name + '.plt'
     }
 
-    # Define the optimizers
-    optimizers = ['GradientDescent', 'Adam', 'NelderMead', 'GradientSampling', 'EigenLM']
+    # Define the optimizers based on the boolean parameters
+    optimizers = []
+    if gd:
+        optimizers.append('GradientDescent')
+    if a:
+        optimizers.append('Adam')
+    if nm:
+        optimizers.append('NelderMead')
+    if gs:
+        optimizers.append('GradientSampling')
+    if eigenlm:
+        optimizers.append('EigenLM')
 
     # Initialize a dictionary to store the data
     data = {'Optimizer': optimizers}
@@ -349,21 +486,34 @@ def heatmap(objective_name, function, ground_truth, number_test_cases):
     plt.show()
 
 ############################################################################################################
-def point_map(objective_name, number_test_cases, max_dim, plot_type):
+def point_map(objective_name, number_test_cases, max_dim, plot_type, gd=True, a=True, nm=True, gs=True, eigenlm=True):
+    # Read the average data from the files based on the boolean parameters
+    if gd:
+        gd_avg_data = read_values_from_file("ndim_" + objective_name + "_" + plot_type + "_GradientDescent.plt")
+    if a:
+        a_avg_data = read_values_from_file("ndim_" + objective_name + "_" + plot_type + "_Adam.plt")
+    if nm:
+        nm_avg_data = read_values_from_file("ndim_" + objective_name + "_" + plot_type + "_NelderMead.plt")
+    if gs:
+        gs_avg_data = read_values_from_file("ndim_" + objective_name + "_" + plot_type + "_GradientSampling.plt")
+    if eigenlm:
+        eigenlm_avg_data = read_values_from_file("ndim_" + objective_name + "_" + plot_type + "_EigenLM.plt")
 
-    gd_avg_data = read_values_from_file("ndim_" + objective_name + "_" + plot_type + "_GradientDescent.plt")
-    a_avg_data = read_values_from_file("ndim_" + objective_name + "_" + plot_type + "_Adam.plt")
-    nm_avg_data = read_values_from_file("ndim_" + objective_name + "_" + plot_type + "_NelderMead.plt")
-    gs_avg_data = read_values_from_file("ndim_" + objective_name + "_" + plot_type + "_GradientSampling.plt")
-    #eigen_avg_data = read_values_from_file("ndim_" + objective_name + "_" + plot_type + "_EigenLM.plt")
     dimensions = [i for i in range(1, max_dim + 1)]
 
     plt.figure(figsize=(10, 6))
-    plt.plot(dimensions, gd_avg_data, marker='o', linestyle='-', color='b', label=f'{objective_name} Average {plot_type} (Gradient Descent)')
-    plt.plot(dimensions, a_avg_data, marker='o', linestyle='-', color='g', label=f'{objective_name} Average {plot_type} (Adam)')
-    plt.plot(dimensions, nm_avg_data, marker='o', linestyle='-', color='r', label=f'{objective_name} Average {plot_type} (Nelder Mead)')
-    #plt.plot(dimensions, gs_avg_data, marker='o', linestyle='-', color='y', label=f'{objective_name} Average {plot_type} (Gradient Sampling)')
-    # plt.plot(dimensions, eigen_avg_data, marker='o', linestyle='-', color='m', label=f'{objective_name} Average {plot_type} (EigenLM)')
+
+    # Plot the data based on the boolean parameters
+    if gd:
+        plt.plot(dimensions, gd_avg_data, marker='o', linestyle='-', color='b', label=f'{objective_name} Average {plot_type} (Gradient Descent)')
+    if a:
+        plt.plot(dimensions, a_avg_data, marker='o', linestyle='-', color='g', label=f'{objective_name} Average {plot_type} (Adam)')
+    if nm:
+        plt.plot(dimensions, nm_avg_data, marker='o', linestyle='-', color='r', label=f'{objective_name} Average {plot_type} (Nelder Mead)')
+    if gs:
+        plt.plot(dimensions, gs_avg_data, marker='o', linestyle='-', color='y', label=f'{objective_name} Average {plot_type} (Gradient Sampling)')
+    if eigenlm:
+        plt.plot(dimensions, eigenlm_avg_data, marker='o', linestyle='-', color='m', label=f'{objective_name} Average {plot_type} (EigenLM)')
 
     plt.xlabel('Dimension (n)')
     plt.ylabel('Average ' + plot_type)
