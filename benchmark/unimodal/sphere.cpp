@@ -10,7 +10,7 @@ struct SphereFunctor { // Set
     typedef Eigen::MatrixXd JacobianType;
 
     enum {
-        InputsAtCompileTime = 2,
+        InputsAtCompileTime = 1,
         ValuesAtCompileTime = 1
     };
 
@@ -37,9 +37,9 @@ int main() {
     }
 
     // Define the number of test cases and the range
-    int num_test_cases = 100; // Set
-    T range_min = -100.0;
-    T range_max = 100.0;
+    int num_test_cases = 10; // Set
+    T range_min = -20.0;
+    T range_max = 20.0;
 
     T step_size = (range_max - range_min) / (num_test_cases - 1);
 
@@ -120,8 +120,6 @@ int main() {
     SphereFunctor functor;
     Eigen::NumericalDiff<SphereFunctor> numDiff(functor);
     Eigen::LevenbergMarquardt<Eigen::NumericalDiff<SphereFunctor>> lm(numDiff);
-    lm.parameters.ftol = 1e-8; // Function tolerance
-    lm.parameters.xtol = 1e-8; // Parameter tolerance
 
     // Run benchmark
     run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs, "Sphere");

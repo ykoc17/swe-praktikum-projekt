@@ -12,10 +12,11 @@ set xlabel "x0"
 set ylabel "x1"
 
 # Plot the function
-#splot dem_function(x, y), "steps_-4.897775_76.334763_Dem_GradientDescent.plt" with lines
-splot dem_function(x, y), "steps_-4.897775_76.334763_Dem_GradientSampling.plt" with lines
-#splot dem_function(x, y), "steps_-4.897775_76.334763_Dem_Adam.plt" with lines
-#splot dem_function(x, y), "steps_-4.897775_76.334763_Dem_NelderMead.plt" with lines
+splot dem_function(x,y) title "DEM Function",\
+    "steps_73.368378_80.094990_Dem_GradientDescent.plt" with lines title "Gradient Descent",\
+    "steps_73.368378_80.094990_Dem_GradientSampling.plt" with lines title "Gradient Sampling",\
+    "steps_73.368378_80.094990_Dem_Adam.plt" with lines title "Adam",\
+    "steps_73.368378_80.094990_Dem_NelderMead.plt" with lines title "Nelder-Mead",\
 
 # Pause to keep the Gnuplot window open
 pause -1 "Press Enter to close the Gnuplot window."

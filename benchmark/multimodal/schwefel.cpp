@@ -42,8 +42,8 @@ int main() {
 
     // Define the number of test cases and the range
     int num_test_cases = 10; // You can set this to any number you want
-    T range_min = 380.0;
-    T range_max = 440.0;
+    T range_min = -500;
+    T range_max = 500;
 
     // Initialize random number generator
     std::random_device rd;
@@ -59,8 +59,7 @@ int main() {
         test_cases.push_back(random_point);
     }
 
-    la::vector_t<T> p(1);
-    p << 100;
+    la::vector_t<T> p(0);
 
     T ground_truth = 0.0;
 

@@ -63,7 +63,7 @@ la::vector_t<T> gradientsampling_minimizer_t<T>::run(la::vector_t<T> x, const la
     // f muss bei x0 diff-bar sein
     if (!dydx.allFinite()) {
         std::cout << "f is not differentiable in x0" << std::endl;
-        exit(0);
+        return x;
     }   
 
     la::vector_t<T> x_k = x;    
