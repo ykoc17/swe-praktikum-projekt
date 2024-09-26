@@ -1,1 +1,3 @@
-// dummy
+int main() {
+    return 0;
+}
