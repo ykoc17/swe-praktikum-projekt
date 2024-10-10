@@ -1,0 +1,136 @@
+@startuml
+skinparam classAttributeIconSize 0
+package src {
+abstract class minimizer_t<typename T> {
+  - _accuracy: T
+  - _parameters: la::vector_t<T>
+  - _states: vector<la::vector_t<T>>
+  - _trace: bool
+  + minimizer_t(accuracy: T, trace: bool)
+  + virtual plot(filename: string, i: int): void
+  + virtual plot(filename: string, i: int, j: int): void
+}
+
+abstract class der_minimizer_t<typename T> {
+  - _smfactor: T
+  - _adaptive_sm: bool
+  - _sm_upper_bound: T
+  - _sm_lower_bound: T
+  - _sm_update_factor: T
+  + der_minimizer_t(accuracy: T, trace: bool, smfactor: T, adaptive_sm: bool, sm_upper_bound: T, sm_lower_bound: T, sm_update_factor: T)
+  + virtual plot(filename: string, i: int): void
+  + virtual plot(filename: string, i: int, j: int): void
+}
+
+abstract class der_free_minimizer_t<typename T> {
+  + der_free_minimizer_t(accuracy: T, trace: bool)
+  + virtual plot(filename: string, i: int): void
+  + virtual plot(filename: string, i: int, j: int): void
+}
+
+class adam_minimizer_t<typename T> {
+  - _eta: T
+  - _beta1: T
+  - _beta2: T
+  - _epsilon: T
+  + adam_minimizer_t(trace: bool, adaptive_sm: bool, accuracy: T, smfactor: T, sm_upper_bound: T, sm_lower_bound: T, sm_update_factor: T)
+  + run(x: la::vector_t<T>, p: la::vector_t<T>, steps: int&): la::vector_t<T>
+  + set_params(eta: T, beta1: T, beta2: T, epsilon: T): adam_minimizer_t<T>&
+  + set_accuracy(accuracy: T): adam_minimizer_t<T>&
+  + set_smfactor(smfactor: T): adam_minimizer_t<T>&
+  + set_sm_upper_bound(sm_upper_bound: T): adam_minimizer_t<T>&
+  + set_sm_lower_bound(sm_lower_bound: T): adam_minimizer_t<T>&
+  + set_sm_update_factor(sm_update_factor: T): adam_minimizer_t<T>&
+  + get_accuracy() const: T
+  + get_smfactor() const: T
+  + get_sm_upper_bound() const: T
+  + get_sm_lower_bound() const: T
+  + get_sm_update_factor() const: T
+}
+
+class gradientdescent_minimizer_t<typename T> {
+  + gradientdescent_minimizer_t(trace: bool, adaptive_sm: bool, accuracy: T, smfactor: T, sm_upper_bound: T, sm_lower_bound: T, sm_update_factor: T)
+  + run(x: la::vector_t<T>, p: la::vector_t<T>, steps: int&): la::vector_t<T>
+  + set_accuracy(accuracy: T): gradientdescent_minimizer_t<T>&
+  + set_smfactor(smfactor: T): gradientdescent_minimizer_t<T>&
+  + set_sm_upper_bound(sm_upper_bound: T): gradientdescent_minimizer_t<T>&
+  + set_sm_lower_bound(sm_lower_bound: T): gradientdescent_minimizer_t<T>&
+  + set_sm_update_factor(sm_update_factor: T): gradientdescent_minimizer_t<T>&
+  + get_accuracy() const: T
+  + get_smfactor() const: T
+  + get_sm_upper_bound() const: T
+  + get_sm_lower_bound() const: T
+  + get_sm_update_factor() const: T
+}
+
+class gradientsampling_minimizer_t<typename T> {
+  - beta: T
+  - gamma: T
+  - r_opt: T
+  - theta_r: T
+  - theta_v: T
+  - max_smfactor: T
+  + gradientsampling_minimizer_t(accuracy: T, trace: bool, smfactor: T)
+  + run(x: la::vector_t<T>, p: la::vector_t<T>, steps: int&): la::vector_t<T>
+  + set_params(beta: T, gamma: T, r_opt: T, theta_r: T, theta_v: T): void
+}
+
+class neldermead_minimizer_t<typename T> {
+  - alpha_: T
+  - beta_: T
+  - gamma_: T
+  + neldermead_minimizer_t(alpha: T, beta: T, gamma: T, accuracy: T, trace: bool)
+  + run(x: la::vector_t<T>, p: la::vector_t<T>, steps: int&): la::vector_t<T>
+}
+
+package la  {
+
+class la::vector_t<typename T, int N=Eigen::Dynamic> << (A,#FF7700) Alias >>{
+  vector_t=Eigen::Matrix<T,N,1>
+}
+
+class la::matrix_t<typename T, int M=Eigen::Dynamic, int N=M> << (A,#FF7700) Alias >>{
+  vector_t=Eigen::Matrix<T,M,N>
+}
+
+}
+
+struct der_objective_t<typename T> {
+  + static function_and_derivative(x: la::vector_t<T>, p: la::vector_t<T>, smfactor: T): tuple<T, T, la::vector_t<T>>
+  + static f(la::vector_t<SType<T>> &x, SOutType &y, const la::vector_t<T> &p): void
+}
+
+struct der_free_objective_t<typename T> {
+  + static function(x: la::vector_t<T>, p: la::vector_t<T>): T
+}
+}
+
+package apps {
+() User
+}
+
+package Eigen {
+
+}
+
+package SmoothingEssential {
+class SType<typename T>
+class SOutType<typename T>
+}
+
+minimizer_t <|-- der_minimizer_t
+minimizer_t <|-- der_free_minimizer_t
+der_minimizer_t <|-- adam_minimizer_t
+der_minimizer_t <|-- gradientdescent_minimizer_t
+der_minimizer_t <|-- gradientsampling_minimizer_t
+der_free_minimizer_t <|-- neldermead_minimizer_t
+der_minimizer_t --> der_objective_t : uses function_and_derivative() >
+der_free_minimizer_t --> der_free_objective_t : uses function() >
+minimizer_t <-- la::vector_t : is used across the inheritence tree as Eigen vector <
+SmoothingEssential <-- der_objective_t : uses to calculate derivatives with ad <
+la --> Eigen : uses Eigen::Matrix >
+
+
+User --> der_objective_t : defines f()
+User --> der_free_objective_t : defines function()
+@enduml
