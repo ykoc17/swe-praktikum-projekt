@@ -126,9 +126,16 @@ der_minimizer_t <|-- gradientsampling_minimizer_t
 der_free_minimizer_t <|-- neldermead_minimizer_t
 der_minimizer_t --> der_objective_t : uses function_and_derivative() >
 der_free_minimizer_t --> der_free_objective_t : uses function() >
-minimizer_t <-- la::vector_t : is used across the inheritence tree as Eigen vector <
+minimizer_t <-r- la::vector_t : is used across the inheritence tree as Eigen vector <
 SmoothingEssential <-- der_objective_t : uses to calculate derivatives with ad <
 la --> Eigen : uses Eigen::Matrix >
+der_minimizer_t -r[hidden]-> der_free_minimizer_t
+der_minimizer_t -d[hidden]-> gradientdescent_minimizer_t
+gradientdescent_minimizer_t -d[hidden]-> adam_minimizer_t
+adam_minimizer_t -d[hidden]-> gradientsampling_minimizer_t
+der_free_minimizer_t -d[hidden]-> neldermead_minimizer_t
+
+SmoothingEssential -d[hidden]-> apps
 
 
 User --> der_objective_t : defines f()
