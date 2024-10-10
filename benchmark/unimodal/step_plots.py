@@ -31,14 +31,14 @@ def step_function(x):
 
 
 step_ground_truth = -10
-step_number_test_cases = 100
+step_number_test_cases = 10
 
-pu.convergence_plot("Step", step_function, step_ground_truth, step_number_test_cases, "20.808081")
+""" pu.convergence_plot("Step", step_function, step_ground_truth, step_number_test_cases, "20.808081")
 pu.convergence_plot("Step", step_function, step_ground_truth, step_number_test_cases, "-3.434343")
-pu.convergence_plot("Step", step_function, step_ground_truth, step_number_test_cases, "6.666667")
-pu.boxplot_time("Step", step_function, step_ground_truth, step_number_test_cases)
-pu.boxplot_iterations("Step", step_function, step_ground_truth, step_number_test_cases)
-pu.boxplot_final_values("Step", step_function, step_ground_truth, step_number_test_cases)
-pu.boxplot_loss_values("Step", step_function, step_ground_truth, step_number_test_cases)
+pu.convergence_plot("Step", step_function, step_ground_truth, step_number_test_cases, "6.666667") """
+pu.boxplot_time("Step", step_function, step_ground_truth, step_number_test_cases, eigenlm=False)
+pu.boxplot_iterations("Step", step_function, step_ground_truth, step_number_test_cases, eigenlm=False)
+pu.boxplot_final_values("Step", step_function, step_ground_truth, step_number_test_cases, eigenlm=False)
+pu.boxplot_loss_values("Step", step_function, step_ground_truth, step_number_test_cases, eigenlm=False)
 #pu.boxplot_flops_values("Step", step_function, step_ground_truth, step_number_test_cases)
-pu.heatmap("Step", step_function, step_ground_truth, step_number_test_cases)
+pu.heatmap("Step", step_function, step_ground_truth, step_number_test_cases, eigenlm=False)

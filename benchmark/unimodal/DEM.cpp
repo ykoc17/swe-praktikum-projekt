@@ -2,7 +2,7 @@
 #include "apps/dem/dem.hpp"
 
 // Functor for 2D Dem function
-struct DemFunctor { // Set
+/* struct DemFunctor { // Set
     // Required typedefs and constants
     typedef double Scalar;
     typedef Eigen::VectorXd InputType;
@@ -37,16 +37,16 @@ struct DemFunctor { // Set
         }
         return 0;
     }
-};
+}; */
 
 
 int main() {
     using T = double;
-    // Initialize PAPI
+/*     // Initialize PAPI
     if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT) {
         std::cerr << "PAPI library initialization error!" << std::endl;
         return 1;
-    }
+    } */
 
     // Define the number of test cases and the range
     int num_test_cases = 10; // Set
@@ -124,13 +124,13 @@ int main() {
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    // Using Eigen's NonLinearOptimization
+/*     // Using Eigen's NonLinearOptimization
     DemFunctor functor;
     Eigen::NumericalDiff<DemFunctor> numDiff(functor);
     Eigen::LevenbergMarquardt<Eigen::NumericalDiff<DemFunctor>> lm(numDiff);
 
     // Run benchmark
-    run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs, "Dem"); // Set
+    run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs, "Dem"); // Set */
 
 
 

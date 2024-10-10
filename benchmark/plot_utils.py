@@ -202,7 +202,7 @@ def boxplot_final_values(objective_name, function, ground_truth, number_test_cas
     plt.ylabel('Found minima')
     plt.grid(True)
     plt.annotate('Number of test cases: ' + str(number_test_cases), xy=(0, 1), xycoords='axes fraction',
-                 xytext=(10, -10), textcoords='offset points', ha='left', va='top',
+                 xytext=(10, -50), textcoords='offset points', ha='left', va='top',
                  bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
     
     # Add ground truth line
@@ -268,7 +268,7 @@ def boxplot_loss_values(objective_name, function, ground_truth, number_test_case
     plt.ylabel('Loss Value')
     plt.grid(True)
     plt.annotate('Number of test cases: ' + str(number_test_cases), xy=(0, 1), xycoords='axes fraction',
-                 xytext=(10, -10), textcoords='offset points', ha='left', va='top',
+                 xytext=(10, -50), textcoords='offset points', ha='left', va='top',
                  bbox=dict(boxstyle='round,pad=0.5', edgecolor='black', facecolor='white'))
 
     # Show the plot

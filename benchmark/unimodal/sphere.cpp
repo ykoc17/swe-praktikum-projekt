@@ -2,7 +2,7 @@
 #include "apps/sphere/sphere.hpp"
 
 // Functor for 2D Sphere function
-struct SphereFunctor { // Set
+/* struct SphereFunctor { // Set
     // Required typedefs and constants
     typedef double Scalar;
     typedef Eigen::VectorXd InputType;
@@ -25,16 +25,16 @@ struct SphereFunctor { // Set
         fvec(0) = (1*(sin(1)+x(0)))*(1*(sin(1)+x(0))) + ((2*(sin(2)+x(1)))*(2*(sin(2)+x(1))));
         return 0;
     }
-};
+}; */
 
 
 int main() {
     using T = double;
-    // Initialize PAPI
+/*     // Initialize PAPI
     if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT) {
         std::cerr << "PAPI library initialization error!" << std::endl;
         return 1;
-    }
+    } */
 
     // Define the number of test cases and the range
     int num_test_cases = 10; // Set
@@ -116,13 +116,13 @@ int main() {
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    // Using Eigen's NonLinearOptimization
+/*     // Using Eigen's NonLinearOptimization
     SphereFunctor functor;
     Eigen::NumericalDiff<SphereFunctor> numDiff(functor);
     Eigen::LevenbergMarquardt<Eigen::NumericalDiff<SphereFunctor>> lm(numDiff);
 
     // Run benchmark
-    run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs, "Sphere");
+    run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs, "Sphere"); */
 
 
 

@@ -2,7 +2,7 @@
 #include "apps/step/step.hpp"
 
 // Functor for 2D Step function
-struct StepFunctor { // Set
+/* struct StepFunctor { // Set
     // Required typedefs and constants
     typedef double Scalar;
     typedef Eigen::VectorXd InputType;
@@ -33,19 +33,19 @@ struct StepFunctor { // Set
         }
         return 0;
     }
-};
+}; */
 
 
 int main() {
     using T = double;
-    // Initialize PAPI
+/*     // Initialize PAPI
     if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT) {
         std::cerr << "PAPI library initialization error!" << std::endl;
         return 1;
-    }
+    } */
 
     // Define the number of test cases and the range
-    int num_test_cases = 100; // Set
+    int num_test_cases = 10; // Set
     T range_min = -60.0;
     T range_max = 40.0;
 
@@ -124,7 +124,7 @@ int main() {
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    // Using Eigen's NonLinearOptimization
+/*     // Using Eigen's NonLinearOptimization
     StepFunctor functor; // Set
     Eigen::NumericalDiff<StepFunctor> numDiff(functor);
     Eigen::LevenbergMarquardt<Eigen::NumericalDiff<StepFunctor>> lm(numDiff);
@@ -132,7 +132,7 @@ int main() {
     lm.parameters.xtol = 1e-7; // Parameter tolerance
 
     // Run benchmark
-    run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs, "Step"); // Set
+    run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs, "Step"); // Set */
 
 
 

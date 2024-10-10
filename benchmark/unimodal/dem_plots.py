@@ -29,11 +29,11 @@ def dem_function(x0, x1):
 
 
 dem_ground_truth = -3
-dem_number_test_cases = 100
+dem_number_test_cases = 10
 
-pu.boxplot_time("Dem", dem_function, dem_ground_truth, dem_number_test_cases)
-pu.boxplot_iterations("Dem", dem_function, dem_ground_truth, dem_number_test_cases)
-pu.boxplot_final_values("Dem", dem_function, dem_ground_truth, dem_number_test_cases)
-pu.boxplot_loss_values("Dem", dem_function, dem_ground_truth, dem_number_test_cases)
+pu.boxplot_time("Dem", dem_function, dem_ground_truth, dem_number_test_cases, eigenlm=False)
+pu.boxplot_iterations("Dem", dem_function, dem_ground_truth, dem_number_test_cases, eigenlm=False)
+pu.boxplot_final_values("Dem", dem_function, dem_ground_truth, dem_number_test_cases, eigenlm=False)
+pu.boxplot_loss_values("Dem", dem_function, dem_ground_truth, dem_number_test_cases, eigenlm=False)
 #pu.boxplot_flops_values("Dem", dem_function, dem_ground_truth, dem_number_test_cases)
-pu.heatmap("Dem", dem_function, dem_ground_truth, dem_number_test_cases)
+pu.heatmap("Dem", dem_function, dem_ground_truth, dem_number_test_cases, eigenlm=False)

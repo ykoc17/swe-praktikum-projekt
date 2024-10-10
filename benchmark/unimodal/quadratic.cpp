@@ -3,7 +3,7 @@
 
 
 // Functor for 1D Quadratic function x*x
-struct QuadraticFunctor {
+/* struct QuadraticFunctor {
     // Required typedefs and constants
     typedef double Scalar;
     typedef Eigen::VectorXd InputType;
@@ -26,19 +26,19 @@ struct QuadraticFunctor {
         fvec(0) = 100 * x(0) * x(0);
         return 0;
     }
-};
+}; */
 
 
 int main() {
     using T = double;
-    // Initialize PAPI
+/*     // Initialize PAPI
     if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT) {
         std::cerr << "PAPI library initialization error!" << std::endl;
         return 1;
-    }
+    } */
 
     // Define the number of test cases and the range
-    int num_test_cases = 100; // You can set this to any number you want
+    int num_test_cases = 10; // You can set this to any number you want
     T range_min = -100.0;
     T range_max = 100.0;
 
@@ -115,7 +115,7 @@ int main() {
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    // Using Eigen's NonLinearOptimization
+/*     // Using Eigen's NonLinearOptimization
     QuadraticFunctor functor;
     Eigen::NumericalDiff<QuadraticFunctor> numDiff(functor);
     Eigen::LevenbergMarquardt<Eigen::NumericalDiff<QuadraticFunctor>> lm(numDiff);
@@ -124,7 +124,7 @@ int main() {
     lm.parameters.xtol = 1e-8; // Parameter tolerance
 
     // Run benchmark
-    run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs, "Quadratic");
+    run_benchmark_eigen("EigenLM", lm, test_cases, p, ground_truth, ofs, "Quadratic"); */
 
 
 
